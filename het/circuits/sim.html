@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: זרם חשמלי ומעגל חשמלי | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#2563EB;--t:#DBEAFE}
+.seg{display:inline-flex;border-radius:10px;overflow:hidden;border:2px solid var(--c)}
+.seg button{border:0;background:#fff;color:var(--c);font-weight:700;padding:7px 14px;font-size:.95rem;cursor:pointer}
+.seg button.on{background:var(--c);color:#fff}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: זרם חשמלי ומעגל חשמלי</h1><span></span></div>
+<div class="wrap"><div class="box sim">
+<h2>בונים מעגל חשמלי</h2>
+<p class="muted">הנקודות הכחולות הן אלקטרונים. ככל שהזרם גדול יותר – הם נעים מהר יותר. לחצו על נורה כדי "לשרוף" אותה או להחליף אותה בחדשה.</p>
+<canvas id="cv"></canvas>
+<div class="controls">
+<label>מספר תאים (סוללות): <span class="seg" id="cells"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></span></label>
+<label>מספר נורות: <span class="seg" id="lamps"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></span></label>
+<label>חיבור: <span class="seg" id="mode"><button data-v="s" class="on">בטור</button><button data-v="p">במקביל</button></span></label>
+<button class="btn" id="sw">סגירת המפסק</button>
+<button class="btn soft" id="burn">שריפת נורה 1</button>
+<button class="btn soft" id="fix">החלפת כל הנורות</button>
+</div>
+<div class="readout" id="ro"></div>
+<p class="muted" style="margin-top:8px;font-size:.9rem">מודל פשוט: כל תא נותן <span class="ltr">1.5 V</span>, לכל נורה אותה התנגדות, והסוללה אידאלית.</p>
+<div class="task"><b>משימה 1:</b> סגרו את המפסק עם תא אחד ונורה אחת. רשמו את קריאת האמפרמטר. עכשיו פתחו את המפסק – מה קורה לזרם ולאלקטרונים?</div>
+<div class="task"><b>משימה 2:</b> עם נורה אחת, הגדילו את מספר התאים מ־1 ל־3. מה קורה לזרם ולבהירות הנורה?</div>
+<div class="task"><b>משימה 3:</b> עם תא אחד, חברו 1, 2 ואחר כך 3 נורות <b>בטור</b>. מה קורה לזרם ולבהירות של כל נורה?</div>
+<div class="task"><b>משימה 4:</b> חזרו על משימה 3 עם חיבור <b>במקביל</b>. השוו: מה קורה לבהירות כל נורה ולזרם שמראה האמפרמטר?</div>
+<div class="task"><b>משימה 5:</b> עם 3 נורות, "שרפו" נורה אחת – פעם בטור ופעם במקביל. הסבירו למה המכשירים בבית מחוברים במקביל.</div>
+</div></div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const V1=1.5,RL=5;
+let cells=1,n=1,mode='s',closed=false,burnt=[false,false,false],W=600,H=380,t=0,last=performance.now();
+function seg(id,cb){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v)})}
+seg('cells',v=>cells=+v);seg('lamps',v=>n=+v);seg('mode',v=>mode=v);
+const swb=document.getElementById('sw');
+swb.onclick=()=>{closed=!closed;swb.textContent=closed?'פתיחת המפסק':'סגירת המפסק'};
+document.getElementById('burn').onclick=()=>{burnt[0]=true};
+document.getElementById('fix').onclick=()=>{burnt=[false,false,false]};
+function resize(){const r=window.devicePixelRatio||1;W=cv.parentElement.clientWidth-4;if(W>900)W=900;H=Math.max(300,Math.round(W*0.62));cv.width=W*r;cv.height=H*r;cv.style.height=H+'px';ctx.setTransform(r,0,0,r,0,0)}
+window.addEventListener('resize',resize);resize();
+function physics(){
+ const V=cells*V1;const lamp=[0,0,0];let I=0;
+ if(closed){
+  if(mode==='s'){let ok=true;for(let k=0;k<n;k++)if(burnt[k])ok=false;I=ok?V/(n*RL):0;for(let k=0;k<n;k++)lamp[k]=I}
+  else{for(let k=0;k<n;k++){lamp[k]=burnt[k]?0:V/RL;I+=lamp[k]}}
+ }
+ return {V,I,lamp};
+}
+function geo(){const L=W*0.1,R=W*0.9,T=H*0.16,B=H*0.84,cx=W*0.5;return {L,R,T,B,cx}}
+function lampPos(k){const g=geo();if(mode==='s'){return {x:g.L+(g.R-g.L)*(k+1)/(n+1),y:g.T}}const gap=(g.B-g.T)/(n+0.35);return {x:(g.L+g.R)/2,y:g.T+k*gap}}
+function segments(ph){
+ const g=geo(),S=[];const bl=g.cx-W*0.04,br=g.cx+W*0.04;
+ S.push([bl,g.B,g.L,g.B,ph.I]);S.push([g.R,g.B,br,g.B,ph.I]);
+ if(mode==='s'){S.push([g.L,g.B,g.L,g.T,ph.I]);S.push([g.L,g.T,g.R,g.T,ph.I]);S.push([g.R,g.T,g.R,g.B,ph.I]);}
+ else{
+  const ys=[];for(let k=0;k<n;k++)ys.push(lampPos(k).y);
+  for(let k=0;k<n;k++){const below=k===n-1?g.B:ys[k+1];let sum=0;for(let j=0;j<=k;j++)sum+=ph.lamp[j];
+   S.push([g.L,below,g.L,ys[k],sum]);S.push([g.R,ys[k],g.R,below,sum]);S.push([g.L,ys[k],g.R,ys[k],ph.lamp[k]]);}
+ }
+ return S;
+}
+function wire(S){ctx.strokeStyle='#334155';ctx.lineWidth=4;ctx.lineCap='round';S.forEach(s=>{ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(s[2],s[3]);ctx.stroke()})}
+function electrons(S){
+ ctx.fillStyle='#2563EB';const d=26;
+ S.forEach(s=>{const len=Math.hypot(s[2]-s[0],s[3]-s[1]);if(len<1||s[4]<=0)return;const off=(t*90*s[4])%d;
+  for(let p=off;p<len;p+=d){const f=p/len;ctx.beginPath();ctx.arc(s[0]+(s[2]-s[0])*f,s[1]+(s[3]-s[1])*f,3.6,0,7);ctx.fill()}});
+}
+function drawLamp(x,y,b,br){
+ const r=Math.max(14,W*0.03);
+ if(b>0.02){const gr=ctx.createRadialGradient(x,y,r*0.5,x,y,r*(1.2+2.2*b));gr.addColorStop(0,'rgba(253,224,71,'+(0.85*b)+')');gr.addColorStop(1,'rgba(253,224,71,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r*(1.2+2.2*b),0,7);ctx.fill()}
+ ctx.fillStyle=br?'#9ca3af':'rgb('+Math.round(229+24*b)+','+Math.round(231-7*b)+','+Math.round(235-164*b)+')';
+ ctx.strokeStyle='#111';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();
+ const q=r*0.7;ctx.beginPath();ctx.moveTo(x-q,y-q);ctx.lineTo(x+q,y+q);ctx.moveTo(x+q,y-q);ctx.lineTo(x-q,y+q);ctx.stroke();
+ if(br){ctx.fillStyle='#DC2626';ctx.font='bold 13px Heebo';ctx.textAlign='center';ctx.fillText('שרופה',x,y-r-6)}
+}
+function draw(){
+ const now=performance.now();const dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;
+ const ph=physics(),g=geo();
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,W,H);
+ const S=segments(ph);wire(S);electrons(S);
+ // battery (cells) at bottom centre
+ const bw=W*0.08,bx=g.cx;ctx.fillStyle='#f8fafc';ctx.fillRect(bx-bw/2-2,g.B-30,bw+4,60);
+ ctx.strokeStyle='#111';const cw=bw/cells;
+ for(let c=0;c<cells;c++){const x0=bx-bw/2+c*cw;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x0+cw*0.3,g.B-10);ctx.lineTo(x0+cw*0.3,g.B+10);ctx.stroke();
+  ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0+cw*0.7,g.B-22);ctx.lineTo(x0+cw*0.7,g.B+22);ctx.stroke();
+  ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,g.B);ctx.lineTo(x0+cw*0.3,g.B);ctx.moveTo(x0+cw*0.7,g.B);ctx.lineTo(x0+cw,g.B);ctx.stroke();}
+ ctx.fillStyle='#111';ctx.font='bold 14px Heebo';ctx.textAlign='center';ctx.fillText((cells*V1).toFixed(1)+' V',bx,g.B+42);
+ ctx.fillStyle='#DC2626';ctx.fillText('+',bx+bw/2+8,g.B-14);ctx.fillStyle='#2563EB';ctx.fillText('−',bx-bw/2-8,g.B-14);
+ // switch on left bottom
+ const sx=g.L+(g.cx-g.L)*0.45,sl=W*0.06;ctx.fillStyle='#f8fafc';ctx.fillRect(sx-sl/2,g.B-sl*0.7,sl,sl*0.7+6);
+ ctx.strokeStyle='#111';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sx+sl/2,g.B);
+ if(closed)ctx.lineTo(sx-sl/2,g.B);else ctx.lineTo(sx-sl/2+4,g.B-sl*0.55);ctx.stroke();
+ ctx.fillStyle='#111';[sx-sl/2,sx+sl/2].forEach(x=>{ctx.beginPath();ctx.arc(x,g.B,4.5,0,7);ctx.fill()});
+ ctx.font='bold 13px Heebo';ctx.fillText('מפסק',sx,g.B+26);
+ // ammeter right bottom
+ const ax=g.R-(g.R-g.cx)*0.45,ar=Math.max(16,W*0.035);ctx.fillStyle='#fff';ctx.strokeStyle='#2563EB';ctx.lineWidth=4;ctx.beginPath();ctx.arc(ax,g.B,ar,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#2563EB';ctx.font='bold '+Math.round(ar)+'px Heebo';ctx.fillText('A',ax,g.B+ar*0.35);
+ ctx.font='bold 15px Heebo';ctx.fillStyle='#111';ctx.fillText(ph.I.toFixed(2)+' A',ax,g.B+ar+20);
+ // lamps
+ const maxP=Math.pow(3*V1/RL,2)*RL;
+ for(let k=0;k<n;k++){const p=lampPos(k),P=ph.lamp[k]*ph.lamp[k]*RL;drawLamp(p.x,p.y,Math.sqrt(P/maxP),burnt[k]);
+  ctx.fillStyle='#475569';ctx.font='12px Heebo';ctx.textAlign='center';ctx.fillText('נורה '+(k+1),p.x,p.y+Math.max(14,W*0.03)+16)}
+ // readout
+ let lit=0;for(let k=0;k<n;k++)if(ph.lamp[k]>0)lit++;
+ document.getElementById('ro').innerHTML=`<span>מקור: <span class="ltr">${(cells*V1).toFixed(1)} V</span></span><span>קריאת האמפרמטר: <span class="ltr">${ph.I.toFixed(2)} A</span></span><span>זרם בכל נורה דולקת: <span class="ltr">${lit?ph.lamp.find(x=>x>0).toFixed(2):'0.00'} A</span></span><span>נורות דולקות: ${lit} מתוך ${n}</span><span>המעגל: ${closed?(ph.I>0?'סגור':'פתוח (נורה שרופה)'):'פתוח'}</span>`;
+ requestAnimationFrame(draw);
+}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let k=0;k<n;k++){const p=lampPos(k);if(Math.hypot(x-p.x,y-p.y)<Math.max(22,W*0.04)){burnt[k]=!burnt[k];return}}});
+requestAnimationFrame(draw);
+})();
+</script>
+</body></html>

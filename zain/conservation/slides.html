@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: חוק שימור האנרגיה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#059669;--t:#E3F6EE}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: חוק שימור האנרגיה</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:"לאן נעלמה האנרגיה?",html:`
+<div class="two"><div>
+<ul>
+<li>כדור קופץ — וכל קפיצה נמוכה יותר, עד שהוא נעצר.</li>
+<li>ילד גולש במגלשה — ונעצר בתחתית.</li>
+<li>כוס תה — מתקררת.</li>
+</ul>
+<div class="q">האם האנרגיה נעלמה? <span class="reveal">לא! היא עברה לסביבה — בעיקר כחום. בשיעור הזה נבין למה.</span></div></div>
+<svg viewBox="0 0 300 200" width="300">
+<line x1="10" y1="185" x2="290" y2="185" stroke="#78716c" stroke-width="4"/>
+<path d="M30 185 Q55 20 80 185 Q100 70 120 185 Q135 110 150 185 Q160 140 170 185 Q177 162 184 185" fill="none" stroke="#059669" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="30" cy="170" r="12" fill="#F97316"/><circle cx="200" cy="173" r="12" fill="#F97316"/>
+<text x="245" y="120" text-anchor="middle" font-size="26">❓</text>
+</svg></div>`},
+{title:"חוק שימור האנרגיה",html:`
+<div class="big">אנרגיה לא נוצרת יש מאין ולא נעלמת.<br>היא רק עוברת מגוף לגוף או מומרת מסוג לסוג.</div>
+<ul>
+<li>ב<b>מערכת סגורה</b> — האנרגיה הכוללת <b>נשמרת</b> (נשארת קבועה).</li>
+<li>הסוגים משתנים — הסכום לא.</li>
+</ul>`},
+{title:"מה זו מערכת סגורה?",html:`
+<div class="two"><div>
+<ul>
+<li>מערכת = כל הגופים שאנחנו בוחרים להסתכל עליהם.</li>
+<li><b>מערכת סגורה</b> — אנרגיה לא נכנסת אליה ולא יוצאת ממנה.</li>
+<li>אם נכלול גם את הסביבה (האוויר, הרצפה) — נוכל לעקוב אחרי <b>כל</b> האנרגיה.</li>
+</ul></div>
+<svg viewBox="0 0 280 220" width="280">
+<rect x="20" y="20" width="240" height="180" rx="16" fill="#E3F6EE" stroke="#059669" stroke-width="4" stroke-dasharray="10 6"/>
+<circle cx="90" cy="90" r="22" fill="#F97316"/><rect x="150" y="110" width="80" height="50" rx="6" fill="#94a3b8"/>
+<path d="M120 95 C140 95 150 110 160 115" stroke="#334155" stroke-width="3" fill="none"/>
+<text x="140" y="190" text-anchor="middle" font-size="15">האנרגיה נשארת בפנים</text>
+</svg></div>`},
+{title:"מעקב אחרי אנרגיה — כמו כסף",html:`
+<ul>
+<li>יש לכם <span class="ltr">100 ₪</span>. שמתם חלק בארנק, חלק בקופה, חלק נתתם לחבר — הסכום הכולל עדיין <span class="ltr">100 ₪</span>.</li>
+<li>כך גם אנרגיה: אפשר "לספור" כמה יש מכל סוג, והסכום נשאר קבוע.</li>
+</ul>
+<table>
+<tr><th>רגע</th><th>גובה</th><th>תנועה</th><th>חום</th><th>סה״כ</th></tr>
+<tr><td>למעלה</td><td><span class="ltr">500 J</span></td><td><span class="ltr">0 J</span></td><td><span class="ltr">0 J</span></td><td><b><span class="ltr">500 J</span></b></td></tr>
+<tr><td>באמצע</td><td><span class="ltr">250 J</span></td><td><span class="ltr">230 J</span></td><td><span class="ltr">20 J</span></td><td><b><span class="ltr">500 J</span></b></td></tr>
+<tr><td>למטה</td><td><span class="ltr">0 J</span></td><td><span class="ltr">460 J</span></td><td><span class="ltr">40 J</span></td><td><b><span class="ltr">500 J</span></b></td></tr>
+</table>`},
+{title:"סקייטפארק בלי חיכוך",html:`
+<svg viewBox="0 0 620 250" width="620">
+<path d="M40 30 Q40 220 310 220 Q580 220 580 30" fill="none" stroke="#475569" stroke-width="6"/>
+<circle cx="52" cy="40" r="14" fill="#059669"/><circle cx="310" cy="206" r="14" fill="#059669"/><circle cx="568" cy="40" r="14" fill="#059669"/>
+<line x1="20" y1="28" x2="600" y2="28" stroke="#D97706" stroke-dasharray="8 6"/>
+<g font-size="13"><rect x="90" y="40" width="16" height="60" fill="#D97706"/><rect x="110" y="100" width="16" height="0.1" fill="#2563EB"/><text x="100" y="118">גובה</text>
+<rect x="270" y="120" width="16" height="0.1" fill="#D97706"/><rect x="290" y="60" width="16" height="60" fill="#2563EB"/><text x="300" y="138" text-anchor="middle">תנועה</text>
+<rect x="500" y="40" width="16" height="60" fill="#D97706"/><text x="510" y="118" text-anchor="middle">גובה</text></g>
+</svg>
+<ul>
+<li>בלי חיכוך: הגולש עולה בצד השני <b>בדיוק</b> לגובה שממנו התחיל.</li>
+<li>למעלה — רק גובה. למטה — רק תנועה. הסכום קבוע.</li>
+</ul>`},
+{title:"סקייטפארק עם חיכוך",html:`
+<svg viewBox="0 0 620 240" width="620">
+<path d="M40 30 Q40 220 310 220 Q580 220 580 30" fill="none" stroke="#475569" stroke-width="6"/>
+<circle cx="52" cy="40" r="14" fill="#059669"/><circle cx="548" cy="95" r="14" fill="#059669"/>
+<line x1="20" y1="28" x2="600" y2="28" stroke="#D97706" stroke-dasharray="8 6"/><line x1="480" y1="85" x2="600" y2="85" stroke="#DC2626" stroke-dasharray="8 6"/>
+<text x="470" y="60" font-size="14" fill="#DC2626">לא מגיע לאותו גובה</text>
+<path d="M300 200 q6 -10 0 -20 q-6 -10 0 -20" fill="none" stroke="#DC2626" stroke-width="3"/><path d="M330 200 q6 -10 0 -20 q-6 -10 0 -20" fill="none" stroke="#DC2626" stroke-width="3"/>
+<text x="315" y="150" text-anchor="middle" font-size="14">חום</text>
+</svg>
+<ul>
+<li>החיכוך עם המשטח והאוויר הופך חלק מאנרגיית התנועה ל<b>חום</b> (וקצת קול).</li>
+<li>הגולש עולה פחות גבוה בכל פעם, ולבסוף נעצר בתחתית.</li>
+<li>האנרגיה לא נעלמה: הגלגלים, המשטח והאוויר התחממו.</li>
+</ul>`},
+{title:"מטוטלת",html:`
+<div class="two"><div>
+<ul>
+<li>בקצוות (A ו־C): המטוטלת עוצרת לרגע — רק אנרגיית גובה.</li>
+<li>בנקודה הנמוכה (B): הכי מהירה — רק אנרגיית תנועה (ביחס לנקודה הזאת).</li>
+<li>בגלל התנגדות האוויר, כל תנודה קצת קטנה יותר — והאוויר מתחמם מעט.</li>
+</ul></div>
+<svg viewBox="0 0 280 230" width="280">
+<rect x="100" y="10" width="80" height="8" fill="#475569"/>
+<line x1="140" y1="18" x2="60" y2="150" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/><line x1="140" y1="18" x2="140" y2="175" stroke="#334155" stroke-width="2"/><line x1="140" y1="18" x2="220" y2="150" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="60" cy="150" r="14" fill="#D97706" opacity=".6"/><circle cx="140" cy="175" r="14" fill="#2563EB"/><circle cx="220" cy="150" r="14" fill="#D97706" opacity=".6"/>
+<text x="60" y="185" text-anchor="middle" font-size="16" font-weight="700">C</text><text x="140" y="210" text-anchor="middle" font-size="16" font-weight="700">B</text><text x="220" y="185" text-anchor="middle" font-size="16" font-weight="700">A</text>
+</svg></div>`},
+{title:"רכבת הרים",html:`
+<svg viewBox="0 0 620 230" width="620">
+<path d="M20 210 L80 30 Q110 0 140 40 L220 180 Q250 215 280 180 L340 100 Q370 70 400 100 L460 170 Q490 200 520 170 L600 120" fill="none" stroke="#475569" stroke-width="5"/>
+<rect x="95" y="6" width="36" height="20" rx="5" fill="#DC2626"/>
+<line x1="20" y1="18" x2="610" y2="18" stroke="#D97706" stroke-dasharray="8 6"/>
+<text x="470" y="40" font-size="14" fill="#D97706">הגובה של הגבעה הראשונה</text>
+</svg>
+<ul>
+<li>מנוע מושך את הקרונות לראש הגבעה הראשונה — משם הם נוסעים בלי מנוע.</li>
+<li>לכן הגבעה הראשונה היא <b>הגבוהה ביותר</b>: הקרונות לא יכולים לעלות גבוה יותר ממנה (ובגלל חיכוך — אפילו לא לאותו גובה).</li>
+</ul>`},
+{title:"בדרך כלל — הסביבה מתחממת",html:`
+<ul>
+<li>בלמים של מכונית מתחממים כשהיא עוצרת: אנרגיית תנועה ← חום.</li>
+<li>משפשפים כפות ידיים — הן מתחממות.</li>
+<li>כדור שהפסיק לקפוץ — חימם מעט את הרצפה ואת האוויר והשמיע קול.</li>
+<li>מכשיר חשמלי — מחמם את החדר.</li>
+</ul>
+<div class="q">למה קשה "לראות" את האנרגיה שעברה לסביבה? <span class="reveal">כי היא מתפזרת בהמון חלקיקים של אוויר ורצפה, והטמפרטורה עולה רק בקצת.</span></div>`},
+{title:"אנרגיה מועילה ואנרגיה מבוזבזת",html:`
+<svg viewBox="0 0 620 210" width="620">
+<rect x="460" y="75" width="140" height="56" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="3"/><text x="530" y="100" text-anchor="middle" font-size="16" font-weight="700">חשמלית</text><text x="530" y="120" text-anchor="middle" font-size="14" direction="ltr">100 J</text>
+<rect x="300" y="80" width="100" height="46" rx="23" fill="#fff" stroke="#475569" stroke-width="3"/><text x="350" y="109" text-anchor="middle" font-size="16" font-weight="700">מנוע</text>
+<line x1="460" y1="103" x2="405" y2="103" stroke="#7C3AED" stroke-width="24"/>
+<path d="M300 92 C250 92 240 45 175 45" stroke="#059669" stroke-width="17" fill="none"/><polygon points="155,45 177,31 177,59" fill="#059669"/>
+<path d="M300 116 C250 116 240 165 175 165" stroke="#DC2626" stroke-width="7" fill="none"/><polygon points="158,165 176,154 176,176" fill="#DC2626"/>
+<rect x="20" y="18" width="130" height="54" rx="12" fill="#E3F6EE" stroke="#059669" stroke-width="2"/><text x="85" y="40" text-anchor="middle" font-size="14" font-weight="700">תנועה (מועילה)</text><text x="85" y="60" text-anchor="middle" font-size="14" direction="ltr">70 J</text>
+<rect x="20" y="138" width="130" height="54" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><text x="85" y="160" text-anchor="middle" font-size="14" font-weight="700">חום (מבוזבז)</text><text x="85" y="180" text-anchor="middle" font-size="14" direction="ltr">30 J</text>
+</svg>
+<ul><li><b>מועילה</b> — האנרגיה שרצינו לקבל. <b>מבוזבזת</b> — כל השאר (בדרך כלל חום).</li><li>מועילה + מבוזבזת = האנרגיה שנכנסה.</li></ul>`},
+{title:"נצילות — כמה אחוזים מנוצלים?",html:`
+<div class="big">נצילות = האנרגיה המועילה ÷ האנרגיה שנכנסה × 100%</div>
+<ul>
+<li>במנוע מהשקף הקודם: <span class="ltr">70 J ÷ 100 J × 100% = 70%</span></li>
+</ul>
+<table>
+<tr><th>מכשיר</th><th>נצילות בערך</th></tr>
+<tr><td>נורת להט</td><td><span class="ltr">5%–10%</span></td></tr>
+<tr><td>נורת לד</td><td><span class="ltr">30%–40%</span></td></tr>
+<tr><td>מנוע בנזין</td><td><span class="ltr">25%–30%</span></td></tr>
+<tr><td>מנוע חשמלי</td><td><span class="ltr">80%–90%</span></td></tr>
+</table>
+<p>הנצילות תמיד <b>קטנה מ־<span class="ltr">100%</span></b> — אי אפשר לקבל יותר ממה שנכנס.</p>`},
+{title:"דוגמה מספרית",html:`
+<div class="q">גולשת בסקייטפארק. למעלה יש לה <span class="ltr">500 J</span> אנרגיית גובה (והיא במנוחה). בתחתית יש לה <span class="ltr">420 J</span> אנרגיית תנועה. כמה אנרגיה הפכה לחום?</div>
+<ul style="margin-top:14px">
+<li>בתחתית אין אנרגיית גובה.</li>
+<li>לפי חוק השימור: <span class="ltr">500 J = 420 J + חום</span></li>
+<li><span class="reveal">חום = <span class="ltr">500 − 420 = 80 J</span></span></li>
+</ul>`},
+{title:"מכונת תנועה נצחית?",html:`
+<div class="two"><div>
+<ul>
+<li>אנשים ניסו במשך מאות שנים לבנות מכונה שעובדת לנצח בלי להכניס לה אנרגיה.</li>
+<li>אף אחד לא הצליח — ולא יצליח.</li>
+<li>בכל מכונה חלק מהאנרגיה הופך לחום, ובלי אנרגיה חדשה — היא נעצרת.</li>
+</ul></div>
+<svg viewBox="0 0 240 220" width="240">
+<circle cx="120" cy="110" r="80" fill="none" stroke="#475569" stroke-width="6"/>
+<g stroke="#475569" stroke-width="4"><line x1="120" y1="30" x2="120" y2="190"/><line x1="40" y1="110" x2="200" y2="110"/><line x1="63" y1="53" x2="177" y2="167"/><line x1="177" y1="53" x2="63" y2="167"/></g>
+<g fill="#059669"><circle cx="120" cy="30" r="10"/><circle cx="200" cy="110" r="10"/><circle cx="120" cy="190" r="10"/><circle cx="40" cy="110" r="10"/></g>
+<line x1="30" y1="30" x2="210" y2="200" stroke="#DC2626" stroke-width="8"/><line x1="210" y1="30" x2="30" y2="200" stroke="#DC2626" stroke-width="8"/>
+</svg></div>`},
+{title:"סיכום",html:`
+<ul>
+<li>במערכת סגורה <b>האנרגיה הכוללת נשמרת</b>: היא לא נוצרת ולא נעלמת.</li>
+<li>אפשר לעשות "חשבון אנרגיה": מה שהיה בהתחלה = סכום כל מה שיש בסוף.</li>
+<li>בדרך כלל חלק מהאנרגיה הופך לחום — <b>הסביבה מתחממת</b>.</li>
+<li>אנרגיה מועילה + אנרגיה מבוזבזת = האנרגיה שנכנסה.</li>
+<li>נצילות = מועילה ÷ נכנסה × <span class="ltr">100%</span>, תמיד פחות מ־<span class="ltr">100%</span>.</li>
+</ul>`},
+{title:"שאלות לכיתה",html:`
+<div class="q">1. טלי אומרת: "הכדור הפסיק להתגלגל, ולכן האנרגיה שלו אבדה". מה הטעות שלה? <span class="reveal">האנרגיה לא אבדה — היא הפכה לחום (ולקול) ועברה לרצפה ולאוויר.</span></div>
+<div class="q">2. מנוע קיבל <span class="ltr">200 J</span> ונתן <span class="ltr">150 J</span> תנועה. מה הנצילות? <span class="reveal"><span class="ltr">150 ÷ 200 × 100% = 75%</span></span></div>
+<div class="q">3. האם ייתכן שגולש בלי דחיפה יגיע בצד השני גבוה יותר מנקודת ההתחלה? <span class="reveal">לא — זה אומר שנוצרה אנרגיה יש מאין.</span></div>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

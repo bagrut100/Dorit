@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: כוחות וסוגיהם | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#1D4ED8;--t:#E6F1FB}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: כוחות וסוגיהם</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:'כוחות וסוגיהם',html:`
+<div class="big">מה גורם לכדור לזוז, לעצור או לשנות כיוון?</div>
+<svg viewBox="0 0 520 170" width="520">
+ <line x1="20" y1="150" x2="500" y2="150" stroke="#94a3b8" stroke-width="3"/>
+ <circle cx="120" cy="125" r="25" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+ <path d="M120 100 q10 -10 0 -20 M130 105 l14 -14" stroke="#92400e" stroke-width="2" fill="none"/>
+ <rect x="30" y="80" width="40" height="70" rx="8" fill="#93c5fd"/><circle cx="50" cy="65" r="14" fill="#fcd34d"/>
+ <line x1="70" y1="120" x2="92" y2="122" stroke="#1D4ED8" stroke-width="6"/>
+ <line x1="150" y1="125" x2="300" y2="125" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a1)"/>
+ <text x="225" y="112" text-anchor="middle" font-size="18" fill="#1D4ED8">בעיטה = כוח</text>
+ <circle cx="400" cy="125" r="25" fill="#f59e0b" opacity=".45"/>
+ <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker></defs>
+</svg>
+<div class="q">מה אתם חושבים: מהו כוח?</div>`},
+{title:'מה כוח יכול לעשות?',html:`
+<ul>
+<li><b>לשנות צורה</b> – לוחצים על כדור ספוג, מותחים קפיץ, מועכים פחית.</li>
+<li><b>לשנות מהירות</b> – להאיץ (בעיטה בכדור) או להאט (בלימת אופניים).</li>
+<li><b>לשנות כיוון תנועה</b> – מחבט מחזיר כדור טניס, הגה מסובב מכונית.</li>
+</ul>
+<svg viewBox="0 0 540 150" width="540">
+ <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker></defs>
+ <g><path d="M20 90 h30 l8 -15 l8 30 l8 -30 l8 30 l8 -30 l8 30 l8 -15 h30" stroke="#334155" stroke-width="3" fill="none"/>
+ <line x1="140" y1="90" x2="175" y2="90" stroke="#DC2626" stroke-width="4" marker-end="url(#a2)"/><text x="95" y="135" text-anchor="middle" font-size="16">שינוי צורה</text></g>
+ <g><circle cx="250" cy="90" r="16" fill="#f59e0b"/><line x1="270" y1="90" x2="330" y2="90" stroke="#DC2626" stroke-width="4" marker-end="url(#a2)"/><text x="285" y="135" text-anchor="middle" font-size="16">שינוי מהירות</text></g>
+ <g><path d="M390 40 L450 90 L390 130" stroke="#64748b" stroke-dasharray="6 5" stroke-width="2" fill="none"/><circle cx="450" cy="90" r="12" fill="#a3e635"/><rect x="462" y="60" width="10" height="60" fill="#7c2d12"/><line x1="450" y1="70" x2="420" y2="50" stroke="#DC2626" stroke-width="4" marker-end="url(#a2)"/><text x="440" y="145" text-anchor="middle" font-size="16">שינוי כיוון</text></g>
+</svg>`},
+{title:'כוחות מאוזנים',html:`
+<p>כאשר על גוף פועלים כמה כוחות שמבטלים זה את זה – הכוחות <b>מאוזנים</b>, והכוח השקול שווה לאפס.</p>
+<svg viewBox="0 0 520 170" width="520">
+ <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker></defs>
+ <line x1="20" y1="140" x2="500" y2="140" stroke="#94a3b8" stroke-width="3"/>
+ <rect x="210" y="70" width="100" height="70" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+ <line x1="110" y1="105" x2="205" y2="105" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a3)"/>
+ <line x1="410" y1="105" x2="315" y2="105" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a3)"/>
+ <text x="150" y="92" text-anchor="middle" font-size="17"><tspan direction="ltr">50 N</tspan></text>
+ <text x="370" y="92" text-anchor="middle" font-size="17"><tspan direction="ltr">50 N</tspan></text>
+ <text x="260" y="165" text-anchor="middle" font-size="17">כוח שקול = 0</text>
+</svg>
+<ul><li>גוף שנמצא במנוחה – <b>נשאר במנוחה</b>.</li><li>גוף שנע – <b>ממשיך לנוע במהירות קבועה ובקו ישר</b>.</li></ul>
+<div class="q">מכונית נוסעת בכביש ישר במהירות קבועה של <span class="ltr">90 km/h</span>. האם הכוחות עליה מאוזנים? <span class="reveal">כן! מהירות קבועה בקו ישר = אין שינוי בתנועה = כוחות מאוזנים.</span></div>`},
+{title:'כוח הוא פעולה הדדית',html:`
+<p>כוח תמיד פועל <b>בין שני גופים</b>. אם גוף א׳ מפעיל כוח על גוף ב׳ – גוף ב׳ מפעיל על גוף א׳ כוח <b>שווה בגודלו והפוך בכיוונו</b>.</p>
+<svg viewBox="0 0 520 170" width="520">
+ <defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker><marker id="a4r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker></defs>
+ <rect x="330" y="10" width="26" height="150" fill="#cbd5e1" stroke="#475569"/>
+ <rect x="170" y="60" width="40" height="80" rx="10" fill="#93c5fd"/><circle cx="190" cy="44" r="16" fill="#fcd34d"/>
+ <line x1="208" y1="85" x2="330" y2="85" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+ <line x1="300" y1="70" x2="325" y2="70" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a4)"/>
+ <text x="300" y="60" text-anchor="end" font-size="15" fill="#1D4ED8">היד דוחפת את הקיר</text>
+ <line x1="325" y1="105" x2="260" y2="105" stroke="#DC2626" stroke-width="5" marker-end="url(#a4r)"/>
+ <text x="300" y="130" text-anchor="middle" font-size="15" fill="#DC2626">הקיר דוחף את היד</text>
+</svg>
+<ul><li>אדם דוחף עגלה ← העגלה דוחפת את האדם אחורה.</li><li>גלגלי מכונית דוחפים את הכביש אחורה ← הכביש דוחף את המכונית קדימה.</li></ul>`},
+{title:'כוחות מגע',html:`
+<p>כוחות שפועלים רק כאשר שני הגופים <b>נוגעים</b> זה בזה:</p>
+<table><tr><th>כוח</th><th>דוגמה</th></tr>
+<tr><td>דחיפה / משיכה</td><td>דוחפים דלת, מושכים חבל</td></tr>
+<tr><td>חיכוך</td><td>נעליים על הרצפה, בלמים של אופניים</td></tr>
+<tr><td>כוח אלסטי (קפיץ)</td><td>קפיץ מתוח, גומייה, טרמפולינה</td></tr>
+<tr><td>כוח נורמלי (תמיכה)</td><td>השולחן מחזיק ספר שמונח עליו</td></tr></table>
+<svg viewBox="0 0 420 130" width="420">
+ <defs><marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker><marker id="a5b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker></defs>
+ <rect x="60" y="100" width="300" height="12" fill="#a16207"/><rect x="180" y="70" width="70" height="30" fill="#60a5fa"/>
+ <line x1="215" y1="70" x2="215" y2="20" stroke="#16A34A" stroke-width="5" marker-end="url(#a5)"/><text x="225" y="30" font-size="14" fill="#16A34A" text-anchor="start">כוח נורמלי</text>
+ <line x1="215" y1="100" x2="215" y2="128" stroke="#DC2626" stroke-width="4" marker-end="url(#a5b)" opacity=".8"/><text x="205" y="125" font-size="14" fill="#DC2626" text-anchor="end">משקל</text>
+</svg>`},
+{title:'כוחות שפועלים מרחוק',html:`
+<p>כוחות שפועלים <b>בלי מגע</b> – גם כשיש רווח בין הגופים:</p>
+<ul><li><b>כוח הכובד (משיכה גרביטציונית)</b> – תפוח נופל מהעץ, כדור הארץ מושך את הירח.</li>
+<li><b>כוח מגנטי</b> – מגנט מושך מסמר מברזל מרחוק.</li>
+<li><b>כוח חשמלי</b> – בלון שמשפשפים בשיער מושך פיסות נייר.</li></ul>
+<svg viewBox="0 0 500 140" width="500">
+ <defs><marker id="a6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>
+ <path d="M40 30 h40 v70 h-40 M60 30 v0" stroke="none"/>
+ <rect x="40" y="40" width="40" height="30" fill="#DC2626"/><rect x="80" y="40" width="40" height="30" fill="#2563eb"/>
+ <text x="60" y="61" text-anchor="middle" font-size="16" fill="#fff">N</text><text x="100" y="61" text-anchor="middle" font-size="16" fill="#fff">S</text>
+ <rect x="220" y="50" width="70" height="10" fill="#64748b"/>
+ <line x1="215" y1="55" x2="135" y2="55" stroke="#7C3AED" stroke-width="4" marker-end="url(#a6)"/>
+ <text x="175" y="90" text-anchor="middle" font-size="15">רווח – ובכל זאת נמשך</text>
+ <circle cx="420" cy="35" r="14" fill="#ef4444"/><path d="M420 21 q4 -8 10 -8" stroke="#15803d" stroke-width="3" fill="none"/>
+ <line x1="420" y1="55" x2="420" y2="115" stroke="#7C3AED" stroke-width="4" marker-end="url(#a6)"/><text x="432" y="95" font-size="15" text-anchor="start">כוח הכובד</text>
+ <line x1="360" y1="130" x2="480" y2="130" stroke="#15803d" stroke-width="4"/>
+</svg>`},
+{title:'איך מתארים כוח?',html:`
+<p>לכל כוח יש שלושה מאפיינים, ולכן מסמנים אותו <b>בחץ</b>:</p>
+<ul><li><b>גודל</b> – אורך החץ (כוח גדול ← חץ ארוך). יחידה: <b>ניוטון (N)</b>.</li>
+<li><b>כיוון</b> – לאן החץ מצביע.</li>
+<li><b>נקודת אחיזה</b> – היכן מתחיל החץ (איפה הכוח פועל על הגוף).</li></ul>
+<svg viewBox="0 0 520 150" width="520">
+ <defs><marker id="a7" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker></defs>
+ <rect x="60" y="50" width="90" height="70" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+ <circle cx="150" cy="85" r="6" fill="#DC2626"/>
+ <line x1="150" y1="85" x2="330" y2="85" stroke="#1D4ED8" stroke-width="6" marker-end="url(#a7)"/>
+ <text x="150" y="140" text-anchor="middle" font-size="15" fill="#DC2626">נקודת אחיזה</text>
+ <text x="240" y="70" text-anchor="middle" font-size="15">אורך = גודל</text>
+ <text x="380" y="90" text-anchor="middle" font-size="15">כיוון ←</text>
+ <text x="460" y="90" text-anchor="middle" font-size="15" fill="#1D4ED8"><tspan direction="ltr">F = 30 N</tspan></text>
+</svg>`},
+{title:'קנה מידה לחצים',html:`
+<p>בשרטוט בוחרים קנה מידה, למשל: <b>ס״מ אחד = <span class="ltr">10 N</span></b>.</p>
+<svg viewBox="0 0 520 150" width="520">
+ <defs><marker id="a8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker></defs>
+ <line x1="40" y1="40" x2="160" y2="40" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a8)"/><text x="200" y="46" font-size="16" text-anchor="start"><tspan direction="ltr">20 N</tspan> – חץ קצר</text>
+ <line x1="40" y1="90" x2="340" y2="90" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a8)"/><text x="360" y="96" font-size="16" text-anchor="start"><tspan direction="ltr">50 N</tspan> – חץ ארוך</text>
+ <line x1="40" y1="130" x2="110" y2="130" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a8)"/><text x="130" y="136" font-size="16" text-anchor="start"><tspan direction="ltr">10 N</tspan></text>
+</svg>
+<div class="q">באיזה אורך נשרטט כוח של <span class="ltr">35 N</span> בקנה מידה זה? <span class="reveal">3.5 ס״מ</span></div>`},
+{title:'מד-כוח (דינמומטר)',html:`
+<div class="two"><div>
+<ul><li>מודדים כוח בעזרת <b>מד-כוח</b> – קפיץ עם סקלה.</li>
+<li>ככל שהכוח גדול יותר – הקפיץ נמתח יותר.</li>
+<li>היחידה: <b>ניוטון (N)</b>, על שם אייזק ניוטון.</li>
+<li>תפוח בינוני שוקל בערך <span class="ltr">1 N</span>.</li></ul></div>
+<svg viewBox="0 0 160 260" width="160">
+ <rect x="65" y="5" width="30" height="10" fill="#475569"/>
+ <rect x="50" y="15" width="60" height="170" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+ <g stroke="#334155" stroke-width="1.5"><line x1="52" y1="30" x2="66" y2="30"/><line x1="52" y1="60" x2="66" y2="60"/><line x1="52" y1="90" x2="66" y2="90"/><line x1="52" y1="120" x2="66" y2="120"/><line x1="52" y1="150" x2="66" y2="150"/></g>
+ <g font-size="11" fill="#334155"><text x="44" y="34" text-anchor="end">0</text><text x="44" y="64" text-anchor="end">1</text><text x="44" y="94" text-anchor="end">2</text><text x="44" y="124" text-anchor="end">3</text><text x="44" y="154" text-anchor="end">4</text></g>
+ <path d="M80 20 l10 6 l-20 6 l20 6 l-20 6 l20 6 l-20 6 l20 6 l-20 6 l20 6 l-10 6" stroke="#1D4ED8" stroke-width="2" fill="none"/>
+ <line x1="66" y1="90" x2="100" y2="90" stroke="#DC2626" stroke-width="3"/>
+ <line x1="80" y1="92" x2="80" y2="200" stroke="#334155" stroke-width="2"/>
+ <rect x="62" y="200" width="36" height="40" fill="#64748b"/><text x="80" y="225" text-anchor="middle" font-size="12" fill="#fff"><tspan direction="ltr">2 N</tspan></text>
+ <text x="125" y="95" font-size="12" fill="#DC2626" text-anchor="start">N</text>
+</svg></div>`},
+{title:'כוח לעומת אנרגיה',html:`
+<table><tr><th></th><th>כוח</th><th>אנרגיה</th></tr>
+<tr><td>יש כיוון?</td><td>כן – מסמנים בחץ</td><td>לא – רק כמות</td></tr>
+<tr><td>יחידה</td><td>ניוטון (N)</td><td>ג׳אול (J)</td></tr>
+<tr><td>נשמר?</td><td>לא – כוח יכול להופיע ולהיעלם</td><td>כן – חוק שימור האנרגיה</td></tr>
+<tr><td>הופך לסוג אחר?</td><td>לא</td><td>כן – למשל מחשמלית לאור וחום</td></tr></table>
+<div class="q">כשמפסיקים לדחוף עגלה – הכוח נעלם. האם גם האנרגיה נעלמת? <span class="reveal">לא! האנרגיה התנועתית של העגלה הופכת בהדרגה לחום בגלל החיכוך.</span></div>`},
+{title:'מתי הכוחות אינם מאוזנים?',html:`
+<svg viewBox="0 0 520 150" width="520">
+ <defs><marker id="a9" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/></marker><marker id="a9g" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker></defs>
+ <line x1="20" y1="120" x2="500" y2="120" stroke="#94a3b8" stroke-width="3"/>
+ <rect x="210" y="55" width="100" height="65" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+ <line x1="60" y1="88" x2="205" y2="88" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a9)"/><text x="130" y="78" text-anchor="middle" font-size="16"><tspan direction="ltr">70 N</tspan></text>
+ <line x1="380" y1="88" x2="315" y2="88" stroke="#1D4ED8" stroke-width="5" marker-end="url(#a9)"/><text x="350" y="78" text-anchor="middle" font-size="16"><tspan direction="ltr">30 N</tspan></text>
+ <line x1="230" y1="140" x2="310" y2="140" stroke="#16A34A" stroke-width="5" marker-end="url(#a9g)"/><text x="200" y="146" font-size="15" text-anchor="end" fill="#16A34A">שקול <tspan direction="ltr">40 N</tspan></text>
+</svg>
+<p>כוח שקול שאינו אפס ← <b>התנועה משתנה</b>: התיבה מתחילה לנוע (או מאיצה) בכיוון הכוח השקול.</p>`},
+{title:'סיכום',html:`
+<ul><li>כוח יכול לשנות <b>צורה</b>, <b>מהירות</b> ו<b>כיוון</b> תנועה.</li>
+<li>כוחות מאוזנים (שקול = 0) ← מנוחה או מהירות קבועה בקו ישר.</li>
+<li>כוח הוא פעולה הדדית בין שני גופים – שווה בגודלו והפוך בכיוונו.</li>
+<li>כוחות מגע: דחיפה/משיכה, חיכוך, אלסטי, נורמלי. כוחות מרחוק: כובד, מגנטי, חשמלי.</li>
+<li>לכוח יש גודל, כיוון ונקודת אחיזה ← מסמנים בחץ. מודדים במד-כוח, ביחידות ניוטון (N).</li>
+<li>לכוח יש כיוון ואינו נשמר; לאנרגיה אין כיוון והיא נשמרת.</li></ul>`},
+{title:'שאלה לכיתה 1',html:`
+<div class="q">ילד דוחף קיר בכוח של <span class="ltr">40 N</span>. באיזה כוח הקיר דוחף את הילד, ולאיזה כיוון?</div>
+<p><span class="reveal">בכוח של <span class="ltr">40 N</span>, בכיוון ההפוך – מהקיר אל הילד (פעולה הדדית).</span></p>
+<div class="q">שני ילדים מושכים חבל לכיוונים הפוכים: אחד ב-<span class="ltr">60 N</span> והשני ב-<span class="ltr">60 N</span>. מה קורה לחבל?</div>
+<p><span class="reveal">הכוחות מאוזנים (שקול = 0) – החבל נשאר במקום (אם היה במנוחה).</span></p>`},
+{title:'שאלה לכיתה 2',html:`
+<div class="q">מיינו: מגנט מושך סיכה · ספר מונח על שולחן · גומייה מתוחה · בלון טעון מושך שיער · כדור נופל.</div>
+<p><span class="reveal">מגע: ספר על שולחן (כוח נורמלי), גומייה (כוח אלסטי). מרחוק: מגנט (מגנטי), בלון (חשמלי), כדור נופל (כובד).</span></p>
+<div class="q">מכונית חונה ברחוב. האם פועלים עליה כוחות?</div>
+<p><span class="reveal">כן! כוח הכובד מטה וכוח נורמלי מהכביש מעלה – הם מאוזנים, ולכן היא במנוחה.</span></p>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

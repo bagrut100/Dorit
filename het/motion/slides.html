@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: תנועה ומהירות | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#65A30D;--t:#ECFCCB}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: תנועה ומהירות</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:"מי הכי מהיר?",html:`
+<div class="two"><div><ul>
+<li>ברדלס, מכונית בכביש 6, ילד על אופניים, צב...</li>
+<li>איך נדע מי מהיר יותר?</li>
+<li>צריך להשוות <b>כמה דרך</b> כל אחד עובר <b>בכמה זמן</b>.</li></ul>
+<div class="q">רץ א' עבר <span class="ltr">100 m</span> ב־<span class="ltr">20 s</span>, רץ ב' עבר <span class="ltr">100 m</span> ב־<span class="ltr">15 s</span>. מי מהיר יותר? <span class="reveal">רץ ב' – אותה דרך בפחות זמן</span></div></div>
+<svg viewBox="0 0 280 170" width="280">
+<rect x="0" y="40" width="280" height="40" fill="#e5e7eb"/><rect x="0" y="100" width="280" height="40" fill="#e5e7eb"/>
+<line x1="250" y1="30" x2="250" y2="150" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="170" cy="60" r="12" fill="#2563eb"/><text x="170" y="65" text-anchor="middle" fill="#fff" font-size="12">א</text>
+<circle cx="220" cy="120" r="12" fill="#65A30D"/><text x="220" y="125" text-anchor="middle" fill="#fff" font-size="12">ב</text>
+<text x="250" y="22" text-anchor="middle" font-size="12">סיום</text>
+</svg></div>`},
+{title:"תיאור תנועה",html:`
+<ul><li>גוף נמצא <b>בתנועה</b> כשהמקום שלו משתנה עם הזמן.</li>
+<li>כדי לתאר תנועה צריך לדעת:</li></ul>
+<div class="two"><div class="big" style="font-size:1.3rem">⚡ מהירות<br><small>כמה מהר?</small></div><div class="big" style="font-size:1.3rem">🧭 כיוון<br><small>לאן?</small></div></div>
+<svg viewBox="0 0 460 100" width="460">
+<line x1="20" y1="60" x2="440" y2="60" stroke="#475569" stroke-width="2"/>
+<rect x="60" y="38" width="60" height="22" rx="6" fill="#65A30D"/><circle cx="75" cy="62" r="7" fill="#111"/><circle cx="105" cy="62" r="7" fill="#111"/>
+<path d="M130 45 L230 45" stroke="#dc2626" stroke-width="4" marker-end="url(#v1)"/>
+<text x="180" y="35" text-anchor="middle" font-size="13" fill="#dc2626">צפונה, 20 m/s</text>
+<defs><marker id="v1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#dc2626"/></marker></defs>
+</svg>`},
+{title:"מהירות קבועה",html:`
+<div class="big"><span class="ltr">v = d / t</span></div>
+<table><tr><th>סימן</th><th>גודל</th><th>יחידה</th></tr>
+<tr><td><span class="ltr">v</span></td><td>מהירות</td><td><span class="ltr">m/s</span> או <span class="ltr">km/h</span></td></tr>
+<tr><td><span class="ltr">d</span></td><td>דרך (מרחק)</td><td>מטר <span class="ltr">(m)</span> או ק"מ <span class="ltr">(km)</span></td></tr>
+<tr><td><span class="ltr">t</span></td><td>זמן</td><td>שנייה <span class="ltr">(s)</span> או שעה <span class="ltr">(h)</span></td></tr></table>
+<ul><li>מהירות קבועה: בכל שנייה עוברים <b>אותה דרך</b>.</li></ul>
+<div class="q">מכונית עברה <span class="ltr">150 km</span> ב־<span class="ltr">2 h</span>. מה מהירותה? <span class="reveal"><span class="ltr">v = 150 / 2 = 75 km/h</span></span></div>`},
+{title:"מהירות קבועה – בתמונה",html:`
+<svg viewBox="0 0 520 130" width="520">
+<line x1="20" y1="80" x2="500" y2="80" stroke="#475569" stroke-width="2"/>
+${[0,1,2,3,4].map(k=>`<g><rect x="${30+k*110}" y="58" width="40" height="20" rx="5" fill="#65A30D" opacity="${0.35+k*0.16}"/><line x1="${50+k*110}" y1="85" x2="${50+k*110}" y2="95" stroke="#0f172a"/><text x="${50+k*110}" y="112" text-anchor="middle" font-size="12">${k} s</text><text x="${50+k*110}" y="50" text-anchor="middle" font-size="12">${k*10} m</text></g>`).join('')}
+</svg>
+<ul><li>בכל שנייה המכונית מתקדמת <span class="ltr">10 m</span> ⇐ <span class="ltr">v = 10 m/s</span>.</li>
+<li>המרווחים בין התמונות <b>שווים</b> ⇐ מהירות קבועה.</li></ul>`},
+{title:"שלוש נוסחאות מאחת",html:`
+<div class="two">
+<svg viewBox="0 0 220 200" width="220">
+<polygon points="110,15 205,185 15,185" fill="#ecfccb" stroke="#65A30D" stroke-width="3"/>
+<line x1="55" y1="110" x2="165" y2="110" stroke="#65A30D" stroke-width="3"/><line x1="110" y1="110" x2="110" y2="185" stroke="#65A30D" stroke-width="3"/>
+<text x="110" y="85" text-anchor="middle" font-size="30" font-weight="bold">d</text>
+<text x="75" y="160" text-anchor="middle" font-size="30" font-weight="bold">v</text><text x="145" y="160" text-anchor="middle" font-size="30" font-weight="bold">t</text>
+</svg>
+<ul>
+<li>מהירות: <span class="ltr">v = d / t</span></li>
+<li>דרך: <span class="ltr">d = v · t</span></li>
+<li>זמן: <span class="ltr">t = d / v</span></li>
+<li>מכסים באצבע את מה שמחפשים – ורואים את הנוסחה!</li></ul></div>`},
+{title:"יחידות: m/s ו־km/h",html:`
+<ul><li><span class="ltr">1 km = 1000 m</span>, <span class="ltr">1 h = 3600 s</span></li>
+<li><span class="ltr">1 m/s = 3.6 km/h</span></li></ul>
+<svg viewBox="0 0 440 120" width="440">
+<rect x="20" y="40" width="120" height="50" rx="10" fill="#ecfccb" stroke="#65A30D" stroke-width="2"/><text x="80" y="72" text-anchor="middle" font-size="18" font-weight="bold">m/s</text>
+<rect x="300" y="40" width="120" height="50" rx="10" fill="#ecfccb" stroke="#65A30D" stroke-width="2"/><text x="360" y="72" text-anchor="middle" font-size="18" font-weight="bold">km/h</text>
+<path d="M150 55 L290 55" stroke="#16a34a" stroke-width="3" marker-end="url(#v2)"/><text x="220" y="45" text-anchor="middle" font-size="15">× 3.6</text>
+<path d="M290 78 L150 78" stroke="#dc2626" stroke-width="3" marker-end="url(#v3)"/><text x="220" y="105" text-anchor="middle" font-size="15">÷ 3.6</text>
+<defs><marker id="v2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#16a34a"/></marker><marker id="v3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#dc2626"/></marker></defs>
+</svg>
+<div class="q"><span class="ltr">20 m/s</span> = ? <span class="ltr">km/h</span> <span class="reveal"><span class="ltr">20 · 3.6 = 72 km/h</span></span></div>
+<div class="q"><span class="ltr">90 km/h</span> = ? <span class="ltr">m/s</span> <span class="reveal"><span class="ltr">90 / 3.6 = 25 m/s</span></span></div>`},
+{title:"מהירויות מוכרות",html:`
+<table><tr><th>מי</th><th><span class="ltr">m/s</span></th><th><span class="ltr">km/h</span></th></tr>
+<tr><td>הולך רגל</td><td>בערך <span class="ltr">1.5</span></td><td>בערך <span class="ltr">5</span></td></tr>
+<tr><td>רוכב אופניים</td><td>בערך <span class="ltr">5</span></td><td>בערך <span class="ltr">18</span></td></tr>
+<tr><td>מכונית בעיר</td><td>בערך <span class="ltr">14</span></td><td>בערך <span class="ltr">50</span></td></tr>
+<tr><td>מכונית בכביש 6</td><td>בערך <span class="ltr">30</span></td><td>בערך <span class="ltr">110</span></td></tr>
+<tr><td>ברדלס</td><td>בערך <span class="ltr">30</span></td><td>בערך <span class="ltr">110</span></td></tr>
+<tr><td>מטוס נוסעים</td><td>בערך <span class="ltr">250</span></td><td>בערך <span class="ltr">900</span></td></tr></table>`},
+{title:"תאוצה ותאוטה",html:`
+<div class="two"><div><ul>
+<li><b>תאוצה</b> – המהירות <b>גדלה</b> (מכונית יוצאת מרמזור ירוק).</li>
+<li><b>תאוטה</b> – המהירות <b>קטנה</b> (בלימה לפני מעבר חציה).</li>
+<li>בתאוצה – המרווחים בין התמונות גדלים. בתאוטה – קטנים.</li></ul></div>
+<svg viewBox="0 0 260 170" width="260">
+<text x="130" y="18" text-anchor="middle" font-size="13">תאוצה</text>
+${[0,8,30,68,120].map((x,k)=>`<circle cx="${20+x*1.8}" cy="40" r="8" fill="#65A30D" opacity="${0.3+k*0.17}"/>`).join('')}
+<text x="130" y="95" text-anchor="middle" font-size="13">תאוטה</text>
+${[0,52,90,112,120].map((x,k)=>`<circle cx="${20+x*1.8}" cy="120" r="8" fill="#dc2626" opacity="${0.3+k*0.17}"/>`).join('')}
+</svg></div>
+<div class="q">מכונית מגיעה לרמזור אדום – מה קורה לה? <span class="reveal">תאוטה – המהירות קטנה עד לעצירה</span></div>`},
+{title:"גרף דרך–זמן",html:`
+<div class="two">
+<svg viewBox="0 0 260 220" width="260">
+<line x1="40" y1="190" x2="250" y2="190" stroke="#0f172a" stroke-width="2"/><line x1="40" y1="190" x2="40" y2="10" stroke="#0f172a" stroke-width="2"/>
+<text x="245" y="210" font-size="13" text-anchor="end">זמן (s)</text><text x="45" y="16" font-size="13">דרך (m)</text>
+<line x1="40" y1="190" x2="220" y2="40" stroke="#65A30D" stroke-width="4"/>
+<line x1="40" y1="190" x2="230" y2="130" stroke="#2563eb" stroke-width="4"/>
+<line x1="40" y1="170" x2="230" y2="170" stroke="#dc2626" stroke-width="4"/>
+<text x="205" y="35" font-size="12" fill="#65A30D">מהיר</text><text x="215" y="122" font-size="12" fill="#2563eb">איטי</text><text x="200" y="162" font-size="12" fill="#dc2626">עומד</text>
+</svg>
+<ul><li>בתנועה במהירות קבועה הגרף הוא <b>קו ישר</b>.</li>
+<li>קו <b>תלול</b> יותר ⇐ מהירות <b>גדולה</b> יותר.</li>
+<li>קו <b>אופקי</b> ⇐ הגוף <b>עומד</b>.</li></ul></div>`},
+{title:"קוראים גרף",html:`
+<div class="two">
+<svg viewBox="0 0 260 220" width="260">
+<line x1="40" y1="190" x2="250" y2="190" stroke="#0f172a" stroke-width="2"/><line x1="40" y1="190" x2="40" y2="10" stroke="#0f172a" stroke-width="2"/>
+${[1,2,3,4].map(k=>`<line x1="${40+k*45}" y1="190" x2="${40+k*45}" y2="195" stroke="#0f172a"/><text x="${40+k*45}" y="208" text-anchor="middle" font-size="11">${k*10}</text>`).join('')}
+${[1,2,3].map(k=>`<line x1="35" y1="${190-k*50}" x2="40" y2="${190-k*50}" stroke="#0f172a"/><text x="30" y="${194-k*50}" text-anchor="end" font-size="11">${k*100}</text>`).join('')}
+<polyline points="40,190 130,90 175,90 220,40" fill="none" stroke="#65A30D" stroke-width="4"/>
+<text x="245" y="218" font-size="11" text-anchor="end">t (s)</text><text x="45" y="16" font-size="11">d (m)</text>
+</svg>
+<ul><li>0–20 שניות: עבר <span class="ltr">200 m</span> ⇐ <span class="ltr">v = 10 m/s</span></li>
+<li>20–30 שניות: <span class="reveal">עמד במקום (קו אופקי)</span></li>
+<li>30–40 שניות: <span class="reveal">עבר <span class="ltr">100 m</span> ב־<span class="ltr">10 s</span> ⇐ <span class="ltr">10 m/s</span></span></li></ul></div>`},
+{title:"סיכום",html:`
+<ul>
+<li>תנועה מתוארת ב<b>מהירות</b> וב<b>כיוון</b>.</li>
+<li>מהירות קבועה: <span class="ltr">v = d / t</span>, ומכאן <span class="ltr">d = v · t</span>, <span class="ltr">t = d / v</span>.</li>
+<li><span class="ltr">1 m/s = 3.6 km/h</span>: מ־<span class="ltr">m/s</span> ל־<span class="ltr">km/h</span> מכפילים ב־3.6.</li>
+<li>תאוצה – המהירות גדלה, תאוטה – המהירות קטנה.</li>
+<li>גרף דרך–זמן: קו ישר = מהירות קבועה, תלול יותר = מהיר יותר, אופקי = עומד.</li></ul>`},
+{title:"שאלה לכיתה 1",html:`
+<div class="q">רכבת נוסעת מתל אביב לחיפה, מרחק של <span class="ltr">90 km</span>, במהירות קבועה של <span class="ltr">120 km/h</span>. כמה זמן הנסיעה?</div>
+<p style="margin-top:14px"><span class="reveal"><span class="ltr">t = d / v = 90 / 120 = 0.75 h</span> = 45 דקות</span></p>`},
+{title:"שאלה לכיתה 2",html:`
+<div class="q">ילד רוכב על אופניים במהירות <span class="ltr">5 m/s</span> במשך <span class="ltr">2 דקות</span>. כמה מטרים עבר?</div>
+<p style="margin-top:14px"><span class="reveal">2 דקות = <span class="ltr">120 s</span> ⇐ <span class="ltr">d = 5 · 120 = 600 m</span></span></p>`},
+{title:"שאלה לכיתה 3",html:`
+<div class="q">מי מהיר יותר: ברדלס שרץ <span class="ltr">30 m/s</span> או מכונית שנוסעת <span class="ltr">100 km/h</span>?</div>
+<p style="margin-top:14px"><span class="reveal"><span class="ltr">30 · 3.6 = 108 km/h</span> – הברדלס מהיר יותר!</span></p>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

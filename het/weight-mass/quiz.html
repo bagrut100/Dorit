@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>בוחן: משקל ומסה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#DB2777;--t:#FCE8F1}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>בוחן: משקל ומסה</h1></div>
+<div class="wrap"><div class="box" id="quiz"></div></div>
+<script>window.QUIZ=[
+{q:'מהי מסה?',opts:['כמות החומר בגוף','הכוח שבו כדור הארץ מושך גוף','הנפח של הגוף','המהירות של הגוף'],a:0,why:'מסה – כמות החומר, ביחידות kg. הכוח שבו כדור הארץ מושך – זה המשקל.'},
+{q:'מהו משקל?',opts:['כוח המשיכה של גוף שמימי על הגוף','כמות החומר בגוף','הגודל של הגוף','סוג של אנרגיה'],a:0,why:'משקל הוא כוח – ולכן יש לו כיוון (למרכז הגוף השמימי) והוא נמדד בניוטון.'},
+{q:'באיזו יחידה מודדים משקל?',opts:['ניוטון (N)','קילוגרם (kg)','גרם (g)','מטר (m)'],a:0,why:'משקל הוא כוח, וכוח נמדד בניוטון.'},
+{q:'באיזה מכשיר מודדים מסה (כך שהתוצאה לא תלויה במקום)?',opts:['מאזני כפות','מד-כוח','מדחום','סרגל'],a:0,why:'מאזני כפות משווים לגוף משקולות ידועות – גם על הירח הם נשארים מאוזנים.'},
+{q:'לאן מכוון המשקל של אדם שעומד באוסטרליה?',opts:['למרכז כדור הארץ','כלפי מעלה, כי הוא "הפוך"','לכיוון ישראל','לכיוון הירח'],a:0,why:'בכל מקום על כדור הארץ – המשקל מכוון למרכז כדור הארץ, כלומר "למטה" עבור מי שעומד שם.'},
+{q:'אסטרונאוט שמסתו <span class="ltr">70 kg</span> מגיע לירח. מה מסתו שם?',opts:['<span class="ltr">70 kg</span>','<span class="ltr">11.7 kg</span>','<span class="ltr">0 kg</span>','<span class="ltr">420 kg</span>'],a:0,why:'המסה לא תלויה במקום. רק המשקל קטן על הירח (בערך פי 6).'},
+{q:'מה המשקל של גוף שמסתו <span class="ltr">3 kg</span> על כדור הארץ (<span class="ltr">g = 10 N/kg</span>)?',opts:['<span class="ltr">30 N</span>','<span class="ltr">3 N</span>','<span class="ltr">0.3 N</span>','<span class="ltr">13 N</span>'],a:0,why:'<span class="ltr">W = m · g = 3 kg × 10 N/kg = 30 N</span>.'},
+{q:'על הירח המשקל של גוף הוא בערך:',opts:['שישית מהמשקל על כדור הארץ','פי 6 מהמשקל על כדור הארץ','אפס','שווה למשקל על כדור הארץ'],a:0,why:'על הירח <span class="ltr">g = 1.6 N/kg</span> – בערך שישית מ-<span class="ltr">10 N/kg</span>.'},
+{q:'איפה משקלו של אותו גוף הכי גדול?',opts:['על צדק','על כדור הארץ','על מאדים','על הירח'],a:0,why:'על צדק <span class="ltr">g = 25 N/kg</span> – הכי גדול מבין האפשרויות.'},
+{q:'מטוס טס בגובה <span class="ltr">10 km</span>. משקל הנוסע במטוס לעומת משקלו על הקרקע:',opts:['קטן במעט','גדול במעט','אפס','גדול פי 10'],a:0,why:'ככל שמתרחקים ממרכז כדור הארץ המשיכה קטנה – אבל בגובה <span class="ltr">10 km</span> רק במעט.'},
+{q:'מד-כוח מראה <span class="ltr">20 N</span> על כדור הארץ. מה יראה על הירח עבור אותו גוף?',opts:['<span class="ltr">3.2 N</span>','<span class="ltr">20 N</span>','<span class="ltr">120 N</span>','<span class="ltr">0 N</span>'],a:0,why:'המסה <span class="ltr">2 kg</span>; על הירח <span class="ltr">2 kg × 1.6 N/kg = 3.2 N</span>.'},
+{q:'אילו גופים מושכים זה את זה בכוח הכובד?',opts:['כל הגופים שיש להם מסה','רק כוכבי לכת','רק גופים ממתכת','רק גופים טעונים חשמלית'],a:0,why:'כל שני גופים בעלי מסה נמשכים זה לזה – בין גופים קטנים המשיכה פשוט זעירה מאוד.'},
+{q:'"אני שוקל <span class="ltr">50 kg</span>" – מה נכון מבחינה פיזיקלית?',opts:['המסה <span class="ltr">50 kg</span>, המשקל <span class="ltr">500 N</span>','המשקל <span class="ltr">50 kg</span>','המסה <span class="ltr">500 N</span>','המסה והמשקל אותו דבר'],a:0,why:'קילוגרם הוא יחידת מסה. המשקל בניוטון: <span class="ltr">50 kg × 10 N/kg = 500 N</span>.'},
+{q:'למה אסטרונאוטים קופצים גבוה על הירח?',opts:['משקלם קטן, כי המשיכה של הירח חלשה','מסתם קטנה על הירח','אין על הירח כוח כובד בכלל','החליפה שלהם מעופפת'],a:0,why:'המשיכה של הירח חלשה יותר ← משקל קטן ← אותה קפיצה מגיעה גבוה יותר. המסה לא השתנתה, ויש כובד – אחרת לא היו נוחתים חזרה.'}
+];</script>
+<script src="../../lib/quiz.js"></script>
+</body></html>

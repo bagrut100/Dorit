@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תרגול: המנוף והמישור המשופע | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#CA8A04;--t:#FEF3C7}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>תרגול: המנוף והמישור המשופע</h1><span></span></div>
+<div class="wrap" id="problems"></div>
+<script>window.PROBLEMS=[
+{q:"על מנוף פועל כוח בצד אחד. חשבו את המכפלה \"כוח × זרוע\".",
+ data:["כוח: <span class='ltr'>F = 50 N</span>","מרחק מנקודת המשען: <span class='ltr'>d = 2 m</span>"],
+ ask:"מהי המכפלה F · d?",ans:100,unit:"N·m",tol:0.02,
+ hint:"פשוט מכפילים כוח במרחק.",
+ steps:["<span class='ltr'>F · d = 50 N · 2 m</span>","<span class='ltr'>F · d = 100 N·m</span>"]},
+{q:"מנוף מאוזן. בצד שמאל פועל כוח ידוע במרחק ידוע. בצד ימין הכוח נמצא במרחק ידוע.",
+ data:["<span class='ltr'>F₁ = 30 N</span>, <span class='ltr'>d₁ = 2 m</span>","<span class='ltr'>d₂ = 1 m</span>"],
+ ask:"מהו הכוח F₂ בצד ימין?",ans:60,unit:"N",tol:0.02,
+ hint:"<span class='ltr'>F₁ · d₁ = F₂ · d₂</span>",
+ steps:["<span class='ltr'>F₁ · d₁ = 30 N · 2 m = 60 N·m</span>","<span class='ltr'>F₂ · 1 m = 60 N·m</span>","<span class='ltr'>F₂ = 60 N</span> – מרחק חצי ⇐ כוח כפול."]},
+{q:"בנדנדה יושב אבא במרחק קטן מנקודת המשען. בתו רוצה לאזן אותו.",
+ data:["משקל האבא: <span class='ltr'>800 N</span>, מרחק: <span class='ltr'>0.5 m</span>","משקל הבת: <span class='ltr'>250 N</span>"],
+ ask:"באיזה מרחק מנקודת המשען צריכה הבת לשבת?",ans:1.6,unit:"m",tol:0.02,
+ hint:"חשבו קודם את F·d של האבא.",
+ steps:["צד האבא: <span class='ltr'>800 N · 0.5 m = 400 N·m</span>","צד הבת: <span class='ltr'>250 N · d = 400 N·m</span>","<span class='ltr'>d = 400 / 250 = 1.6 m</span>"]},
+{q:"בעזרת לום מרימים אבן. נקודת המשען קרובה לאבן. נניח g = 10 ניוטון לקילוגרם.",
+ data:["מסת האבן: <span class='ltr'>60 kg</span>","מרחק האבן מהמשען: <span class='ltr'>0.2 m</span>","מרחק היד מהמשען: <span class='ltr'>1.2 m</span>"],
+ ask:"באיזה כוח צריך ללחוץ בידיים?",ans:100,unit:"N",tol:0.02,
+ hint:"משקל האבן = מסה × 10.",
+ steps:["משקל האבן: <span class='ltr'>F₂ = 60 kg · 10 N/kg = 600 N</span>","<span class='ltr'>F₂ · d₂ = 600 N · 0.2 m = 120 N·m</span>","<span class='ltr'>F₁ = 120 N·m / 1.2 m = 100 N</span>","הזרוע של היד ארוכה פי 6 ⇐ הכוח קטן פי 6."]},
+{q:"מספריים: כשחותכים קרטון עבה, מכניסים אותו עמוק, קרוב לבורג.",
+ data:[],
+ ask:"הסבירו למה זה עוזר.",ans:null,
+ hint:"מהי נקודת המשען במספריים?",
+ steps:["הבורג הוא נקודת המשען.","הקרטון קרוב לבורג ⇐ זרוע המשא קצרה.","הידיים רחוקות מהבורג ⇐ זרוע הכוח ארוכה.","<span class='ltr'>F₁ · d₁ = F₂ · d₂</span>: כש־d₂ קטן, כוח יד קטן מספיק לכוח חיתוך גדול."]},
+{q:"מריצה: הגלגל הוא נקודת המשען, המשא באמצע והידיים בקצה.",
+ data:["משקל המשא: <span class='ltr'>400 N</span>","מרחק המשא מהגלגל: <span class='ltr'>0.5 m</span>","מרחק הידיים מהגלגל: <span class='ltr'>1.6 m</span>"],
+ ask:"באיזה כוח צריך להרים את הידיות?",ans:125,unit:"N",tol:0.02,
+ hint:"כאן המשא והכוח באותו צד של נקודת המשען, אבל הכלל זהה.",
+ steps:["<span class='ltr'>F₂ · d₂ = 400 N · 0.5 m = 200 N·m</span>","<span class='ltr'>F₁ · 1.6 m = 200 N·m</span>","<span class='ltr'>F₁ = 200 / 1.6 = 125 N</span>"]},
+{q:"על מוט מאוזן יש משקולת בצד שמאל. בצד ימין תולים משקולת במרחק כפול. נניח g = 10 ניוטון לקילוגרם.",
+ data:["צד שמאל: <span class='ltr'>4 kg</span> במרחק <span class='ltr'>0.3 m</span>","צד ימין: מרחק <span class='ltr'>0.6 m</span>"],
+ ask:"מה צריכה להיות מסת המשקולת בצד ימין?",ans:2,unit:"kg",tol:0.02,
+ hint:"מרחק כפול ⇐ ...",
+ steps:["צד שמאל: <span class='ltr'>40 N · 0.3 m = 12 N·m</span>","צד ימין: <span class='ltr'>F · 0.6 m = 12 N·m ⇐ F = 20 N</span>","מסה: <span class='ltr'>20 N / 10 N/kg = 2 kg</span>"]},
+{q:"מעלים ארגז לגובה מסוים בעזרת רמפה (בלי חיכוך).",
+ data:["משקל הארגז: <span class='ltr'>W = 500 N</span>","גובה: <span class='ltr'>h = 1 m</span>","אורך הרמפה: <span class='ltr'>L = 4 m</span>"],
+ ask:"איזה כוח צריך להפעיל לאורך הרמפה?",ans:125,unit:"N",tol:0.02,
+ hint:"<span class='ltr'>F = W · h / L</span>",
+ steps:["<span class='ltr'>F = W · h / L</span>","<span class='ltr'>F = 500 N · 1 m / 4 m</span>","<span class='ltr'>F = 125 N</span> – פי 4 פחות מהרמה ישרה, אבל הולכים 4 מטר במקום 1 מטר."]},
+{q:"רוצים לבנות רמפה לכיסא גלגלים. האדם יכול לדחוף בכוח מוגבל (בלי חיכוך).",
+ data:["משקל האדם עם הכיסא: <span class='ltr'>W = 900 N</span>","גובה הכניסה: <span class='ltr'>h = 0.5 m</span>","כוח מרבי שהוא יכול להפעיל: <span class='ltr'>F = 75 N</span>"],
+ ask:"מה האורך הקצר ביותר של הרמפה?",ans:6,unit:"m",tol:0.02,
+ hint:"מתוך <span class='ltr'>F = W · h / L</span> מוצאים <span class='ltr'>L = W · h / F</span>.",
+ steps:["<span class='ltr'>L = W · h / F</span>","<span class='ltr'>L = 900 N · 0.5 m / 75 N</span>","<span class='ltr'>L = 6 m</span>"]},
+{q:"הכביש לירושלים או לגולן מתפתל (סרפנטינות) במקום לעלות ישר.",
+ data:[],
+ ask:"הסבירו בעזרת המישור המשופע מה מרוויחים ומה \"משלמים\".",ans:null,
+ hint:"מה קורה לשיפוע כשהכביש ארוך יותר לאותו גובה?",
+ steps:["הכביש המתפתל הוא מישור משופע ארוך לאותו הגובה.","<span class='ltr'>F = W · h / L</span>: כש־L גדול, הכוח שהמנוע צריך להפעיל קטן יותר והשיפוע מתון ובטוח יותר.","המחיר: הדרך ארוכה יותר, ולכן הנסיעה לוקחת יותר זמן."]}
+];</script>
+<script src="../../lib/problems.js"></script>
+</body></html>

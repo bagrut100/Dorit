@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תרגול: משקל ומסה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#DB2777;--t:#FCE8F1}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>תרגול: משקל ומסה</h1></div>
+<div class="wrap" id="problems"></div>
+<script>window.PROBLEMS=[
+{q:'ילקוט בית ספר מונח על כדור הארץ. נניח g = 10 ניוטון לקילוגרם.',data:['מסת הילקוט: <span class="ltr">m = 6 kg</span>','<span class="ltr">g = 10 N/kg</span>'],ask:'מה משקל הילקוט?',ans:60,unit:'N',hint:'<span class="ltr">W = m · g</span>',
+ steps:['נוסחה: <span class="ltr">W = m · g</span>.','הצבה: <span class="ltr">W = 6 kg × 10 N/kg</span>.','תשובה: <span class="ltr">W = 60 N</span>.']},
+{q:'אבטיח נשקל במד-כוח על כדור הארץ.',data:['קריאת מד-הכוח: <span class="ltr">W = 45 N</span>','<span class="ltr">g = 10 N/kg</span>'],ask:'מה מסת האבטיח?',ans:4.5,unit:'kg',hint:'<span class="ltr">m = W ÷ g</span>',
+ steps:['מ-<span class="ltr">W = m · g</span> נקבל <span class="ltr">m = W ÷ g</span>.','הצבה: <span class="ltr">m = 45 N ÷ 10 N/kg</span>.','תשובה: <span class="ltr">m = 4.5 kg</span>.']},
+{q:'אסטרונאוטית שמסתה (עם החליפה) <span class="ltr">120 kg</span> נוחתת על הירח.',data:['<span class="ltr">m = 120 kg</span>','על הירח: <span class="ltr">g = 1.6 N/kg</span>'],ask:'מה משקלה על הירח?',ans:192,unit:'N',hint:'אותה נוסחה, עם g של הירח.',
+ steps:['<span class="ltr">W = m · g</span>.','<span class="ltr">W = 120 kg × 1.6 N/kg</span>.','<span class="ltr">W = 192 N</span> (על כדור הארץ היא הייתה שוקלת <span class="ltr">1200 N</span>).']},
+{q:'אותה אסטרונאוטית מהשאלה הקודמת.',data:['מסה על כדור הארץ: <span class="ltr">120 kg</span>'],ask:'מה מסתה על הירח?',ans:120,unit:'kg',tol:0,hint:'האם כמות החומר משתנה כשעוברים מקום?',
+ steps:['מסה היא כמות החומר בגוף.','כמות החומר לא השתנתה בטיסה.','לכן המסה על הירח: <span class="ltr">120 kg</span>.']},
+{q:'רובוט חלל שמסתו <span class="ltr">50 kg</span> נשלח למאדים.',data:['<span class="ltr">m = 50 kg</span>','על מאדים: <span class="ltr">g = 3.7 N/kg</span>','על כדור הארץ: <span class="ltr">g = 10 N/kg</span>'],ask:'בכמה ניוטון קטן משקלו על מאדים לעומת כדור הארץ?',ans:315,unit:'N',hint:'חשבו את שני המשקלים וחסרו.',
+ steps:['על כדור הארץ: <span class="ltr">W = 50 kg × 10 N/kg = 500 N</span>.','על מאדים: <span class="ltr">W = 50 kg × 3.7 N/kg = 185 N</span>.','ההפרש: <span class="ltr">500 N − 185 N = 315 N</span>.']},
+{q:'גוף נשקל במד-כוח על צדק.',data:['קריאת מד-הכוח על צדק: <span class="ltr">75 N</span>','על צדק: <span class="ltr">g = 25 N/kg</span>'],ask:'מה מסת הגוף?',ans:3,unit:'kg',hint:'<span class="ltr">m = W ÷ g</span>, עם g של צדק.',
+ steps:['<span class="ltr">m = W ÷ g</span>.','<span class="ltr">m = 75 N ÷ 25 N/kg</span>.','<span class="ltr">m = 3 kg</span>.']},
+{q:'אבן נשקלת על כוכב לכת לא מוכר.',data:['מסת האבן: <span class="ltr">4 kg</span>','קריאת מד-הכוח: <span class="ltr">14.8 N</span>'],ask:'מה ערך g על כוכב הלכת? (איזה כוכב זה, לפי הטבלה בשיעור?)',ans:3.7,unit:'N/kg',hint:'<span class="ltr">g = W ÷ m</span>',
+ steps:['מ-<span class="ltr">W = m · g</span> נקבל <span class="ltr">g = W ÷ m</span>.','<span class="ltr">g = 14.8 N ÷ 4 kg = 3.7 N/kg</span>.','זה ערך g של מאדים.']},
+{q:'תלמידה שמסתה <span class="ltr">45 kg</span> מחזיקה תיק שמסתו <span class="ltr">5 kg</span> ועומדת על מאזני אמבטיה (שמודדים כוח).',data:['מסת התלמידה: <span class="ltr">45 kg</span>','מסת התיק: <span class="ltr">5 kg</span>','<span class="ltr">g = 10 N/kg</span>'],ask:'באיזה כוח (בניוטון) הם לוחצים יחד על המאזניים?',ans:500,unit:'N',hint:'חברו קודם את המסות.',
+ steps:['מסה כוללת: <span class="ltr">45 kg + 5 kg = 50 kg</span>.','המשקל הכולל: <span class="ltr">W = 50 kg × 10 N/kg = 500 N</span>.','זה הכוח שבו הם לוחצים על המאזניים.']},
+{q:'יוסי טוען: "על הירח אפשר להרים בקלות סלע שמסתו <span class="ltr">60 kg</span>, כי שם הוא שוקל רק בערך כמו סלע של <span class="ltr">10 kg</span> בכדור הארץ".',data:['מסת הסלע: <span class="ltr">60 kg</span>','על הירח: <span class="ltr">g = 1.6 N/kg</span>'],ask:'חשבו את משקל הסלע על הירח (בניוטון). האם יוסי צודק?',ans:96,unit:'N',hint:'השוו ל-<span class="ltr">10 kg × 10 N/kg</span>.',
+ steps:['משקל על הירח: <span class="ltr">W = 60 kg × 1.6 N/kg = 96 N</span>.','סלע של <span class="ltr">10 kg</span> על כדור הארץ שוקל <span class="ltr">10 kg × 10 N/kg = 100 N</span>.','יוסי צודק בערך – להרים קל. אבל המסה <span class="ltr">60 kg</span> לא השתנתה, ולכן קשה באותה מידה להתחיל להזיז את הסלע הצידה או לעצור אותו.']},
+{q:'בלון מזג אוויר עולה לגובה רב מאוד מעל פני כדור הארץ.',data:[],ask:'מה קורה למשקל המכשירים שבבלון ומה קורה למסתם? הסבירו.',ans:null,hint:'מה קורה לכוח המשיכה כשמתרחקים ממרכז כדור הארץ?',
+ steps:['ככל שמתרחקים ממרכז כדור הארץ – כוח המשיכה קטן.','לכן <b>המשקל</b> של המכשירים קטן (מעט מאוד בגובה של עשרות קילומטרים).','<b>המסה</b> לא משתנה – כמות החומר נשארת אותה כמות.']}
+];</script>
+<script src="../../lib/problems.js"></script>
+</body></html>

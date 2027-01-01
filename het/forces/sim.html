@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: כוחות וסוגיהם | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#1D4ED8;--t:#E6F1FB}
+.dyn{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+@media(max-width:600px){.dyn{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: כוחות וסוגיהם</h1></div>
+<div class="wrap">
+<div class="box sim">
+ <h2>שני ילדים דוחפים ארגז</h2>
+ <p class="muted">מסת הארגז <span class="ltr">20 kg</span>. הילד הכחול דוחף ימינה ← והילד האדום דוחף שמאלה. נניח g = 10 ניוטון לקילוגרם.</p>
+ <canvas id="cv"></canvas>
+ <div class="controls">
+  <label>כוח הילד הכחול (ימינה): <input type="range" id="fl" min="0" max="100" step="5" value="50"><span class="ltr" id="flv">50 N</span></label>
+  <label>כוח הילד האדום (שמאלה): <input type="range" id="fr" min="0" max="100" step="5" value="50"><span class="ltr" id="frv">50 N</span></label>
+  <label><input type="checkbox" id="fric" checked> חיכוך עם הרצפה</label>
+  <button class="btn soft" id="stop">עצירה והתחלה מחדש</button>
+ </div>
+ <div class="readout"><span id="rNet"></span><span id="rFric"></span><span id="rV"></span><span id="rState"></span></div>
+ <div class="task">1. קבעו את שני הכוחות ל-<span class="ltr">50 N</span>. האם הארגז זז? מה הכוח השקול?</div>
+ <div class="task">2. עם חיכוך: הגדילו רק את הכוח הכחול. מאיזה כוח בערך הארגז מתחיל לזוז? (החיכוך המרבי כאן <span class="ltr">40 N</span>)</div>
+ <div class="task">3. בטלו את החיכוך. תנו לארגז מהירות בעזרת כוח כחול גדול, ואז השוו את שני הכוחות. מה קורה למהירות? (רמז: כוחות מאוזנים ≠ עצירה!)</div>
+ <div class="task">4. עם חיכוך: כשהארגז נע ימינה, הפסיקו את שני הכוחות (0 ו-0). מה קורה ולמה?</div>
+</div>
+
+<div class="box sim">
+ <h2>מד-כוח (דינמומטר)</h2>
+ <div class="dyn">
+  <canvas id="dv"></canvas>
+  <div>
+   <div class="controls"><label>מסת המשקולת: <input type="range" id="m" min="0.1" max="1" step="0.1" value="0.3"><span class="ltr" id="mv">0.3 kg</span></label></div>
+   <div class="readout"><span id="dR"></span><span id="dS"></span></div>
+   <div class="task">5. תלו משקולות שונות. כמה ניוטון מראה מד-הכוח למשקולת של <span class="ltr">0.5 kg</span>? ומה קורה להתארכות הקפיץ כשמכפילים את המסה?</div>
+  </div>
+ </div>
+</div>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const M=20,g=10,MU=0.2,FMAX=MU*M*g; // 40 N
+let W=600,H=260,x=0,v=0,off=0;
+function size(){const r=window.devicePixelRatio||1;W=cv.parentElement.clientWidth-48;if(W<260)W=260;H=Math.round(Math.min(300,Math.max(220,W*0.42)));
+ cv.width=W*r;cv.height=H*r;cv.style.height=H+'px';ctx.setTransform(r,0,0,r,0,0);}
+size();addEventListener('resize',size);
+function arrow(x1,y1,x2,y2,col,w){ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||5;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ const a=Math.atan2(y2-y1,x2-x1),s=12;ctx.beginPath();ctx.moveTo(x2+Math.cos(a)*4,y2+Math.sin(a)*4);ctx.lineTo(x2-s*Math.cos(a-0.45),y2-s*Math.sin(a-0.45));ctx.lineTo(x2-s*Math.cos(a+0.45),y2-s*Math.sin(a+0.45));ctx.closePath();ctx.fill();}
+function kid(cx,gy,col,dir){ctx.fillStyle=col;ctx.beginPath();ctx.roundRect?ctx.roundRect(cx-14,gy-80,28,55,8):ctx.rect(cx-14,gy-80,28,55);ctx.fill();
+ ctx.fillStyle='#fcd34d';ctx.beginPath();ctx.arc(cx,gy-92,13,0,7);ctx.fill();
+ ctx.strokeStyle='#334155';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx-6,gy-26);ctx.lineTo(cx-10,gy);ctx.moveTo(cx+6,gy-26);ctx.lineTo(cx+10,gy);ctx.stroke();
+ ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(cx,gy-66);ctx.lineTo(cx+dir*26,gy-60);ctx.stroke();}
+let last=performance.now();
+function step(t){let dt=Math.min(0.05,(t-last)/1000);last=t;
+ const FL=+$('fl').value,FR=+$('fr').value,fr=$('fric').checked;
+ const app=FL-FR;let f=0;
+ if(fr){ if(Math.abs(v)<1e-3){ if(Math.abs(app)<=FMAX){f=-app;v=0;} else f=-Math.sign(app)*FMAX; } else f=-Math.sign(v)*FMAX; }
+ let net=app+f;let nv=v+net/M*dt;
+ if(fr&&v!==0&&Math.sign(nv)!==Math.sign(v)&&Math.abs(app)<=FMAX){nv=0;}
+ v=nv; if(Math.abs(v)<1e-4&&fr&&Math.abs(app)<=FMAX)v=0;
+ off+=v*dt*40; // 40 px per metre
+ draw(FL,FR,app,f,fr);requestAnimationFrame(step);}
+function draw(FL,FR,app,f,fr){ctx.clearRect(0,0,W,H);const gy=H-50,bw=Math.min(120,W*0.22),bh=80,bx=W/2-bw/2;
+ ctx.fillStyle='#e2e8f0';ctx.fillRect(0,gy,W,H-gy);ctx.strokeStyle='#94a3b8';ctx.lineWidth=2;
+ const sp=60;let s0=-(((off%sp)+sp)%sp);for(let xx=s0;xx<W;xx+=sp){ctx.beginPath();ctx.moveTo(xx,gy);ctx.lineTo(xx-14,gy+18);ctx.stroke();}
+ ctx.fillStyle='#fbbf24';ctx.strokeStyle='#92400e';ctx.lineWidth=2;ctx.fillRect(bx,gy-bh,bw,bh);ctx.strokeRect(bx,gy-bh,bw,bh);
+ ctx.beginPath();ctx.moveTo(bx,gy-bh);ctx.lineTo(bx+bw,gy);ctx.moveTo(bx+bw,gy-bh);ctx.lineTo(bx,gy);ctx.stroke();
+ ctx.fillStyle='#92400e';ctx.font='bold 15px Heebo';ctx.textAlign='center';ctx.fillText('20 kg',W/2,gy-bh-8);
+ // kids: left kid pushes right (blue), right kid pushes left (red)
+ if(FL>0)kid(bx-34,gy,'#2563eb',1); if(FR>0)kid(bx+bw+34,gy,'#dc2626',-1);
+ const sc=Math.min(1.3,(W*0.2)/100);const ay=gy-bh/2;
+ if(FL>0)arrow(bx+4,ay-12,bx+4+FL*sc,ay-12,'#2563eb',5);
+ if(FR>0)arrow(bx+bw-4,ay+12,bx+bw-4-FR*sc,ay+12,'#dc2626',5);
+ if(fr&&Math.abs(f)>0.5)arrow(W/2,gy-4,W/2+f*sc,gy-4,'#7C3AED',4);
+ const net=app+f;ctx.font='bold 15px Heebo';
+ if(Math.abs(net)>0.5){arrow(W/2,28,W/2+net*sc,28,'#16A34A',6);ctx.fillStyle='#16A34A';ctx.fillText('כוח שקול',W/2,16);}
+ else{ctx.fillStyle='#16A34A';ctx.fillText('כוח שקול = 0',W/2,24);}
+ ctx.fillStyle='#334155';ctx.font='14px Heebo';ctx.fillText('מהירות: '+Math.abs(v).toFixed(2)+' m/s '+(v>0.005?'→':v<-0.005?'←':''),W/2,H-14);
+ $('flv').textContent=FL+' N';$('frv').textContent=FR+' N';
+ $('rNet').textContent='כוח שקול: '+Math.abs(net).toFixed(0)+' N';
+ $('rFric').textContent=fr?'חיכוך: '+Math.abs(f).toFixed(0)+' N':'ללא חיכוך';
+ $('rV').textContent='מהירות: '+Math.abs(v).toFixed(2)+' m/s';
+ let st;if(Math.abs(net)<0.5)st=Math.abs(v)<0.005?'מנוחה – כוחות מאוזנים':'מהירות קבועה – כוחות מאוזנים';else st=(Math.sign(net)===Math.sign(v)||v===0)?'התנועה מואצת':'התנועה מואטת';
+ $('rState').textContent=st;}
+$('stop').onclick=()=>{v=0;off=0;$('fl').value=50;$('fr').value=50;};
+requestAnimationFrame(step);
+
+// dynamometer
+const dv=$('dv'),d=dv.getContext('2d');let DW=200,DH=300;
+function dsize(){const r=window.devicePixelRatio||1;DW=Math.min(200,dv.parentElement.clientWidth);dv.width=DW*r;dv.height=DH*r;dv.style.height=DH+'px';dv.style.width=DW+'px';d.setTransform(r,0,0,r,0,0);ddraw();}
+function ddraw(){const m=+$('m').value,F=m*g,cx=DW/2;d.clearRect(0,0,DW,DH);
+ const top=20,pxN=18,stretch=F*pxN; // 18 px per N
+ d.fillStyle='#475569';d.fillRect(cx-40,6,80,10);
+ d.fillStyle='#e2e8f0';d.strokeStyle='#475569';d.lineWidth=2;d.fillRect(cx-30,top,60,215);d.strokeRect(cx-30,top,60,215);
+ d.font='11px Heebo';d.textAlign='right';d.fillStyle='#334155';
+ for(let n=0;n<=10;n++){const y=top+20+n*pxN;d.beginPath();d.moveTo(cx-30,y);d.lineTo(cx-(n%5?22:16),y);d.stroke();d.fillText(n,cx-34,y+4);}
+ d.textAlign='left';d.fillText('N',cx+34,top+14);
+ const yEnd=top+20+stretch;d.strokeStyle='#1D4ED8';d.lineWidth=2;d.beginPath();d.moveTo(cx,top+4);d.lineTo(cx,top+14);
+ const coils=12;for(let k=0;k<coils;k++){const y1=top+14+(yEnd-top-14)*(k+0.5)/coils;d.lineTo(cx+(k%2?-10:10),y1);}d.lineTo(cx,yEnd);d.stroke();
+ d.strokeStyle='#DC2626';d.lineWidth=3;d.beginPath();d.moveTo(cx-30,yEnd);d.lineTo(cx+22,yEnd);d.stroke();
+ d.strokeStyle='#334155';d.lineWidth=2;d.beginPath();d.moveTo(cx,yEnd);d.lineTo(cx,248);d.stroke();
+ const h=18+m*30;d.fillStyle='#64748b';d.fillRect(cx-22,248,44,h);d.fillStyle='#fff';d.font='bold 12px Heebo';d.textAlign='center';d.fillText(m.toFixed(1)+' kg',cx,248+h/2+4);
+ $('mv').textContent=m.toFixed(1)+' kg';$('dR').textContent='קריאת מד-הכוח: '+F.toFixed(0)+' N';$('dS').textContent='התארכות הקפיץ: '+(F*0.5).toFixed(1)+' cm';}
+$('m').oninput=ddraw;addEventListener('resize',dsize);dsize();
+})();
+</script>
+</body></html>

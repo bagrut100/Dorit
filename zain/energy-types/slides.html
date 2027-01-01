@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: סוגי אנרגיה והמרות אנרגיה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#D97706;--t:#FDF2DC}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: סוגי אנרגיה והמרות אנרגיה</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:"מהי אנרגיה?",html:`
+<div class="big">אנרגיה היא היכולת לגרום לשינוי</div>
+<ul>
+<li>כדי להזיז, לחמם, להאיר, להשמיע קול או לשנות צורה — צריך אנרגיה.</li>
+<li>אנרגיה מודדים ביחידה <b>ג'אול</b> (סימן: <span class="ltr">J</span>), על שם המדען ג'יימס ג'אול.</li>
+<li>אנרגיה לא רואים — רואים את מה שהיא עושה.</li>
+</ul>
+<svg viewBox="0 0 520 130" width="520">
+<circle cx="70" cy="60" r="32" fill="#FCD34D"/><g stroke="#F59E0B" stroke-width="4"><line x1="70" y1="12" x2="70" y2="0"/><line x1="70" y1="108" x2="70" y2="120"/><line x1="22" y1="60" x2="8" y2="60"/><line x1="118" y1="60" x2="132" y2="60"/></g>
+<text x="70" y="128" text-anchor="middle" font-size="15">שמש מחממת</text>
+<rect x="200" y="50" width="90" height="40" rx="10" fill="#3B82F6"/><circle cx="220" cy="92" r="11" fill="#1f2937"/><circle cx="270" cy="92" r="11" fill="#1f2937"/><g stroke="#94a3b8" stroke-width="3"><line x1="300" y1="58" x2="330" y2="58"/><line x1="300" y1="72" x2="340" y2="72"/></g>
+<text x="250" y="128" text-anchor="middle" font-size="15">מכונית נוסעת</text>
+<path d="M430 30 a30 30 0 1 1 0.1 0" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/><rect x="418" y="88" width="24" height="18" fill="#64748b"/>
+<text x="430" y="128" text-anchor="middle" font-size="15">נורה מאירה</text>
+</svg>`},
+{title:"סוגי אנרגיה",html:`
+<table>
+<tr><th>סוג האנרגיה</th><th>מתי יש אותה?</th><th>דוגמה</th></tr>
+<tr><td>אנרגיית גובה (פוטנציאלית)</td><td>גוף נמצא בגובה</td><td>ספר על מדף, מים בסכר</td></tr>
+<tr><td>אנרגיית תנועה (קינטית)</td><td>גוף נע</td><td>מכונית נוסעת, רוח</td></tr>
+<tr><td>אנרגיה אלסטית</td><td>גוף מתוח או מכווץ</td><td>קפיץ, גומייה, קשת</td></tr>
+<tr><td>אנרגיה כימית</td><td>אגורה בחומרים</td><td>מזון, דלק, סוללה</td></tr>
+<tr><td>אנרגיה חשמלית</td><td>זרם חשמלי</td><td>שקע, סוללה במעגל</td></tr>
+<tr><td>חום / אנרגיה תרמית</td><td>תנועת חלקיקי החומר</td><td>מים חמים, תנור</td></tr>
+<tr><td>קול</td><td>רעידות שעוברות באוויר</td><td>תוף, רמקול</td></tr>
+<tr><td>קרינה (אור)</td><td>אור וקרינה</td><td>שמש, נורה</td></tr>
+</table>`},
+{title:"אנרגיית גובה",html:`
+<div class="two"><div>
+<ul>
+<li>לגוף שנמצא בגובה יש <b>אנרגיית גובה</b>.</li>
+<li>ככל שהגוף <b>גבוה יותר</b> — יש לו יותר אנרגיית גובה.</li>
+<li>ככל שהגוף <b>כבד יותר</b> — יש לו יותר אנרגיית גובה.</li>
+<li>כשהגוף נופל, האנרגיה הזו יכולה לעשות משהו: לשבור, להזיז, להפעיל טורבינה.</li>
+</ul></div>
+<svg viewBox="0 0 300 240" width="300">
+<rect x="20" y="220" width="260" height="8" fill="#78716c"/>
+<rect x="40" y="60" width="90" height="8" fill="#a16207"/><rect x="170" y="150" width="90" height="8" fill="#a16207"/>
+<rect x="40" y="68" width="6" height="152" fill="#a16207"/><rect x="170" y="158" width="6" height="62" fill="#a16207"/>
+<circle cx="85" cy="44" r="16" fill="#D97706"/><circle cx="215" cy="134" r="16" fill="#D97706"/>
+<text x="85" y="95" text-anchor="middle" font-size="14">הרבה</text><text x="85" y="112" text-anchor="middle" font-size="14">אנרגיית גובה</text>
+<text x="215" y="185" text-anchor="middle" font-size="14">מעט</text><text x="215" y="202" text-anchor="middle" font-size="14">אנרגיית גובה</text>
+</svg></div>`},
+{title:"אנרגיית תנועה",html:`
+<div class="two"><div>
+<ul>
+<li>לכל גוף שנע יש <b>אנרגיית תנועה</b>.</li>
+<li>ככל שהגוף <b>מהיר יותר</b> — יותר אנרגיית תנועה.</li>
+<li>ככל שהגוף <b>כבד יותר</b> — יותר אנרגיית תנועה.</li>
+<li>גוף שעומד במקום — אנרגיית התנועה שלו אפס.</li>
+</ul></div>
+<svg viewBox="0 0 300 220" width="300">
+<rect x="150" y="30" width="110" height="44" rx="12" fill="#DC2626"/><circle cx="175" cy="76" r="12" fill="#1f2937"/><circle cx="235" cy="76" r="12" fill="#1f2937"/>
+<g stroke="#94a3b8" stroke-width="3"><line x1="80" y1="40" x2="135" y2="40"/><line x1="60" y1="54" x2="135" y2="54"/><line x1="90" y1="68" x2="135" y2="68"/></g>
+<text x="150" y="110" text-anchor="middle" font-size="15">מהירה: הרבה אנרגיית תנועה</text>
+<rect x="150" y="140" width="110" height="44" rx="12" fill="#2563EB"/><circle cx="175" cy="186" r="12" fill="#1f2937"/><circle cx="235" cy="186" r="12" fill="#1f2937"/>
+<line x1="120" y1="160" x2="135" y2="160" stroke="#94a3b8" stroke-width="3"/>
+<text x="150" y="215" text-anchor="middle" font-size="15">איטית: מעט אנרגיית תנועה</text>
+</svg></div>`},
+{title:"אנרגיה אלסטית וכימית",html:`
+<div class="two"><div>
+<p><b>אנרגיה אלסטית</b> — אגורה בגוף מתוח או מכווץ: קפיץ, גומייה, קשת, טרמפולינה. כשמשחררים — היא הופכת לתנועה.</p>
+<p style="margin-top:12px"><b>אנרגיה כימית</b> — אגורה בחומרים: מזון, דלק, עצים, גז בישול, סוללה. משתחררת בשריפה, בעיכול או בתגובה בסוללה.</p>
+</div>
+<svg viewBox="0 0 300 230" width="300">
+<path d="M60 20 Q150 110 60 200" fill="none" stroke="#92400E" stroke-width="7"/>
+<line x1="60" y1="20" x2="130" y2="110" stroke="#475569" stroke-width="2"/><line x1="60" y1="200" x2="130" y2="110" stroke="#475569" stroke-width="2"/>
+<line x1="130" y1="110" x2="40" y2="110" stroke="#1f2937" stroke-width="3"/><polygon points="40,110 54,103 54,117" fill="#1f2937"/>
+<text x="90" y="225" text-anchor="middle" font-size="14">קשת מתוחה</text>
+<rect x="200" y="60" width="50" height="110" rx="8" fill="#16A34A"/><rect x="215" y="50" width="20" height="10" fill="#475569"/>
+<text x="225" y="120" text-anchor="middle" font-size="26" fill="#fff">+</text>
+<text x="225" y="200" text-anchor="middle" font-size="14">סוללה</text>
+</svg></div>`},
+{title:"חשמל, חום, קול וקרינה",html:`
+<div class="two">
+<div><b>⚡ אנרגיה חשמלית</b><br>מגיעה בחוטים מתחנת הכוח או מסוללה ומפעילה מכשירים.</div>
+<div><b>🔥 חום / אנרגיה תרמית</b><br>חלקיקי החומר תמיד זזים. ככל שהם זזים מהר יותר — החומר חם יותר.</div>
+<div><b>🔊 קול</b><br>רעידות של גוף שעוברות באוויר עד לאוזן.</div>
+<div><b>☀️ קרינה (אור)</b><br>אור השמש, אור של נורה, קרינה של תנור חימום. עוברת גם בריק — מהשמש עד אלינו!</div>
+</div>
+<div class="q">באילו סוגי אנרגיה אתם משתמשים הבוקר מאז שהתעוררתם? <span class="reveal">למשל: חשמלית (טלפון), כימית (ארוחת בוקר), חום (מקלחת חמה), קרינה (אור), קול (שעון מעורר)</span></div>`},
+{title:"המרת אנרגיה: גוף נופל",html:`
+<div class="two"><div>
+<p><b>המרת אנרגיה</b> = אנרגיה משנה את <b>הסוג</b> שלה.</p>
+<ul>
+<li>תפוח נופל מעץ: אנרגיית גובה ← אנרגיית תנועה.</li>
+<li>למעלה: הרבה גובה, אין תנועה.</li>
+<li>למטה: אין גובה, הרבה תנועה.</li>
+<li>מפל מים: המים למעלה — גובה; בנפילה — תנועה. בתחנת כוח הידרואלקטרית התנועה מסובבת טורבינה ← חשמל.</li>
+</ul></div>
+<svg viewBox="0 0 280 260" width="280">
+<line x1="40" y1="250" x2="260" y2="250" stroke="#78716c" stroke-width="4"/>
+<circle cx="80" cy="30" r="14" fill="#DC2626"/><circle cx="80" cy="130" r="14" fill="#DC2626" opacity=".6"/><circle cx="80" cy="230" r="14" fill="#DC2626" opacity=".35"/>
+<line x1="80" y1="50" x2="80" y2="110" stroke="#1f2937" stroke-width="2" stroke-dasharray="5 4"/><line x1="80" y1="150" x2="80" y2="210" stroke="#1f2937" stroke-width="2" stroke-dasharray="5 4"/>
+<g font-size="12"><text x="120" y="22">גובה</text><rect x="160" y="12" width="90" height="12" fill="#D97706"/>
+<text x="120" y="122">גובה</text><rect x="160" y="112" width="45" height="12" fill="#D97706"/>
+<text x="120" y="142">תנועה</text><rect x="160" y="132" width="45" height="12" fill="#2563EB"/>
+<text x="120" y="232">תנועה</text><rect x="160" y="222" width="90" height="12" fill="#2563EB"/></g>
+</svg></div>`},
+{title:"המרות במכשירים חשמליים",html:`
+<table>
+<tr><th>מכשיר</th><th>נכנסת</th><th>יוצאת (מה שרצינו)</th><th>יוצאת גם</th></tr>
+<tr><td>קומקום חשמלי</td><td>חשמלית</td><td>חום במים</td><td>חום לאוויר, קול</td></tr>
+<tr><td>תנור אפייה</td><td>חשמלית</td><td>חום</td><td>אור (נורה בתנור)</td></tr>
+<tr><td>נורה</td><td>חשמלית</td><td>אור (קרינה)</td><td>חום</td></tr>
+<tr><td>מאוורר</td><td>חשמלית</td><td>תנועה (של הכנפיים והאוויר)</td><td>חום, קול</td></tr>
+<tr><td>רמקול</td><td>חשמלית</td><td>קול</td><td>חום</td></tr>
+<tr><td>לוח סולרי</td><td>קרינה (אור)</td><td>חשמלית</td><td>חום</td></tr>
+</table>
+<div class="q">מה משותף לכל העמודה האחרונה? <span class="reveal">כמעט בכל מכשיר חלק מהאנרגיה הופך לחום — המכשיר מתחמם.</span></div>`},
+{title:"תרשים זרימה של אנרגיה",html:`
+<p>תרשים זרימה מראה מאיפה האנרגיה באה ולאן היא הולכת. עובי החץ = כמה אנרגיה.</p>
+<svg viewBox="0 0 620 220" width="620">
+<rect x="450" y="80" width="150" height="60" rx="12" fill="#FDE68A" stroke="#D97706" stroke-width="3"/><text x="525" y="108" text-anchor="middle" font-size="17" font-weight="700">אנרגיה חשמלית</text><text x="525" y="128" text-anchor="middle" font-size="15" direction="ltr">100 J</text>
+<rect x="280" y="85" width="110" height="50" rx="25" fill="#fff" stroke="#475569" stroke-width="3"/><text x="335" y="116" text-anchor="middle" font-size="17" font-weight="700">נורה</text>
+<path d="M450 110 L395 110" stroke="#D97706" stroke-width="22"/>
+<path d="M280 100 C230 100 220 45 160 45" stroke="#EAB308" stroke-width="5" fill="none"/><polygon points="150,45 166,37 166,53" fill="#EAB308"/>
+<path d="M280 120 C230 120 220 170 168 170" stroke="#DC2626" stroke-width="19" fill="none"/><polygon points="148,170 170,156 170,184" fill="#DC2626"/>
+<rect x="20" y="20" width="125" height="50" rx="12" fill="#FEF9C3" stroke="#EAB308" stroke-width="2"/><text x="82" y="42" text-anchor="middle" font-size="15" font-weight="700">אור</text><text x="82" y="61" text-anchor="middle" font-size="14" direction="ltr">10 J</text>
+<rect x="20" y="145" width="125" height="50" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><text x="82" y="167" text-anchor="middle" font-size="15" font-weight="700">חום</text><text x="82" y="186" text-anchor="middle" font-size="14" direction="ltr">90 J</text>
+</svg>
+<div class="q">נורת להט מקבלת <span class="ltr">100 J</span> ונותנת <span class="ltr">10 J</span> אור. כמה הפכה לחום? <span class="reveal"><span class="ltr">100 − 10 = 90 J</span></span></div>`},
+{title:"מעבר אנרגיה",html:`
+<div class="two"><div>
+<p><b>מעבר אנרגיה</b> = אנרגיה עוברת <b>מגוף לגוף</b> (הסוג יכול להישאר אותו סוג).</p>
+<ul>
+<li>כדורי ביליארד: הכדור הלבן נעצר, והכדור השני מתחיל לנוע. אנרגיית התנועה <b>עברה</b> מכדור לכדור.</li>
+<li>כוס תה מתקררת: חום <b>עובר</b> מהתה לאוויר בחדר.</li>
+</ul></div>
+<svg viewBox="0 0 300 230" width="300">
+<rect x="10" y="10" width="280" height="90" rx="10" fill="#15803D"/>
+<circle cx="200" cy="55" r="18" fill="#fff"/><circle cx="163" cy="55" r="18" fill="#DC2626"/>
+<line x1="270" y1="55" x2="228" y2="55" stroke="#fff" stroke-width="3"/><polygon points="222,55 234,48 234,62" fill="#fff"/>
+<line x1="135" y1="55" x2="60" y2="55" stroke="#FDE68A" stroke-width="4"/><polygon points="50,55 64,46 64,64" fill="#FDE68A"/>
+<path d="M110 150 h80 v60 a10 10 0 0 1 -10 10 h-60 a10 10 0 0 1 -10 -10 z" fill="#92400E"/><path d="M190 165 a16 16 0 0 1 0 32" fill="none" stroke="#92400E" stroke-width="6"/>
+<path d="M130 140 q-8 -12 0 -24 q8 -12 0 -24" fill="none" stroke="#DC2626" stroke-width="3"/><path d="M160 140 q-8 -12 0 -24 q8 -12 0 -24" fill="none" stroke="#DC2626" stroke-width="3"/>
+<text x="60" y="180" text-anchor="middle" font-size="14">חום עובר</text><text x="60" y="198" text-anchor="middle" font-size="14">לאוויר</text>
+</svg></div>`},
+{title:"המרה או מעבר?",html:`
+<table>
+<tr><th>המרה</th><th>מעבר</th></tr>
+<tr><td>הסוג משתנה</td><td>האנרגיה עוברת לגוף אחר</td></tr>
+<tr><td>סוללה ← חשמל ← אור</td><td>כף יד קרה מתחממת מכוס חמה</td></tr>
+<tr><td>גומייה מתוחה ← תנועה של אבן בקלע</td><td>כדור באולינג מפיל פינים</td></tr>
+</table>
+<p style="margin-top:14px"><b>לרוב זה קורה יחד!</b></p>
+<ul>
+<li><b>חימום מים על גז:</b> כימית (בגז) ← חום בלהבה (המרה) ← החום עובר לסיר ולמים (מעבר).</li>
+<li><b>נסיעת מכונית:</b> כימית (בדלק) ← תנועה + חום + קול (המרה); החום עובר לאוויר והמנוע מחמם את הסביבה (מעבר).</li>
+</ul>`},
+{title:"לא כל האנרגיה מנוצלת",html:`
+<div class="two"><div>
+<ul>
+<li>בכל מכשיר חלק מהאנרגיה הופך ל<b>חום</b> שלא רצינו בו.</li>
+<li>לכן מטען של טלפון, מחשב נייד וטלוויזיה מתחממים — אף שהם לא נועדו לחמם.</li>
+<li>האנרגיה לא "נעלמת" — היא עוברת לסביבה כחום.</li>
+<li>נורת לד מבזבזת פחות מנורת להט — לכן היא חסכונית.</li>
+</ul></div>
+<svg viewBox="0 0 260 230" width="260">
+<rect x="70" y="30" width="110" height="180" rx="16" fill="#1f2937"/><rect x="80" y="45" width="90" height="145" rx="6" fill="#60A5FA"/>
+<path d="M200 80 q10 -12 0 -24 q-10 -12 0 -24" fill="none" stroke="#DC2626" stroke-width="3"/>
+<path d="M220 110 q10 -12 0 -24 q-10 -12 0 -24" fill="none" stroke="#DC2626" stroke-width="3"/>
+<path d="M50 110 q10 -12 0 -24 q-10 -12 0 -24" fill="none" stroke="#DC2626" stroke-width="3"/>
+<text x="125" y="228" text-anchor="middle" font-size="14">טלפון בטעינה מתחמם</text>
+</svg></div>`},
+{title:"סיכום",html:`
+<ul>
+<li>אנרגיה = היכולת לגרום לשינוי. יחידה: ג'אול (<span class="ltr">J</span>).</li>
+<li>סוגים: גובה, תנועה, אלסטית, כימית, חשמלית, חום, קול, קרינה.</li>
+<li><b>המרה</b> — האנרגיה משנה סוג. <b>מעבר</b> — האנרגיה עוברת מגוף לגוף.</li>
+<li>תרשים זרימה מראה מה נכנס ומה יוצא. מה שנכנס = סכום כל מה שיוצא.</li>
+<li>בכל מכשיר חלק מהאנרגיה הופך לחום — המכשיר והסביבה מתחממים.</li>
+</ul>`},
+{title:"שאלה לכיתה 1",html:`
+<div class="q">ילד קופץ על טרמפולינה. אילו המרות אנרגיה קורות מהרגע שהוא בנקודה הגבוהה ביותר עד שהטרמפולינה הכי מתוחה?</div>
+<p style="margin-top:14px"><span class="reveal">גובה ← תנועה (בנפילה) ← אלסטית (הטרמפולינה נמתחת והילד מאט). קצת הופך גם לחום ולקול.</span></p>`},
+{title:"שאלה לכיתה 2",html:`
+<div class="q">מאוורר קיבל <span class="ltr">500 J</span> אנרגיה חשמלית. <span class="ltr">350 J</span> הפכו לאנרגיית תנועה של האוויר, <span class="ltr">20 J</span> לקול. כמה הפך לחום?</div>
+<p style="margin-top:14px"><span class="reveal"><span class="ltr">500 − 350 − 20 = 130 J</span> חום. לכן המנוע של המאוורר מתחמם.</span></p>`},
+{title:"שאלה לכיתה 3",html:`
+<div class="q">לוח סולרי על גג בית בנגב מפעיל מקרר. ציירו תרשים זרימה: מה נכנס ללוח ומה יוצא?</div>
+<p style="margin-top:14px"><span class="reveal">קרינה (אור השמש) ← לוח סולרי ← אנרגיה חשמלית (רוב הקרינה דווקא הופך לחום בלוח!) ← במקרר: החשמל מפעיל מנוע (תנועה), וחום נפלט מאחורי המקרר.</span></p>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

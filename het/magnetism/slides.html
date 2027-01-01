@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: כוח מגנטי ואלקטרומגנט | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#4F46E5;--t:#E9E8FD}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: כוח מגנטי ואלקטרומגנט</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:`מגנטים סביבנו`,html:`
+<div class="q">איפה פגשתם מגנט השבוע?</div>
+<ul>
+<li>מגנטים על המקרר, סוגר של תיק או של ארון, רמקול ואוזניות.</li>
+<li>מנוע חשמלי במאוורר, גנרטור בתחנת כוח.</li>
+<li>מצפן – עוזר לנווט כבר אלפי שנים.</li>
+</ul>
+<div class="big">כוח מגנטי – כוח שפועל <u>מרחוק</u>, בלי מגע</div>`},
+{title:`מה המגנט מושך?`,html:`
+<div class="two">
+<div><b style="color:#16A34A">נמשכים למגנט:</b><ul><li>ברזל ופלדה (מסמרים, אטבים)</li><li>ניקל, קובלט</li></ul></div>
+<div><b style="color:#DC2626">לא נמשכים:</b><ul><li>אלומיניום, נחושת, זהב</li><li>פלסטיק, עץ, נייר, זכוכית</li></ul></div>
+</div>
+<div class="q">פחית שתייה מאלומיניום – האם מגנט ימשוך אותה? <span class="reveal">לא! לא כל מתכת נמשכת – רק ברזל, ניקל וקובלט (ופלדה שמכילה ברזל)</span></div>`},
+{title:`שני קטבים: צפון ודרום`,html:`
+<svg viewBox="0 0 600 190" width="600">
+<rect x="190" y="20" width="110" height="40" fill="#DC2626"/><rect x="300" y="20" width="110" height="40" fill="#2563EB"/>
+<text x="245" y="48" text-anchor="middle" font-size="22" fill="#fff" font-weight="800">N</text><text x="355" y="48" text-anchor="middle" font-size="22" fill="#fff" font-weight="800">S</text>
+<text x="300" y="80" text-anchor="middle" font-size="15" fill="#475569">מגנט מוט: קוטב צפון (N) וקוטב דרום (S)</text>
+<g font-size="18" text-anchor="middle">
+<rect x="40" y="100" width="80" height="34" fill="#DC2626"/><rect x="120" y="100" width="80" height="34" fill="#2563EB"/><text x="80" y="123" fill="#fff">N</text><text x="160" y="123" fill="#fff">S</text>
+<rect x="220" y="100" width="80" height="34" fill="#DC2626"/><rect x="300" y="100" width="80" height="34" fill="#2563EB"/><text x="260" y="123" fill="#fff">N</text><text x="340" y="123" fill="#fff">S</text>
+<text x="210" y="160" fill="#16A34A" font-weight="700">S מול N – נמשכים</text>
+<rect x="400" y="100" width="70" height="34" fill="#2563EB"/><rect x="470" y="100" width="70" height="34" fill="#DC2626"/><text x="435" y="123" fill="#fff">S</text><text x="505" y="123" fill="#fff">N</text>
+<rect x="555" y="100" width="40" height="34" fill="#DC2626"/><text x="575" y="123" fill="#fff">N</text>
+<text x="500" y="160" fill="#DC2626" font-weight="700">N מול N – נדחים</text>
+</g>
+</svg>
+<div class="big">קטבים שונים נמשכים, קטבים זהים נדחים</div>
+<ul><li>לכל מגנט יש תמיד שני קטבים: צפון (N) ודרום (S).</li><li>חותכים מגנט לשניים? מקבלים <b>שני</b> מגנטים קטנים – כל אחד עם N ו־S!</li></ul>`},
+{title:`הכוח נחלש עם המרחק`,html:`
+<svg viewBox="0 0 600 170" width="600">
+<rect x="30" y="30" width="60" height="30" fill="#DC2626"/><rect x="90" y="30" width="60" height="30" fill="#2563EB"/>
+<circle cx="180" cy="45" r="12" fill="#9ca3af" stroke="#111"/><line x1="165" y1="45" x2="150" y2="45" stroke="#16A34A" stroke-width="6"/>
+<text x="230" y="50" font-size="16">קרוב – כוח חזק</text>
+<rect x="30" y="100" width="60" height="30" fill="#DC2626"/><rect x="90" y="100" width="60" height="30" fill="#2563EB"/>
+<circle cx="380" cy="115" r="12" fill="#9ca3af" stroke="#111"/><line x1="366" y1="115" x2="358" y2="115" stroke="#16A34A" stroke-width="6"/>
+<text x="470" y="120" font-size="16">רחוק – כוח חלש</text>
+</svg>
+<ul><li>ככל שהמגנט <b>קרוב</b> יותר לגוף – הכוח <b>חזק</b> יותר.</li><li>במרחק גדול הכוח כמעט לא מורגש.</li></ul>
+<div class="q">למה מגנט של מקרר לא נדבק דרך מחברת עבה? <span class="reveal">המחברת מרחיקה את המגנט מהברזל, והכוח נחלש</span></div>`},
+{title:`שדה מגנטי וקווי שדה`,html:`
+<svg viewBox="0 0 560 250" width="560">
+<g fill="none" stroke="#4F46E5" stroke-width="2">
+<path d="M200,125 C170,40 390,40 360,125"/><path d="M200,125 C150,0 410,0 360,125"/>
+<path d="M200,125 C170,210 390,210 360,125"/><path d="M200,125 C150,250 410,250 360,125"/>
+<path d="M200,125 L60,125"/><path d="M360,125 L500,125"/>
+<path d="M200,125 C120,90 80,60 50,40"/><path d="M200,125 C120,160 80,190 50,210"/>
+<path d="M360,125 C440,90 480,60 510,40"/><path d="M360,125 C440,160 480,190 510,210"/>
+</g>
+<g fill="#4F46E5"><path d="M286,62 l-10,-5 l0,10 z"/><path d="M286,188 l-10,-5 l0,10 z"/></g>
+<rect x="200" y="105" width="80" height="40" fill="#DC2626"/><rect x="280" y="105" width="80" height="40" fill="#2563EB"/>
+<text x="240" y="133" text-anchor="middle" font-size="22" fill="#fff" font-weight="800">N</text><text x="320" y="133" text-anchor="middle" font-size="22" fill="#fff" font-weight="800">S</text>
+</svg>
+<ul>
+<li>סביב מגנט יש <b>שדה מגנטי</b> – האזור שבו פועל הכוח המגנטי.</li>
+<li>מציירים אותו ב<b>קווי שדה</b>: יוצאים מ־N ונכנסים ל־S.</li>
+<li>במקום שבו הקווים <b>צפופים</b> (ליד הקטבים) – השדה חזק.</li>
+<li>אפשר "לראות" את הקווים עם נסורת ברזל על דף מעל המגנט.</li>
+</ul>`},
+{title:`המצפן`,html:`
+<div class="two">
+<div><svg viewBox="0 0 220 220" width="220">
+<circle cx="110" cy="110" r="95" fill="#fff" stroke="#111" stroke-width="4"/>
+<g font-size="20" font-weight="800" text-anchor="middle"><text x="110" y="38">N</text><text x="110" y="198">S</text><text x="192" y="117">E</text><text x="28" y="117">W</text></g>
+<polygon points="110,45 98,110 122,110" fill="#DC2626"/><polygon points="110,175 98,110 122,110" fill="#94a3b8"/><circle cx="110" cy="110" r="6" fill="#111"/>
+</svg></div>
+<div><ul>
+<li>מחט המצפן היא <b>מגנט קטן</b> שיכול להסתובב בחופשיות.</li>
+<li>כדור הארץ מתנהג כמו מגנט ענק – המחט מצביעה צפונה.</li>
+<li>ליד מגנט, המחט מסתובבת לכיוון קווי השדה שלו.</li>
+<li>ה־N של המחט נמשך ל־S של מגנט אחר.</li>
+</ul></div>
+</div>
+<div class="q">מקרבים את קוטב N של מגנט למצפן. לאן יפנה הקצה N של המחט? <span class="reveal">הרחק מהמגנט – קטבים זהים נדחים (הקצה S של המחט יפנה אל המגנט)</span></div>`},
+{title:`גילוי: זרם חשמלי יוצר שדה מגנטי`,html:`
+<svg viewBox="0 0 560 170" width="560">
+<line x1="40" y1="60" x2="520" y2="60" stroke="#B45309" stroke-width="6"/>
+<line x1="470" y1="40" x2="390" y2="40" stroke="#DC2626" stroke-width="3" marker-end="url(#ma)"/>
+<defs><marker id="ma" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker></defs>
+<text x="430" y="30" text-anchor="middle" font-size="15" fill="#DC2626">זרם</text>
+<circle cx="280" cy="120" r="32" fill="#fff" stroke="#111" stroke-width="3"/><polygon points="255,112 305,120 255,128" fill="#DC2626"/><circle cx="280" cy="120" r="4"/>
+<text x="280" y="168" text-anchor="middle" font-size="15">המחט זזה כשהזרם עובר!</text>
+</svg>
+<ul><li>מתחת לתיל שעובר בו זרם, מחט המצפן <b>סוטה</b>.</li><li>כשמפסיקים את הזרם – המחט חוזרת להצביע צפונה.</li><li>מסקנה: <b>זרם חשמלי יוצר סביבו שדה מגנטי</b>. על זה בנוי האלקטרומגנט.</li></ul>`},
+{title:`האלקטרומגנט`,html:`
+<svg viewBox="0 0 600 200" width="600">
+<rect x="160" y="75" width="280" height="50" rx="6" fill="#9ca3af" stroke="#111"/><text x="300" y="150" text-anchor="middle" font-size="15">ליבת ברזל</text>
+<g fill="none" stroke="#B45309" stroke-width="5">
+<path d="M180,70 v60"/><path d="M205,70 v60"/><path d="M230,70 v60"/><path d="M255,70 v60"/><path d="M280,70 v60"/><path d="M305,70 v60"/><path d="M330,70 v60"/><path d="M355,70 v60"/><path d="M380,70 v60"/><path d="M405,70 v60"/><path d="M420,70 v60"/>
+</g>
+<polyline points="180,130 180,180 280,180" fill="none" stroke="#111" stroke-width="3"/><polyline points="320,180 420,180 420,130" fill="none" stroke="#111" stroke-width="3"/>
+<line x1="290" y1="165" x2="290" y2="195" stroke="#111" stroke-width="3"/><line x1="305" y1="172" x2="305" y2="188" stroke="#111" stroke-width="6"/>
+<text x="120" y="107" text-anchor="middle" font-size="24" font-weight="800" fill="#DC2626">N</text><text x="480" y="107" text-anchor="middle" font-size="24" font-weight="800" fill="#2563EB">S</text>
+<text x="300" y="40" text-anchor="middle" font-size="16">סליל של תיל מבודד מלופף סביב ליבת ברזל</text>
+</svg>
+<ul>
+<li>אלקטרומגנט = <b>סליל</b> שעובר בו זרם (בדרך כלל עם <b>ליבת ברזל</b>).</li>
+<li>יש זרם ← הוא מגנט. אין זרם ← הוא מפסיק להיות מגנט.</li>
+<li>היתרון הגדול: אפשר <b>להדליק ולכבות</b> אותו, ולשנות את החוזק שלו.</li>
+</ul>`},
+{title:`מה משפיע על חוזק האלקטרומגנט?`,html:`
+<table>
+<tr><th>משנים…</th><th>החוזק…</th></tr>
+<tr><td>מגדילים את <b>הזרם</b></td><td>גדל ⬆</td></tr>
+<tr><td>מגדילים את <b>מספר הכריכות</b> בסליל</td><td>גדל ⬆</td></tr>
+<tr><td>מכניסים <b>ליבת ברזל</b> לסליל</td><td>גדל מאוד ⬆⬆</td></tr>
+<tr><td>מנתקים את הזרם</td><td>כמעט מתאפס</td></tr>
+</table>
+<svg viewBox="0 0 520 110" width="520">
+<g fill="none" stroke="#B45309" stroke-width="4"><path d="M40,30 v50"/><path d="M70,30 v50"/><path d="M100,30 v50"/></g><text x="70" y="100" text-anchor="middle" font-size="14">3 כריכות</text>
+<g fill="#9ca3af" stroke="#111"><rect x="150" y="45" width="30" height="20"/><rect x="190" y="45" width="30" height="20" transform="rotate(20 205 55)"/></g><text x="190" y="100" text-anchor="middle" font-size="14">מרים 2 אטבים</text>
+<g fill="none" stroke="#B45309" stroke-width="4"><path d="M290,30 v50"/><path d="M305,30 v50"/><path d="M320,30 v50"/><path d="M335,30 v50"/><path d="M350,30 v50"/><path d="M365,30 v50"/></g><text x="328" y="100" text-anchor="middle" font-size="14">6 כריכות</text>
+<g fill="#9ca3af" stroke="#111"><rect x="400" y="20" width="30" height="16"/><rect x="440" y="35" width="30" height="16"/><rect x="405" y="52" width="30" height="16"/><rect x="450" y="65" width="30" height="16"/></g><text x="450" y="100" text-anchor="middle" font-size="14">מרים יותר</text>
+</svg>`},
+{title:`היפוך הקטבים`,html:`
+<div class="two">
+<div><svg viewBox="0 0 260 130" width="260">
+<rect x="60" y="45" width="140" height="40" fill="#9ca3af"/><g stroke="#B45309" stroke-width="4"><line x1="75" y1="40" x2="75" y2="90"/><line x1="100" y1="40" x2="100" y2="90"/><line x1="125" y1="40" x2="125" y2="90"/><line x1="150" y1="40" x2="150" y2="90"/><line x1="175" y1="40" x2="175" y2="90"/></g>
+<text x="40" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">N</text><text x="220" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#2563EB">S</text>
+<text x="130" y="120" text-anchor="middle" font-size="15">זרם בכיוון אחד</text></svg></div>
+<div><svg viewBox="0 0 260 130" width="260">
+<rect x="60" y="45" width="140" height="40" fill="#9ca3af"/><g stroke="#B45309" stroke-width="4"><line x1="75" y1="40" x2="75" y2="90"/><line x1="100" y1="40" x2="100" y2="90"/><line x1="125" y1="40" x2="125" y2="90"/><line x1="150" y1="40" x2="150" y2="90"/><line x1="175" y1="40" x2="175" y2="90"/></g>
+<text x="40" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#2563EB">S</text><text x="220" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">N</text>
+<text x="130" y="120" text-anchor="middle" font-size="15">זרם בכיוון ההפוך</text></svg></div>
+</div>
+<ul><li>הופכים את הסוללה (את כיוון הזרם) ← <b>הקטבים מתחלפים</b>: N הופך ל־S ולהפך.</li><li>מגנט קבוע לא יכול לעשות זאת – האלקטרומגנט כן.</li></ul>
+<div class="q">מצפן ליד אלקטרומגנט מראה לכיוון מסוים. הופכים את הזרם. מה קורה למחט? <span class="reveal">מסתובבת ומצביעה לכיוון ההפוך</span></div>`},
+{title:`שימושים באלקטרומגנט`,html:`
+<div class="two">
+<div><svg viewBox="0 0 260 200" width="260">
+<line x1="130" y1="0" x2="130" y2="60" stroke="#111" stroke-width="3"/>
+<rect x="85" y="60" width="90" height="28" rx="6" fill="#4F46E5"/><text x="130" y="80" text-anchor="middle" font-size="13" fill="#fff">אלקטרומגנט</text>
+<g fill="#6b7280" stroke="#111"><rect x="80" y="92" width="100" height="14"/><rect x="95" y="106" width="70" height="12"/></g>
+<g fill="#78716c"><rect x="20" y="170" width="60" height="25"/><rect x="90" y="175" width="80" height="20"/><rect x="180" y="165" width="60" height="30"/></g>
+<text x="130" y="150" text-anchor="middle" font-size="14">מנוף במגרש גרוטאות</text>
+</svg></div>
+<div><ul>
+<li><b>מנוף גרוטאות</b>: מדליקים – מרים ברזל; מכבים – מפיל במקום הרצוי.</li>
+<li><b>פעמון חשמלי</b>: האלקטרומגנט מושך את הפטיש, המעגל נפתח, הפטיש חוזר – וחוזר חלילה.</li>
+<li><b>רמקול, מנוע חשמלי, מנעול חשמלי בדלת</b>.</li>
+<li>מגנטים קבועים: מדבקות מגנטיות למקרר, סוגרים.</li>
+</ul></div>
+</div>`},
+{title:`איך עובד פעמון חשמלי?`,html:`
+<svg viewBox="0 0 560 210" width="560">
+<path d="M420,60 a50,50 0 1,1 0,100 a50,50 0 1,1 0,-100" fill="#FDE68A" stroke="#111" stroke-width="2"/><text x="420" y="115" text-anchor="middle" font-size="14">פעמון</text>
+<rect x="150" y="90" width="70" height="40" fill="#9ca3af"/><g stroke="#B45309" stroke-width="4"><line x1="160" y1="85" x2="160" y2="135"/><line x1="175" y1="85" x2="175" y2="135"/><line x1="190" y1="85" x2="190" y2="135"/><line x1="205" y1="85" x2="205" y2="135"/></g>
+<text x="185" y="160" text-anchor="middle" font-size="14">אלקטרומגנט</text>
+<line x1="240" y1="40" x2="240" y2="150" stroke="#374151" stroke-width="6"/><line x1="240" y1="70" x2="350" y2="110" stroke="#374151" stroke-width="5"/><circle cx="360" cy="112" r="12" fill="#374151"/>
+<text x="300" y="60" text-anchor="middle" font-size="14">זרוע ברזל + פטיש</text>
+<g font-size="15"><text x="20" y="30">1. זרם עובר ← אלקטרומגנט מושך את הזרוע</text><text x="20" y="195">2. הפטיש מכה בפעמון, המגע נפתח, הזרם נפסק ← הזרוע חוזרת</text></g>
+</svg>
+<div class="big" style="font-size:1.2rem">אנרגיה חשמלית ← אנרגיית תנועה ← קול</div>`},
+{title:`רשות: כוח חשמלי`,html:`
+<div class="two">
+<div><svg viewBox="0 0 260 150" width="260">
+<circle cx="60" cy="40" r="22" fill="#DC2626"/><text x="60" y="48" text-anchor="middle" font-size="24" fill="#fff">+</text><circle cx="200" cy="40" r="22" fill="#2563EB"/><text x="200" y="48" text-anchor="middle" font-size="24" fill="#fff">−</text>
+<text x="130" y="48" text-anchor="middle" font-size="20">→ ←</text><text x="130" y="80" text-anchor="middle" font-size="15" fill="#16A34A">מטענים שונים נמשכים</text>
+<circle cx="60" cy="115" r="18" fill="#DC2626"/><text x="60" y="122" text-anchor="middle" font-size="20" fill="#fff">+</text><circle cx="200" cy="115" r="18" fill="#DC2626"/><text x="200" y="122" text-anchor="middle" font-size="20" fill="#fff">+</text>
+<text x="130" y="122" text-anchor="middle" font-size="20">← →</text><text x="130" y="147" text-anchor="middle" font-size="15" fill="#DC2626">מטענים זהים נדחים</text>
+</svg></div>
+<div><ul>
+<li>גם בין <b>מטענים חשמליים</b> פועל כוח מרחוק.</li>
+<li>משפשפים בלון בשיער ← הבלון נטען ← מושך פיסות נייר ושערות.</li>
+<li>דומה למגנטים: שונים נמשכים, זהים נדחים – אבל זה <b>כוח אחר</b>: מגנט לא מושך פיסות נייר, ובלון טעון מושך גם נייר ופלסטיק – לא רק ברזל.</li>
+</ul></div>
+</div>`},
+{title:`סיכום`,html:`
+<ul>
+<li>מגנט מושך ברזל, ניקל, קובלט. לא מושך אלומיניום, נחושת, פלסטיק.</li>
+<li>לכל מגנט קטבים N ו־S. שונים נמשכים, זהים נדחים.</li>
+<li>הכוח המגנטי פועל מרחוק ונחלש כשהמרחק גדל.</li>
+<li>קווי שדה: מ־N ל־S, צפופים ליד הקטבים. מחט מצפן = מגנט קטן.</li>
+<li>זרם חשמלי יוצר שדה מגנטי ← <b>אלקטרומגנט</b>: סליל + זרם (+ ליבת ברזל).</li>
+<li>חוזק גדל עם: זרם גדול יותר, יותר כריכות, ליבת ברזל. הופכים זרם ← הקטבים מתחלפים.</li>
+<li>שימושים: מנוף גרוטאות, פעמון, רמקול, מנוע.</li>
+</ul>`},
+{title:`שאלות לכיתה`,html:`
+<div class="q">1. יש לכם מוט מתכת בלי סימון. איך תבדקו אם הוא מגנט או סתם ברזל?</div>
+<p><span class="reveal">מקרבים אליו קוטב של מגנט ואחר כך את הקוטב השני. אם צד אחד של המוט <b>נדחה</b> – המוט הוא מגנט. ברזל רגיל רק נמשך לשני הקטבים.</span></p>
+<div class="q">2. אלקטרומגנט מרים 5 אטבים. מה אפשר לעשות כדי שירים 10?</div>
+<p><span class="reveal">להגדיל את הזרם (עוד סוללה), להוסיף כריכות, או להכניס ליבת ברזל אם אין.</span></p>
+<div class="q">3. למה במנוף גרוטאות משתמשים באלקטרומגנט ולא במגנט קבוע?</div>
+<p><span class="reveal">כי צריך גם <b>לשחרר</b> את הברזל – מכבים את הזרם והמטען נופל.</span></p>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

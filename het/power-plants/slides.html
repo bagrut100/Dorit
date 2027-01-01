@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: הפקת חשמל ומקורות אנרגיה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#0D9488;--t:#DFF5F2}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: הפקת חשמל ומקורות אנרגיה</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:`מאיפה מגיע החשמל בשקע?`,html:`
+<div class="q">כשאתם מחברים מטען לשקע – מאיפה מגיעה האנרגיה?</div>
+<ul>
+<li>החשמל מיוצר ב<b>תחנות כוח</b>, לפעמים במרחק מאות קילומטרים מהבית.</li>
+<li>הוא מגיע אלינו דרך <b>רשת החשמל</b>: קווי מתח גבוה, שנאים, כבלים.</li>
+<li>תחנת כוח לא "יוצרת" אנרגיה – היא <b>ממירה</b> אנרגיה מסוג אחד לאנרגיה חשמלית.</li>
+</ul>`},
+{title:`הלב של תחנת הכוח: טורבינה + גנרטור`,html:`
+<svg viewBox="0 0 640 210" width="640">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0D9488"/></marker></defs>
+<rect x="20" y="70" width="120" height="70" rx="12" fill="#FDE68A" stroke="#111" stroke-width="2"/><text x="80" y="110" text-anchor="middle" font-size="17">מקור אנרגיה</text>
+<line x1="145" y1="105" x2="205" y2="105" stroke="#0D9488" stroke-width="4" marker-end="url(#ar)"/>
+<g transform="translate(270,105)"><circle r="55" fill="#E0F2FE" stroke="#111" stroke-width="2"/>
+<g fill="#0EA5E9" stroke="#111"><path d="M0,0 L10,-50 L-10,-50 z"/><path d="M0,0 L50,10 L50,-10 z"/><path d="M0,0 L-10,50 L10,50 z"/><path d="M0,0 L-50,-10 L-50,10 z"/></g><circle r="8" fill="#111"/></g>
+<text x="270" y="185" text-anchor="middle" font-size="17">טורבינה מסתובבת</text>
+<line x1="325" y1="105" x2="420" y2="105" stroke="#111" stroke-width="6"/>
+<rect x="420" y="60" width="110" height="90" rx="10" fill="#C7D2FE" stroke="#111" stroke-width="2"/><text x="475" y="102" text-anchor="middle" font-size="17">גנרטור</text><text x="475" y="124" text-anchor="middle" font-size="13">(מגנט + סלילים)</text>
+<line x1="535" y1="105" x2="600" y2="105" stroke="#0D9488" stroke-width="4" marker-end="url(#ar)"/><text x="615" y="100" font-size="26">⚡</text>
+</svg>
+<ul>
+<li><b>טורבינה</b> – "גלגל עם להבים" שמסתובב כשקיטור, מים או רוח דוחפים אותו.</li>
+<li><b>גנרטור</b> – מחובר לטורבינה; מגנט שמסתובב ליד סלילי תיל יוצר זרם חשמלי.</li>
+<li>שרשרת כללית: אנרגיה של המקור ← אנרגיית תנועה ← אנרגיה חשמלית.</li>
+</ul>`},
+{title:`תחנת כוח קיטורית`,html:`
+<svg viewBox="0 0 640 200" width="640">
+<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0D9488"/></marker></defs>
+<rect x="15" y="80" width="100" height="70" fill="#374151"/><path d="M35,145 q10,-30 20,0 q10,-35 20,0 q10,-30 20,0" fill="#F97316"/><text x="65" y="172" text-anchor="middle" font-size="15">שריפת דלק</text>
+<rect x="30" y="30" width="70" height="40" rx="8" fill="#93C5FD" stroke="#111"/><text x="65" y="55" text-anchor="middle" font-size="14">דוד מים</text>
+<line x1="100" y1="50" x2="200" y2="50" stroke="#94a3b8" stroke-width="10"/><text x="150" y="38" text-anchor="middle" font-size="14">קיטור</text>
+<circle cx="245" cy="50" r="38" fill="#E0F2FE" stroke="#111"/><text x="245" y="55" text-anchor="middle" font-size="14">טורבינה</text>
+<line x1="283" y1="50" x2="350" y2="50" stroke="#111" stroke-width="6"/>
+<rect x="350" y="15" width="90" height="70" rx="8" fill="#C7D2FE" stroke="#111"/><text x="395" y="55" text-anchor="middle" font-size="14">גנרטור</text>
+<line x1="445" y1="50" x2="500" y2="50" stroke="#0D9488" stroke-width="4" marker-end="url(#ar2)"/><text x="540" y="56" text-anchor="middle" font-size="16">לרשת ⚡</text>
+<text x="330" y="130" text-anchor="middle" font-size="16" fill="#0D9488">אנרגיה כימית ← חום ← אנרגיית תנועה (קיטור וטורבינה) ← אנרגיה חשמלית</text>
+<text x="330" y="160" text-anchor="middle" font-size="15" fill="#475569">דלק: פחם, גז טבעי (או חום מבטן האדמה – גאותרמית)</text>
+</svg>
+<ul><li>בישראל: <b>אורות רבין</b> בחדרה – תחנת כוח גדולה שפעלה שנים רבות על פחם ועוברת לגז טבעי.</li><li><b>גאותרמית</b>: במקום לשרוף דלק, משתמשים בחום מבטן האדמה כדי להפיק קיטור.</li></ul>`},
+{title:`תחנה הידרואלקטרית (מים)`,html:`
+<svg viewBox="0 0 600 200" width="600">
+<path d="M20,40 L200,40 L200,190 L20,190 z" fill="#60A5FA"/><text x="110" y="80" text-anchor="middle" font-size="16" fill="#fff">מאגר מים גבוה</text>
+<rect x="200" y="20" width="30" height="170" fill="#9ca3af"/><text x="215" y="15" text-anchor="middle" font-size="13">סכר</text>
+<path d="M205,160 L330,160" stroke="#3B82F6" stroke-width="14"/>
+<circle cx="350" cy="160" r="26" fill="#E0F2FE" stroke="#111"/><text x="350" y="120" text-anchor="middle" font-size="14">טורבינה</text>
+<line x1="376" y1="160" x2="420" y2="160" stroke="#111" stroke-width="6"/><rect x="420" y="135" width="80" height="50" rx="8" fill="#C7D2FE" stroke="#111"/><text x="460" y="165" text-anchor="middle" font-size="14">גנרטור</text>
+<path d="M376,175 L590,190" stroke="#93C5FD" stroke-width="10"/>
+</svg>
+<div class="big" style="font-size:1.2rem">אנרגיית גובה של המים ← אנרגיית תנועה ← אנרגיה חשמלית</div>
+<ul><li>מקור <b>מתחדש</b>: השמש מאדה מים, הגשם ממלא שוב את המאגר.</li><li>בישראל יש מעט נהרות – אבל יש <b>תחנות שאיבה</b> (למשל בגלבוע): שואבים מים למעלה כשיש עודף חשמל, ומשחררים כשצריך.</li></ul>`},
+{title:`אנרגיית השמש – שתי דרכים`,html:`
+<div class="two">
+<div><b>1. פוטו־וולטאי (תאים סולאריים)</b>
+<svg viewBox="0 0 260 150" width="260"><circle cx="40" cy="35" r="22" fill="#FACC15"/><g stroke="#FACC15" stroke-width="3"><line x1="60" y1="50" x2="120" y2="85"/><line x1="55" y1="60" x2="100" y2="100"/></g>
+<g transform="translate(110,70) rotate(-15)"><rect width="130" height="55" fill="#1E3A8A" stroke="#111"/><g stroke="#93C5FD"><line x1="32" y1="0" x2="32" y2="55"/><line x1="65" y1="0" x2="65" y2="55"/><line x1="97" y1="0" x2="97" y2="55"/><line x1="0" y1="27" x2="130" y2="27"/></g></g></svg>
+אור ← אנרגיה חשמלית <b>ישירות</b>, בלי טורבינה.<br>דוגמה: לוחות על גגות ובשדות סולאריים.</div>
+<div><b>2. תרמו־סולארי (מגדל שמש)</b>
+<svg viewBox="0 0 260 150" width="260"><rect x="120" y="20" width="16" height="120" fill="#9ca3af"/><rect x="112" y="12" width="32" height="18" fill="#F97316"/>
+<g fill="#93C5FD" stroke="#111"><rect x="10" y="120" width="30" height="8" transform="rotate(-20 25 124)"/><rect x="50" y="125" width="30" height="8" transform="rotate(-15 65 129)"/><rect x="180" y="125" width="30" height="8" transform="rotate(15 195 129)"/><rect x="220" y="120" width="30" height="8" transform="rotate(20 235 124)"/></g>
+<g stroke="#FACC15" stroke-width="2"><line x1="25" y1="118" x2="120" y2="22"/><line x1="65" y1="122" x2="120" y2="28"/><line x1="195" y1="122" x2="140" y2="28"/><line x1="235" y1="118" x2="140" y2="22"/></g></svg>
+מראות מרכזות אור ← חום ← קיטור ← טורבינה ← חשמל.<br>דוגמה: <b>אשלים</b> בנגב.</div>
+</div>`},
+{title:`טורבינות רוח`,html:`
+<div class="two">
+<div><svg viewBox="0 0 220 240" width="220">
+<polygon points="105,90 115,90 122,235 98,235" fill="#e5e7eb" stroke="#111"/>
+<g transform="translate(110,85)"><path d="M0,0 L-6,-75 L6,-75 z" fill="#fff" stroke="#111"/><path d="M0,0 L-6,-75 L6,-75 z" fill="#fff" stroke="#111" transform="rotate(120)"/><path d="M0,0 L-6,-75 L6,-75 z" fill="#fff" stroke="#111" transform="rotate(240)"/><circle r="9" fill="#0D9488"/></g>
+<g stroke="#94a3b8" stroke-width="3"><line x1="5" y1="60" x2="40" y2="60"/><line x1="5" y1="90" x2="45" y2="90"/><line x1="5" y1="120" x2="40" y2="120"/></g>
+<text x="25" y="150" text-anchor="middle" font-size="14">רוח</text>
+</svg></div>
+<div><ul>
+<li>הרוח מסובבת את הלהבים ← הגנרטור שבראש התורן מייצר חשמל.</li>
+<li>אנרגיית תנועה של האוויר ← אנרגיית תנועה של הלהבים ← אנרגיה חשמלית.</li>
+<li>בישראל: חוות רוח ב<b>רמת הגולן</b>.</li>
+<li>חיסרון: כשאין רוח – אין ייצור.</li>
+</ul></div>
+</div>`},
+{title:`אנרגיה גרעינית (אורניום)`,html:`
+<ul>
+<li>בכור גרעיני, גרעינים של אטומי <b>אורניום</b> מתבקעים ומשחררים כמות עצומה של חום.</li>
+<li>החום מרתיח מים ← קיטור ← טורבינה ← גנרטור – כמו בתחנה קיטורית!</li>
+<li>אנרגיה גרעינית ← חום ← אנרגיית תנועה ← אנרגיה חשמלית.</li>
+</ul>
+<svg viewBox="0 0 560 120" width="560">
+<circle cx="60" cy="60" r="22" fill="#86EFAC" stroke="#111"/><text x="60" y="65" text-anchor="middle" font-size="12">U</text>
+<line x1="85" y1="60" x2="130" y2="60" stroke="#111" stroke-width="2"/>
+<circle cx="150" cy="40" r="14" fill="#86EFAC" stroke="#111"/><circle cx="155" cy="85" r="12" fill="#86EFAC" stroke="#111"/>
+<text x="220" y="50" font-size="26">🔥</text><text x="225" y="100" text-anchor="middle" font-size="14">חום</text>
+<text x="400" y="65" text-anchor="middle" font-size="16">← קיטור ← טורבינה ← חשמל</text>
+</svg>
+<div class="two"><div><b style="color:#16A34A">יתרון:</b> כמעט בלי פליטת פחמן דו־חמצני, הרבה אנרגיה מכמות קטנה של דלק.</div><div><b style="color:#DC2626">חיסרון:</b> פסולת רדיואקטיבית מסוכנת לאורך שנים רבות, סכנת תאונה. האורניום אינו מתחדש.</div></div>`},
+{title:`מתחדש או מתכלה?`,html:`
+<table>
+<tr><th>מקורות מתחדשים ♻️</th><th>מקורות מתכלים (לא מתחדשים)</th></tr>
+<tr><td>שמש</td><td>פחם</td></tr>
+<tr><td>רוח</td><td>נפט</td></tr>
+<tr><td>מים (הידרואלקטרי)</td><td>גז טבעי</td></tr>
+<tr><td>חום מבטן האדמה (גאותרמי)</td><td>אורניום</td></tr>
+</table>
+<ul><li><b>מתחדש</b> – הטבע "ממלא" אותו מחדש כל הזמן.</li><li><b>מתכלה</b> – נוצר במשך מיליוני שנים; מה שנשרף – לא חוזר.</li></ul>
+<div class="q">הגז הטבעי של ישראל (מאגרי תמר ולוויתן) – מתחדש או מתכלה? <span class="reveal">מתכלה – יום אחד המאגרים ייגמרו</span></div>`},
+{title:`השפעה על הסביבה`,html:`
+<div class="two">
+<div><svg viewBox="0 0 260 200" width="260">
+<rect x="40" y="90" width="100" height="100" fill="#6b7280"/><rect x="60" y="30" width="22" height="60" fill="#4b5563"/><rect x="100" y="45" width="22" height="45" fill="#4b5563"/>
+<g fill="#9ca3af" opacity="0.8"><circle cx="72" cy="20" r="14"/><circle cx="90" cy="8" r="12"/><circle cx="115" cy="32" r="12"/><circle cx="135" cy="18" r="14"/><circle cx="160" cy="10" r="12"/></g>
+<text x="200" y="100" text-anchor="middle" font-size="16">CO₂</text><text x="200" y="125" text-anchor="middle" font-size="14">זיהום אוויר</text>
+</svg></div>
+<div><ul>
+<li>שריפת פחם, נפט וגז פולטת <b>פחמן דו־חמצני (CO₂)</b> ומזהמים.</li>
+<li>CO₂ באטמוספרה ← <b>התחממות כדור הארץ</b> (התחממות גלובלית).</li>
+<li>זיהום אוויר פוגע בבריאות.</li>
+<li>גם למקורות מתחדשים יש מחיר: שטח, השפעה על ציפורים ונוף.</li>
+</ul></div>
+</div>`},
+{title:`איך מקטינים את הנזק?`,html:`
+<ul>
+<li>💡 <b>חיסכון באנרגיה</b>: לכבות אור ומזגן כשיוצאים, לא להשאיר מכשירים בהמתנה.</li>
+<li>🔆 <b>מכשירים יעילים</b>: נורות LED, מכשירים עם דירוג אנרגטי גבוה.</li>
+<li>☀️ <b>מקורות מתחדשים</b>: לוחות סולאריים על גגות, חוות רוח.</li>
+<li>🚿 <b>דוד שמש</b> – כמעט בכל בית בישראל: חימום מים בלי חשמל!</li>
+<li>🚌 תחבורה ציבורית, אופניים, הליכה.</li>
+</ul>
+<div class="q">נורת LED נותנת אותו אור כמו נורת להט ישנה, אבל צורכת פחות חשמל. לאן "הלכה" האנרגיה העודפת בנורה הישנה? <span class="reveal">לחום – נורת להט מבזבזת את רוב האנרגיה על חימום</span></div>`},
+{title:`בטיחות בחשמל`,html:`
+<div class="two">
+<div><ul>
+<li><b>קצר חשמלי</b>: הזרם עוקף את הצרכן דרך מסלול בלי התנגדות ← זרם עצום ← התחממות ושריפה.</li>
+<li><b>נתיך / מפסק פחת / מפסק אוטומטי</b> – מנתקים את המעגל כשהזרם גדול מדי או כשיש דליפה.</li>
+<li><b>הארקה</b> – חוט שמוליך זרם דולף לאדמה ולא דרך הגוף שלנו.</li>
+</ul></div>
+<div><svg viewBox="0 0 220 180" width="220">
+<rect x="40" y="20" width="140" height="140" rx="20" fill="#fff" stroke="#111" stroke-width="3"/>
+<rect x="75" y="60" width="12" height="40" rx="4" fill="#111"/><rect x="133" y="60" width="12" height="40" rx="4" fill="#111"/>
+<line x1="20" y1="170" x2="200" y2="10" stroke="#DC2626" stroke-width="10"/>
+<circle cx="110" cy="90" r="85" fill="none" stroke="#DC2626" stroke-width="8"/>
+</svg></div>
+</div>
+<ul><li>⚠️ <b>מים + חשמל = סכנה</b>: לא לגעת במכשיר חשמלי בידיים רטובות, לא להכניס מכשיר לאמבטיה.</li><li>⚠️ אף פעם לא להכניס חפצים לשקע, לא לגעת בחוט קרוע, לא לטפס על עמודי חשמל.</li></ul>`},
+{title:`סיכום`,html:`
+<ul>
+<li>בתחנת כוח: מקור אנרגיה ← (חום) ← טורבינה מסתובבת ← גנרטור ← חשמל.</li>
+<li>קיטורית (פחם/גז/גאותרמית), גרעינית – מחממים מים לקיטור.</li>
+<li>הידרואלקטרית – מים נופלים; רוח – אוויר נע; שתיהן מסובבות טורבינה.</li>
+<li>פוטו־וולטאי – אור הופך לחשמל ישירות; תרמו־סולארי – אור ← חום ← קיטור.</li>
+<li>מתחדשים: שמש, רוח, מים, גאותרמי. מתכלים: פחם, נפט, גז, אורניום.</li>
+<li>שריפת דלקים ← CO₂ ← התחממות גלובלית. פתרונות: חיסכון, יעילות, מתחדשים.</li>
+<li>בטיחות: קצר, נתיך/מפסק, הארקה, לא לשלב מים וחשמל.</li>
+</ul>`},
+{title:`שאלה לכיתה 1`,html:`
+<div class="q">כתבו את שרשרת המרות האנרגיה בתחנת כוח גרעינית.</div>
+<p><span class="reveal">אנרגיה גרעינית ← חום ← קיטור (אנרגיית תנועה) ← טורבינה ← גנרטור ← אנרגיה חשמלית</span></p>
+<div class="q">באיזה סוג תחנה אין טורבינה בכלל?</div>
+<p><span class="reveal">בתאים פוטו־וולטאיים – האור הופך לחשמל ישירות</span></p>`},
+{title:`שאלה לכיתה 2`,html:`
+<div class="q">טורבינת רוח מייצרת <span class="ltr">6000 kWh</span> ביום. בית ממוצע צורך <span class="ltr">20 kWh</span> ביום. לכמה בתים היא מספיקה?</div>
+<p><span class="reveal"><span class="ltr">6000 ÷ 20 = 300</span> בתים (בתנאי שיש רוח כל היום)</span></p>
+<div class="q">למה חברת החשמל לא יכולה לסמוך רק על שמש ורוח?</div>
+<p><span class="reveal">בלילה אין שמש ולפעמים אין רוח – צריך מקורות גיבוי או אגירת אנרגיה (סוללות, תחנות שאיבה)</span></p>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

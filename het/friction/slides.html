@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: כוח החיכוך | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#7C3AED;--t:#F1EAFE}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: כוח החיכוך</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:'כוח החיכוך',html:`
+<div class="big">למה כדור שמתגלגל על הדשא נעצר בסוף?</div>
+<svg viewBox="0 0 520 150" width="520">
+ <defs><marker id="b1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>
+ <rect x="10" y="118" width="500" height="22" fill="#4ade80"/>
+ <g fill="#15803d"><path d="M30 118 l4 -10 l4 10 M90 118 l4 -10 l4 10 M160 118 l4 -10 l4 10 M240 118 l4 -10 l4 10 M320 118 l4 -10 l4 10 M400 118 l4 -10 l4 10 M470 118 l4 -10 l4 10" stroke="#15803d" stroke-width="2"/></g>
+ <circle cx="80" cy="96" r="22" fill="#fff" stroke="#111" stroke-width="2" opacity=".35"/>
+ <circle cx="230" cy="96" r="22" fill="#fff" stroke="#111" stroke-width="2" opacity=".6"/>
+ <circle cx="340" cy="96" r="22" fill="#fff" stroke="#111" stroke-width="2"/>
+ <text x="210" y="50" text-anchor="middle" font-size="16">הכדור נע ימינה ומאט →</text>
+ <line x1="340" y1="124" x2="290" y2="124" stroke="#7C3AED" stroke-width="5" marker-end="url(#b1)"/>
+ <text x="420" y="60" font-size="15" fill="#7C3AED" text-anchor="middle">חיכוך מאט</text>
+</svg>
+<div class="q">מי "עוצר" את הכדור, אם אף אחד לא נוגע בו?</div>`},
+{title:'מהו חיכוך?',html:`
+<ul><li>חיכוך הוא <b>כוח מגע</b> שפועל בין שני משטחים שנוגעים זה בזה.</li>
+<li>הוא פועל <b>נגד התנועה</b> (או נגד הניסיון להזיז).</li>
+<li>גם משטח שנראה חלק – מלא "הרים ועמקים" זעירים שנתפסים זה בזה.</li></ul>
+<svg viewBox="0 0 520 160" width="520">
+ <rect x="0" y="0" width="520" height="160" fill="#f8fafc" rx="12"/>
+ <path d="M20 100 l20 -12 l15 10 l20 -14 l18 12 l14 -9 l22 14 l18 -10 l20 12 l16 -8 l20 12 l18 -12 l20 10 l22 -12 l16 10 l20 -10 l20 12 l18 -10 l22 12 l20 -10 l18 10 l20 -8 L500 100" stroke="#7C3AED" stroke-width="3" fill="none"/>
+ <path d="M20 100 L500 100 L500 150 L20 150 Z" fill="#c4b5fd" opacity=".35"/>
+ <path d="M60 90 l18 12 l20 -12 l18 10 l22 -12 l16 10 l20 -10 l20 12 l18 -10 l22 12 l20 -10 l18 10 l20 -8 l20 10 L340 60 L60 60 Z" fill="#fbbf24" opacity=".75"/>
+ <text x="200" y="45" text-anchor="middle" font-size="16">מבט "בזכוכית מגדלת" על שני משטחים</text>
+</svg>`},
+{title:'ממה תלוי החיכוך?',html:`
+<ul><li><b>סוג המשטחים</b> – משטח מחוספס (שטיח, נייר זכוכית) ← חיכוך גדול. משטח חלק (קרח) ← חיכוך קטן.</li>
+<li><b>כמה חזק המשטחים נלחצים זה לזה</b> – גוף כבד יותר נלחץ חזק יותר ← חיכוך גדול יותר.</li></ul>
+<svg viewBox="0 0 520 140" width="520">
+ <defs><marker id="b3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>
+ <rect x="20" y="100" width="220" height="14" fill="#bae6fd"/><text x="130" y="132" text-anchor="middle" font-size="14">קרח</text>
+ <rect x="100" y="70" width="60" height="30" fill="#60a5fa"/><line x1="100" y1="96" x2="80" y2="96" stroke="#7C3AED" stroke-width="3" marker-end="url(#b3)"/>
+ <rect x="280" y="100" width="220" height="14" fill="#a16207"/><g stroke="#713f12"><path d="M285 100 l4 -4 M300 100 l4 -4 M320 100 l4 -4 M345 100 l4 -4 M370 100 l4 -4 M400 100 l4 -4 M430 100 l4 -4 M460 100 l4 -4 M490 100 l4 -4"/></g>
+ <text x="390" y="132" text-anchor="middle" font-size="14">שטיח</text>
+ <rect x="360" y="70" width="60" height="30" fill="#60a5fa"/><line x1="360" y1="96" x2="300" y2="96" stroke="#7C3AED" stroke-width="5" marker-end="url(#b3)"/>
+ <text x="260" y="30" text-anchor="middle" font-size="15" fill="#7C3AED">אותה תיבה – חיכוך שונה</text>
+</svg>`},
+{title:'כבד יותר ← חיכוך גדול יותר',html:`
+<svg viewBox="0 0 520 170" width="520">
+ <defs><marker id="b4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker><marker id="b4d" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+ <rect x="20" y="130" width="480" height="14" fill="#d6b48a"/>
+ <rect x="80" y="90" width="80" height="40" fill="#60a5fa"/><line x1="120" y1="110" x2="120" y2="150" stroke="#334155" stroke-width="3" marker-end="url(#b4d)"/>
+ <line x1="80" y1="126" x2="50" y2="126" stroke="#7C3AED" stroke-width="3" marker-end="url(#b4)"/>
+ <rect x="320" y="50" width="80" height="40" fill="#60a5fa"/><rect x="320" y="90" width="80" height="40" fill="#60a5fa" stroke="#fff"/>
+ <line x1="360" y1="90" x2="360" y2="165" stroke="#334155" stroke-width="5" marker-end="url(#b4d)"/>
+ <line x1="320" y1="126" x2="260" y2="126" stroke="#7C3AED" stroke-width="5" marker-end="url(#b4)"/>
+ <text x="120" y="70" text-anchor="middle" font-size="15">תיבה אחת</text><text x="360" y="35" text-anchor="middle" font-size="15">שתי תיבות – פי 2 חיכוך</text>
+</svg>
+<div class="q">למה קשה יותר לדחוף ארון מלא מאשר ארון ריק? <span class="reveal">הארון המלא כבד יותר ונלחץ חזק יותר לרצפה – החיכוך גדול יותר.</span></div>`},
+{title:'חיכוך באוויר ובמים',html:`
+<ul><li><b>התנגדות האוויר</b> – מצנח מאט את הצניחה, רוכב אופניים מרגיש "רוח נגדית".</li>
+<li><b>התנגדות המים</b> – קשה יותר ללכת בתוך בריכה מאשר על היבשה. שחיינים לובשים בגד צמוד וכובע כדי להקטין התנגדות.</li>
+<li>ככל שנעים <b>מהר יותר</b> – ההתנגדות של האוויר או המים גדולה יותר.</li></ul>
+<svg viewBox="0 0 460 170" width="460">
+ <defs><marker id="b5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>
+ <path d="M110 30 q70 -40 140 0 z" fill="#f472b6"/><line x1="110" y1="30" x2="180" y2="110" stroke="#64748b"/><line x1="250" y1="30" x2="180" y2="110" stroke="#64748b"/><line x1="180" y1="0" x2="180" y2="110" stroke="none"/>
+ <circle cx="180" cy="115" r="9" fill="#fcd34d"/><rect x="172" y="124" width="16" height="26" fill="#1d4ed8"/>
+ <line x1="300" y1="140" x2="300" y2="60" stroke="#7C3AED" stroke-width="5" marker-end="url(#b5)"/><text x="315" y="100" font-size="15" text-anchor="start">התנגדות האוויר</text>
+</svg>`},
+{title:'חיכוך שעוזר לתנועה',html:`
+<ul><li><b>הליכה</b> – הנעל דוחפת את הרצפה אחורה, והחיכוך מאפשר לנו להתקדם. על רצפה רטובה ומבריקה – מחליקים!</li>
+<li><b>צמיגים</b> – החריצים בצמיג אוחזים בכביש. צמיג שחוק בגשם – מסוכן.</li>
+<li><b>בלמים</b> – רפידות הבלם משפשפות את הגלגל ועוצרות אותו.</li>
+<li>כתיבה בעיפרון, קשירת שרוכים, אחיזת כוס ביד – כולם בזכות חיכוך.</li></ul>
+<svg viewBox="0 0 460 130" width="460">
+ <defs><marker id="b6" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker><marker id="b6r" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker></defs>
+ <rect x="20" y="100" width="420" height="10" fill="#94a3b8"/>
+ <path d="M180 100 l10 -40 h40 l10 20 h30 v20 z" fill="#1e293b"/>
+ <line x1="230" y1="104" x2="170" y2="104" stroke="#DC2626" stroke-width="4" marker-end="url(#b6r)"/><text x="150" y="128" font-size="14" fill="#DC2626" text-anchor="middle">הנעל דוחפת אחורה</text>
+ <line x1="230" y1="90" x2="320" y2="90" stroke="#16A34A" stroke-width="4" marker-end="url(#b6)"/><text x="360" y="80" font-size="14" fill="#16A34A" text-anchor="middle">חיכוך דוחף קדימה</text>
+</svg>`},
+{title:'חיכוך שמפריע לתנועה',html:`
+<ul><li>כדור שמתגלגל – מאט ונעצר.</li>
+<li>במנוע של מכונית החלקים משתפשפים, מתחממים ונשחקים.</li>
+<li>קשה לגרור ארגז כבד על הרצפה.</li></ul>
+<p><b>איך מקטינים חיכוך?</b></p>
+<ul><li><b>שמן סיכה</b> במנוע ובשרשרת של אופניים.</li><li><b>גלגלים ומסבים</b> – מזוודה עם גלגלים.</li><li>משטח חלק – מחליקה על הקרח, מגלשה.</li></ul>
+<div class="q">מה קורה לאנרגיית התנועה כשחיכוך עוצר גוף? <span class="reveal">היא הופכת לחום (אנרגיה תרמית) – שפשפו ידיים ותרגישו!</span></div>`},
+{title:'ספר על לוח משופע',html:`
+<div class="two"><div><ul><li>ספר מונח על לוח נטוי – ולא מחליק.</li><li>מי מחזיק אותו? <b>החיכוך</b> בין הספר ללוח, כלפי מעלה במדרון.</li><li>מגביהים את הלוח עוד ועוד – ברגע מסוים הספר מתחיל להחליק.</li><li>על לוח מכוסה שטיח – אפשר לנטות יותר לפני שהספר מחליק.</li></ul></div>
+<svg viewBox="0 0 260 180" width="260">
+ <defs><marker id="b8" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>
+ <polygon points="10,160 240,160 240,60" fill="#d6b48a" stroke="#92400e" stroke-width="2"/>
+ <g transform="translate(150,101) rotate(-23.5)"><rect x="-30" y="-24" width="60" height="22" fill="#2563eb"/><line x1="0" y1="-2" x2="50" y2="-2" stroke="#7C3AED" stroke-width="4" marker-end="url(#b8)"/></g>
+ <text x="175" y="55" font-size="13" fill="#7C3AED" text-anchor="middle">חיכוך</text>
+</svg></div>`},
+{title:'חיכוך ובטיחות בדרכים',html:`
+<table><tr><th>מצב</th><th>חיכוך</th><th>מה קורה</th></tr>
+<tr><td>כביש יבש, צמיגים חדשים</td><td>גדול</td><td>בלימה קצרה</td></tr>
+<tr><td>כביש רטוב (הגשם הראשון!)</td><td>קטן</td><td>בלימה ארוכה, החלקה</td></tr>
+<tr><td>שמן או חול על הכביש</td><td>קטן מאוד</td><td>סכנת החלקה</td></tr></table>
+<svg viewBox="0 0 460 110" width="460">
+ <rect x="10" y="80" width="440" height="14" fill="#475569"/><g fill="#38bdf8" opacity=".6"><ellipse cx="120" cy="80" rx="40" ry="3"/><ellipse cx="300" cy="80" rx="60" ry="3"/></g>
+ <rect x="60" y="40" width="120" height="30" rx="8" fill="#ef4444"/><rect x="85" y="22" width="60" height="22" rx="6" fill="#fca5a5"/>
+ <circle cx="90" cy="72" r="11" fill="#111"/><circle cx="155" cy="72" r="11" fill="#111"/>
+ <path d="M200 60 q60 -20 120 0" stroke="#64748b" stroke-dasharray="6 5" fill="none"/><text x="260" y="40" text-anchor="middle" font-size="14">דרך בלימה ארוכה בגשם</text>
+</svg>`},
+{title:'גלגיליות, קרח ושמן',html:`
+<ul><li><b>החלקה על הקרח</b> – חיכוך קטן מאוד, לכן מחליקים רחוק בדחיפה קלה.</li>
+<li><b>שמן סיכה</b> – שכבה דקה בין החלקים ממלאת את ה"עמקים" ומקטינה חיכוך.</li>
+<li><b>גלגלים</b> – גלגול מחליף גרירה: קל הרבה יותר להזיז מזוודה על גלגלים.</li>
+<li><b>נעלי כדורגל עם פקקים</b> – דווקא מגדילות את האחיזה בדשא.</li></ul>
+<div class="q">למה מפזרים חול על שביל קפוא? <span class="reveal">כדי להגדיל את החיכוך ולמנוע החלקה.</span></div>`},
+{title:'סיכום',html:`
+<ul><li>חיכוך – כוח מגע בין משטחים שנוגעים זה בזה, וגם באוויר ובמים (התנגדות).</li>
+<li>תלוי ב<b>סוג המשטחים</b> (חלק/מחוספס) וב<b>כמה חזק הם נלחצים</b> זה לזה (משקל).</li>
+<li>חיכוך <b>עוזר</b>: הליכה, צמיגים, בלמים. חיכוך <b>מפריע</b>: גוף מתגלגל מאט, שחיקה וחימום.</li>
+<li>מקטינים חיכוך: שמן סיכה, גלגלים, משטח חלק. מגדילים: חריצים בצמיגים, חול על קרח.</li>
+<li>חיכוך הופך אנרגיית תנועה לחום.</li></ul>`},
+{title:'שאלה לכיתה 1',html:`
+<div class="q">תיבה אחת זזה כשמושכים אותה בכוח של <span class="ltr">6 N</span>. שמים עליה תיבה זהה. בערך באיזה כוח צריך למשוך עכשיו?</div>
+<p><span class="reveal">בערך <span class="ltr">12 N</span> – המשקל הוכפל, המשטחים נלחצים פי 2 חזק, והחיכוך גדל פי 2.</span></p>
+<div class="q">למה קשה ללכת על רצפה שנשפכו עליה מים עם סבון?</div>
+<p><span class="reveal">הסבון והמים מקטינים את החיכוך בין הנעל לרצפה – הנעל "בורחת" אחורה במקום לדחוף אותנו קדימה.</span></p>`},
+{title:'שאלה לכיתה 2',html:`
+<div class="q">מיינו: בלמים של אופניים · שחיקת נעליים · גפרור שנדלק · כדור שנעצר על הדשא · אחיזת עט.</div>
+<p><span class="reveal">חיכוך מועיל: בלמים, גפרור שנדלק, אחיזת עט. חיכוך מזיק/מפריע: שחיקת נעליים, כדור שנעצר (אם רוצים שימשיך).</span></p>
+<div class="q">מה היה קורה לו החיכוך נעלם לגמרי לדקה?</div>
+<p><span class="reveal">לא היינו יכולים ללכת, לעצור, להחזיק חפצים; כל מה שזז היה ממשיך לנוע; קשרים היו נפתחים...</span></p>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

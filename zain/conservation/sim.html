@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: חוק שימור האנרגיה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#059669;--t:#E3F6EE}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: חוק שימור האנרגיה</h1><span></span></div>
+<div class="wrap"><div class="box sim">
+<h2>סקייטפארק: עוקבים אחרי האנרגיה של הגולש</h2>
+<canvas id="cv"></canvas>
+<div class="controls">
+ <label>גובה התחלתי <input type="range" id="h0" min="1" max="6" step="0.5" value="5"><span id="h0v"></span></label>
+ <label>מסת הגולש <input type="range" id="m" min="20" max="80" step="10" value="50"><span id="mv"></span></label>
+ <label><input type="checkbox" id="fon"> חיכוך</label>
+ <label>גודל החיכוך <input type="range" id="mu" min="1" max="10" step="1" value="4"><span id="muv"></span></label>
+</div>
+<div class="controls">
+ <button class="btn" id="play">▶ התחלה</button>
+ <button class="btn soft" id="reset">↺ מההתחלה</button>
+ <button class="btn soft" id="slow">הילוך איטי: כבוי</button>
+</div>
+<div class="readout" id="ro"></div>
+<div class="task"><b>משימה 1:</b> בלי חיכוך, התחילו מגובה <span class="ltr">5</span> מטר. לאיזה גובה מגיע הגולש בצד השני? מה קורה לעמודת "סה״כ" לאורך כל התנועה?</div>
+<div class="task"><b>משימה 2:</b> עצרו את הסימולציה בכמה נקודות. איפה אנרגיית התנועה הכי גדולה? איפה אנרגיית הגובה הכי גדולה? מה הסכום שלהן בכל נקודה?</div>
+<div class="task"><b>משימה 3:</b> הפעילו חיכוך. מה קורה לגובה שאליו מגיע הגולש בכל פעם? איזו עמודה גדלה? האם "סה״כ" השתנה?</div>
+<div class="task"><b>משימה 4:</b> בלי חיכוך, שנו את המסה מ־<span class="ltr">40</span> ק״ג ל־<span class="ltr">80</span> ק״ג. מה קורה לאנרגיה הכוללת? ומה קורה למהירות בתחתית? (הפתעה!)</div>
+<div class="task"><b>משימה 5:</b> עם חיכוך, חכו עד שהגולש נעצר. כמה אנרגיה יש בעמודת החום? השוו לאנרגיית הגובה שהייתה בהתחלה. האם האנרגיה "אבדה"?</div>
+</div></div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');const $=id=>document.getElementById(id);
+const g=10,A=6,L=5,H=540;let V=820,sc=1,run=false,slow=false,S={},hist=[];
+const COL={h:'#D97706',k:'#2563EB',q:'#DC2626',tot:'#059669'};
+const yOf=x=>A*(x/L)*(x/L),dy=x=>2*A*x/(L*L);
+function txt(s,x,y,size,color,align,bold){ctx.font=(bold?'700 ':'500 ')+size+'px Heebo, sans-serif';ctx.fillStyle=color||'#111827';ctx.textAlign=align||'center';ctx.direction='rtl';ctx.fillText(s,x,y);}
+function reset(){run=false;$('play').textContent='▶ התחלה';const h0=+$('h0').value,m=+$('m').value;
+ $('h0v').textContent=h0+' מ׳';$('mv').textContent=m+' ק״ג';$('muv').textContent=$('mu').value;
+ S={m,x:L*Math.sqrt(h0/A),v:0,q:0,t:0,E0:m*g*h0,h0,stop:false,maxH:[]};hist=[];draw();}
+['h0','m','mu','fon'].forEach(id=>$(id).oninput=reset);$('fon').onchange=reset;
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ עצירה':'▶ המשך'};$('reset').onclick=reset;
+$('slow').onclick=()=>{slow=!slow;$('slow').textContent='הילוך איטי: '+(slow?'פועל':'כבוי')};
+function size(){let W=cv.parentElement.clientWidth-48;if(W<260)W=260;V=W<600?420:820;sc=W/V;const d=window.devicePixelRatio||1;cv.width=W*d;cv.height=H*sc*d;cv.style.height=H*sc+'px';ctx.setTransform(d*sc,0,0,d*sc,0,0);draw();}
+window.addEventListener('resize',size);
+function mu(){return $('fon').checked?(+$('mu').value)*0.01:0;}
+function step(dt){if(S.stop)return;const n=60,h=dt/n,u=mu();const vPrev=S.v;
+ for(let i=0;i<n;i++){const s=dy(S.x),c=1/Math.sqrt(1+s*s),sn=s*c;
+  if(u>0&&Math.abs(S.v)<0.03&&Math.abs(sn)<=u*c){S.v=0;S.stop=true;break;}
+  const a=-g*sn-(S.v>0?1:S.v<0?-1:Math.sign(-sn))*u*g*c;
+  S.v+=a*h;S.x+=S.v*c*h;S.q+=u*S.m*g*c*Math.abs(S.v)*h;
+  if(S.x>L){S.x=L;S.v=-Math.abs(S.v)*0;}if(S.x<-L){S.x=-L;S.v=0;}}
+ // keep the energy book exact (tiny numerical errors)
+ const Eh=S.m*g*yOf(S.x),rest=S.E0-Eh-S.q;if(rest>0.005*S.E0&&S.v!==0)S.v=Math.sign(S.v)*Math.sqrt(2*rest/S.m);
+ if(vPrev!==0&&S.v!==0&&Math.sign(vPrev)!==Math.sign(S.v))S.maxH.push(yOf(S.x));
+ S.t+=dt;const last=hist[hist.length-1];if(!last||S.t-last.t>0.05){hist.push({t:S.t,h:Eh,k:.5*S.m*S.v*S.v,q:S.q});if(hist.length>400)hist.shift();}}
+function E(){const h=S.m*g*yOf(S.x),k=.5*S.m*S.v*S.v;return {h,k,q:S.q,tot:h+k+S.q};}
+function fmt(v){return Math.round(v)+' J';}
+function draw(){ctx.clearRect(0,0,V,H);ctx.fillStyle='#EFF6FF';ctx.fillRect(0,0,V,310);ctx.fillStyle='#F8FAFC';ctx.fillRect(0,310,V,H-310);
+ const ox=V/2,oy=280,px=(V-90)/(2*L),py=240/A;const X=x=>ox-x*px,Y=y=>oy-y*py; // x to the right in physics = left on screen (RTL start on right)
+ // ruler
+ for(let m=0;m<=6;m++){const y=Y(m);ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(V-25,y);ctx.stroke();txt(m+' מ׳',14,y+4,11,'#64748b');}
+ // ramp
+ ctx.fillStyle='#CBD5E1';ctx.beginPath();ctx.moveTo(X(-L),Y(yOf(-L)));for(let x=-L;x<=L+1e-9;x+=0.1)ctx.lineTo(X(x),Y(yOf(x)));ctx.lineTo(X(L),oy+20);ctx.lineTo(X(-L),oy+20);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#475569';ctx.lineWidth=5;ctx.beginPath();for(let x=-L;x<=L+1e-9;x+=0.1){x===-L?ctx.moveTo(X(x),Y(yOf(x))):ctx.lineTo(X(x),Y(yOf(x)));}ctx.stroke();
+ if($('fon').checked){ctx.strokeStyle='rgba(220,38,38,.35)';ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();for(let x=-L;x<=L+1e-9;x+=0.1){x===-L?ctx.moveTo(X(x),Y(yOf(x))+5):ctx.lineTo(X(x),Y(yOf(x))+5);}ctx.stroke();ctx.setLineDash([]);}
+ // start height line
+ ctx.setLineDash([8,6]);ctx.strokeStyle=COL.h;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(30,Y(S.h0));ctx.lineTo(V-30,Y(S.h0));ctx.stroke();ctx.setLineDash([]);txt('גובה ההתחלה',V/2,Y(S.h0)-6,12,COL.h,'center',true);
+ S.maxH.slice(-4).forEach(h=>{ctx.strokeStyle='rgba(220,38,38,.6)';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(60,Y(h));ctx.lineTo(V-60,Y(h));ctx.stroke();ctx.setLineDash([]);});
+ // skater
+ const s=dy(S.x),ang=Math.atan(s);const sx=X(S.x),sy=Y(yOf(S.x));ctx.save();ctx.translate(sx,sy);ctx.rotate(ang);
+ ctx.fillStyle='#1f2937';ctx.fillRect(-16,-8,32,5);ctx.beginPath();ctx.arc(-10,-2,3,0,7);ctx.arc(10,-2,3,0,7);ctx.fill();
+ ctx.strokeStyle='#059669';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-7,-8);ctx.lineTo(0,-24);ctx.lineTo(7,-8);ctx.moveTo(0,-24);ctx.lineTo(0,-40);ctx.moveTo(-12,-34);ctx.lineTo(12,-34);ctx.stroke();ctx.fillStyle='#059669';ctx.beginPath();ctx.arc(0,-48,7,0,7);ctx.fill();ctx.restore();
+ if(S.stop)txt('הגולש נעצר — כל האנרגיה הפכה לחום',V/2,30,15,COL.q,'center',true);
+ // bars
+ const e=E(),max=S.E0*1.15,base=H-40,top=345,bars=[['גובה','h'],['תנועה','k'],['חום','q'],['סה״כ','tot']];
+ txt('עמודות אנרגיה',V-10,330,14,'#475569','right',true);
+ const bw=V<600?V*0.5:V*0.45,slot=bw/4;
+ bars.forEach(([n,k],i)=>{const x=V-10-slot*(i+1)+slot*.15,w=slot*.7,hh=(base-top)*e[k]/max;ctx.fillStyle=COL[k];ctx.fillRect(x,base-hh,w,hh);txt(n,x+w/2,base+16,12,'#111827','center',true);txt(fmt(e[k]),x+w/2,base-hh-5,V<600?10:12,'#334155');});
+ ctx.strokeStyle='#94a3b8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(V-10,base);ctx.lineTo(V-10-bw,base);ctx.stroke();
+ // graph
+ const gx=40,gw=V-bw-70,gy=top,gh=base-top;txt('לאורך הזמן',gx+gw/2,330,14,'#475569','center',true);
+ ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+gh);ctx.lineTo(gx+gw,gy+gh);ctx.stroke();txt('זמן',gx+gw/2,gy+gh+16,11,'#475569');
+ if(hist.length>1){const t0=hist[0].t,t1=Math.max(hist[hist.length-1].t,t0+1e-6);
+  [['h',COL.h],['k',COL.k],['q',COL.q]].forEach(([k,c])=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();hist.forEach((p,i)=>{const x=gx+(p.t-t0)/(t1-t0)*gw,y=gy+gh-gh*p[k]/max;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();});
+  ctx.strokeStyle=COL.tot;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(gx,gy+gh-gh*S.E0/max);ctx.lineTo(gx+gw,gy+gh-gh*S.E0/max);ctx.stroke();ctx.setLineDash([]);}
+ $('ro').innerHTML=`<span>גובה: ${yOf(S.x).toFixed(2)} מ׳</span><span>מהירות: ${Math.abs(S.v).toFixed(2)} מ׳/ש׳</span><span style="color:${COL.h}">גובה: ${fmt(e.h)}</span><span style="color:${COL.k}">תנועה: ${fmt(e.k)}</span><span style="color:${COL.q}">חום: ${fmt(e.q)}</span><span>סה״כ: ${fmt(e.tot)}</span><span>g = 10 N/kg</span>`;}
+let last=performance.now();
+function loop(now){let dt=Math.min(0.05,(now-last)/1000);last=now;if(run)step(slow?dt/4:dt);draw();requestAnimationFrame(loop);}
+reset();size();requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

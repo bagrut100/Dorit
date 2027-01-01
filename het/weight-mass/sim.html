@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: משקל ומסה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#DB2777;--t:#FCE8F1}
+.grid3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px}
+.grid3 .cell{text-align:center;font-weight:700}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.bodies{display:flex;flex-wrap:wrap;gap:8px}
+.bodies .btn.on{outline:3px solid #111}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: משקל ומסה</h1></div>
+<div class="wrap">
+<div class="box sim">
+ <h2>אותו גוף – במקומות שונים</h2>
+ <div class="controls">
+  <div class="bodies" id="bodies"></div>
+  <label>מסת הגוף: <input type="range" id="m" min="0.5" max="10" step="0.5" value="2"><span class="ltr" id="mv">2 kg</span></label>
+ </div>
+ <div class="grid3" style="margin-top:12px">
+  <div class="cell">מד-כוח (משקל)<canvas id="c1"></canvas></div>
+  <div class="cell">מאזני כפות (מסה)<canvas id="c2"></canvas></div>
+  <div class="cell">קפיצה של אסטרונאוט<canvas id="c3"></canvas><button class="btn soft" id="jump" style="margin-top:8px">קפיצה!</button></div>
+ </div>
+ <div class="readout"><span id="rG"></span><span id="rM"></span><span id="rW"></span><span id="rJ"></span></div>
+ <div class="task">1. קבעו מסה של <span class="ltr">2 kg</span>. עברו בין כדור הארץ לירח. מה משתנה – קריאת מד-הכוח או המאזניים?</div>
+ <div class="task">2. על כדור הארץ: כמה ניוטון מראה מד-הכוח ל-<span class="ltr">5 kg</span>? בדקו בעזרת <span class="ltr">W = m · g</span>.</div>
+ <div class="task">3. איפה המשקל הכי גדול? פי כמה הוא גדול מהמשקל על כדור הארץ?</div>
+ <div class="task">4. לחצו "קפיצה!" בכל מקום. איפה האסטרונאוט מגיע הכי גבוה? הסבירו בעזרת המשקל.</div>
+</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const B=[{n:'כדור הארץ',g:10,col:'#3b82f6',gr:'#22c55e'},{n:'הירח',g:1.6,col:'#cbd5e1',gr:'#94a3b8'},{n:'מאדים',g:3.7,col:'#f97316',gr:'#c2410c'},{n:'צדק',g:25,col:'#d97706',gr:'#92400e'}];
+let bi=0,jt=-1;const H0=0.5; // jump height on Earth, m
+const bd=$('bodies');B.forEach((b,k)=>{const e=document.createElement('button');e.className='btn soft';e.textContent=b.n;e.onclick=()=>{bi=k;jt=-1;draw()};bd.appendChild(e)});
+const cs=['c1','c2','c3'].map(id=>{const c=$(id);return{c,x:c.getContext('2d'),W:200,H:260}});
+function size(){const r=window.devicePixelRatio||1;cs.forEach(o=>{o.W=Math.max(150,o.c.parentElement.clientWidth);o.H=260;o.c.width=o.W*r;o.c.height=o.H*r;o.c.style.height=o.H+'px';o.x.setTransform(r,0,0,r,0,0)});draw();}
+function draw(){const b=B[bi],m=+$('m').value,W=m*b.g;
+ [...bd.children].forEach((e,k)=>e.classList.toggle('on',k===bi));
+ $('mv').textContent=m+' kg';$('rG').textContent=b.n+': g = '+b.g+' N/kg';$('rM').textContent='מסה: '+m+' kg';$('rW').textContent='משקל: '+(+W.toFixed(1))+' N';
+ $('rJ').textContent='גובה קפיצה: '+(H0*10/b.g).toFixed(2)+' m';
+ // dynamometer
+ let o=cs[0],d=o.x,cx=o.W/2;d.clearRect(0,0,o.W,o.H);d.fillStyle=b.col;d.globalAlpha=.18;d.fillRect(0,0,o.W,o.H);d.globalAlpha=1;
+ const top=14,len=170,max=250,y0=top+10;d.fillStyle='#e2e8f0';d.strokeStyle='#475569';d.lineWidth=2;d.fillRect(cx-26,top,52,len+20);d.strokeRect(cx-26,top,52,len+20);
+ d.font='10px Heebo';d.fillStyle='#334155';d.textAlign='right';
+ for(let n=0;n<=max;n+=25){const y=y0+n/max*len;d.beginPath();d.moveTo(cx-26,y);d.lineTo(cx-(n%50?18:12),y);d.stroke();if(n%50===0)d.fillText(n,cx-30,y+3);}
+ d.textAlign='left';d.fillText('N',cx+30,top+10);
+ const ye=y0+Math.min(W,max)/max*len;d.strokeStyle='#DB2777';d.lineWidth=2;d.beginPath();d.moveTo(cx,top+2);
+ for(let k=0;k<14;k++)d.lineTo(cx+(k%2?-8:8),top+2+(ye-top-2)*(k+0.5)/14);d.lineTo(cx,ye);d.stroke();
+ d.strokeStyle='#111';d.lineWidth=3;d.beginPath();d.moveTo(cx-26,ye);d.lineTo(cx+16,ye);d.stroke();
+ d.strokeStyle='#334155';d.lineWidth=2;d.beginPath();d.moveTo(cx,ye);d.lineTo(cx,top+len+34);d.stroke();
+ d.fillStyle='#64748b';d.fillRect(cx-20,top+len+34,40,28);d.fillStyle='#fff';d.font='bold 11px Heebo';d.textAlign='center';d.fillText(m+' kg',cx,top+len+52);
+ d.fillStyle='#DB2777';d.font='bold 15px Heebo';d.fillText((+W.toFixed(1))+' N',cx,o.H-6);
+ // balance
+ o=cs[1];d=o.x;cx=o.W/2;d.clearRect(0,0,o.W,o.H);d.fillStyle=b.col;d.globalAlpha=.18;d.fillRect(0,0,o.W,o.H);d.globalAlpha=1;
+ const arm=Math.min(110,o.W/2-30),py=90;d.fillStyle='#94a3b8';d.beginPath();d.moveTo(cx-12,220);d.lineTo(cx+12,220);d.lineTo(cx,py);d.closePath();d.fill();d.fillStyle='#475569';d.fillRect(cx-40,220,80,10);
+ d.strokeStyle='#334155';d.lineWidth=5;d.beginPath();d.moveTo(cx-arm,py);d.lineTo(cx+arm,py);d.stroke();d.fillStyle='#DB2777';d.beginPath();d.arc(cx,py,6,0,7);d.fill();
+ [-1,1].forEach(s=>{const px=cx+s*arm;d.strokeStyle='#64748b';d.lineWidth=1.5;d.beginPath();d.moveTo(px,py);d.lineTo(px-24,py+60);d.moveTo(px,py);d.lineTo(px+24,py+60);d.stroke();
+  d.fillStyle='#cbd5e1';d.beginPath();d.moveTo(px-30,py+60);d.lineTo(px+30,py+60);d.quadraticCurveTo(px,py+80,px-30,py+60);d.fill();});
+ const s=10+m*2;d.fillStyle='#ef4444';d.beginPath();d.arc(cx+arm,py+60-s,s,0,7);d.fill();
+ d.fillStyle='#475569';d.fillRect(cx-arm-s,py+60-2*s,2*s,2*s);d.fillStyle='#fff';d.font='bold 11px Heebo';d.textAlign='center';d.fillText(m+' kg',cx-arm,py+60-s+4);
+ d.fillStyle='#16A34A';d.font='bold 14px Heebo';d.fillText('מאוזן ✓ – המסה: '+m+' kg',cx,o.H-6);
+ drawJump();}
+function drawJump(){const b=B[bi],o=cs[2],d=o.x,cx=o.W/2;d.clearRect(0,0,o.W,o.H);d.fillStyle='#0f172a';d.fillRect(0,0,o.W,o.H);
+ const gy=o.H-30,hm=H0*10/b.g,pxm=(gy-50)/3.5; // scale: 3.5 m fits
+ d.fillStyle=b.gr;d.fillRect(0,gy,o.W,30);
+ d.strokeStyle='rgba(255,255,255,.3)';d.fillStyle='#e2e8f0';d.font='10px Heebo';d.textAlign='left';
+ for(let k=0;k<=3;k++){const y=gy-k*pxm;d.beginPath();d.moveTo(0,y);d.lineTo(o.W,y);d.stroke();d.fillText(k+' m',4,y-2);}
+ let h=0;if(jt>=0){const T=flight();const ph=Math.min(1,jt/T);h=hm*4*ph*(1-ph);}
+ const y=gy-h*pxm;d.fillStyle='#f8fafc';d.strokeStyle='#475569';d.lineWidth=1.5;d.fillRect(cx-10,y-34,20,30);d.strokeRect(cx-10,y-34,20,30);
+ d.beginPath();d.arc(cx,y-44,10,0,7);d.fill();d.stroke();d.fillStyle='#38bdf8';d.fillRect(cx-6,y-48,12,7);
+ d.fillStyle='#f8fafc';d.fillRect(cx-9,y-4,6,4);d.fillRect(cx+3,y-4,6,4);
+ d.strokeStyle='#DB2777';d.setLineDash([4,4]);const ty=gy-hm*pxm;d.beginPath();d.moveTo(cx+20,ty-0);d.lineTo(o.W-6,ty);d.stroke();d.setLineDash([]);
+ d.fillStyle='#fbcfe8';d.font='bold 12px Heebo';d.textAlign='right';d.fillText(hm.toFixed(2)+' m',o.W-6,Math.max(14,ty-4));}
+function flight(){const b=B[bi];return 2*Math.sqrt(2*(H0*10/b.g)/b.g);}
+let last=0;function anim(t){if(jt>=0){jt+=(t-last)/1000;if(jt>flight())jt=flight();drawJump();}last=t;if(jt>=0&&jt<flight())requestAnimationFrame(anim);}
+$('jump').onclick=()=>{jt=0;last=performance.now();requestAnimationFrame(anim)};
+$('m').oninput=draw;addEventListener('resize',size);size();
+})();
+</script>
+</body></html>

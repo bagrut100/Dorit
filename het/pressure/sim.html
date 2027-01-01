@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: לחץ | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#0891B2;--t:#CFFAFE}
+.modes{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.modes .btn.off{background:var(--t);color:var(--c)}
+.hide{display:none!important}
+.controls select{font-size:1rem;padding:4px 8px;border-radius:8px;border:2px solid #cbd5e1}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: לחץ</h1><span></span></div>
+<div class="wrap"><div class="box sim">
+<div class="modes"><button class="btn" id="mA">א. לבנה על חול</button><button class="btn off" id="mB">ב. מיכל מים עם חורים</button></div>
+<canvas id="cv"></canvas>
+
+<div id="ctlA">
+<div class="controls">
+<label>מסת הלבנה: <input type="range" id="mass" min="1" max="20" step="1" value="4"> <span id="massV"></span></label>
+<label>הפאה שלמטה: <select id="face">
+<option value="0">הפאה הגדולה (20 ס"מ × 10 ס"מ)</option>
+<option value="1">הפאה הבינונית (20 ס"מ × 5 ס"מ)</option>
+<option value="2">הפאה הקטנה (10 ס"מ × 5 ס"מ)</option></select></label>
+</div>
+<div class="readout"><span id="rW"></span><span id="rA"></span><span id="rP"></span><span id="rD"></span></div>
+<div class="task"><b>משימות:</b><br>
+1. השאירו את המסה <span class="ltr">4 kg</span> והחליפו בין שלוש הפאות. מתי הלבנה שוקעת הכי עמוק? למה?<br>
+2. בחרו בפאה הגדולה והגדילו את המסה פי 2. מה קורה ללחץ?<br>
+3. מצאו שני מצבים שונים (מסה ופאה) שבהם הלחץ יוצא שווה.<br>
+4. חשבו בעצמכם: לבנה של <span class="ltr">6 kg</span> על הפאה הקטנה – מה הלחץ? בדקו בסימולציה.</div>
+</div>
+
+<div id="ctlB" class="hide">
+<div class="controls">
+<label>גובה המים במיכל: <input type="range" id="lev" min="0.5" max="2" step="0.1" value="1.6"> <span id="levV"></span></label>
+<label>עומק מד הלחץ: <input type="range" id="dep" min="0" max="2" step="0.05" value="0.8"> <span id="depV"></span></label>
+</div>
+<div class="readout"><span id="rG"></span><span id="rH"></span></div>
+<div class="task"><b>משימות:</b><br>
+1. מאיזה חור המים פורצים הכי רחוק? מה זה אומר על הלחץ בעומק?<br>
+2. הזיזו את מד הלחץ מלמעלה למטה. כמה פסקל נוספים בכל מטר עומק?<br>
+3. הורידו את גובה המים. מה קורה לסילונים? ולקריאה במד?<br>
+4. חשבו: מה הלחץ בעומק <span class="ltr">1.5 m</span>? בדקו עם המד.<br>
+5. למה סכר בנוי עבה יותר בתחתית?</div>
+</div>
+</div></div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let W=600,H=360,mode='A';
+function resize(){const w=cv.parentElement.clientWidth-4;W=Math.max(280,w);H=Math.round(W*0.6);if(H<260)H=260;const d=window.devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);draw();}
+const $=id=>document.getElementById(id);
+const faces=[[0.20,0.10,0.05],[0.20,0.05,0.10],[0.10,0.05,0.20]]; // [width, depth, height] in m ; area = w*d
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+let sink=0,sinkTarget=0,t0=0;
+function drawA(){
+ const m=+$('mass').value,f=faces[+$('face').value],A=f[0]*f[1],Wt=m*10,P=Wt/A;
+ $('massV').textContent=m+' kg';
+ $('rW').textContent='משקל: '+Wt+' N';$('rA').textContent='שטח מגע: '+(+A.toFixed(4))+' m²';$('rP').textContent='לחץ: '+fmt(P)+' Pa';
+ sinkTarget=Math.min(P/20000*0.06,0.16); // illustrative sinking in m
+ $('rD').textContent='שקיעה (להמחשה): '+(sink*100).toFixed(1)+' ס"מ';
+ ctx.clearRect(0,0,W,H);
+ const sandY=H*0.62,sc=Math.min(W/0.9,H/0.7);
+ ctx.fillStyle='#e0f2fe';ctx.fillRect(0,0,W,sandY);
+ ctx.fillStyle='#fcd34d';ctx.fillRect(0,sandY,W,H-sandY);
+ ctx.fillStyle='#f59e0b';for(let i=0;i<80;i++){ctx.fillRect((i*73)%W,sandY+10+(i*37)%(H-sandY-14),3,3)}
+ const bw=f[0]*sc,bh=f[2]*sc,x=W/2-bw/2,y=sandY-bh+sink*sc;
+ // hole
+ ctx.fillStyle='#d97706';ctx.fillRect(x-3,sandY,bw+6,sink*sc);
+ ctx.fillStyle='#b91c1c';ctx.fillRect(x,y,bw,bh);ctx.strokeStyle='#7f1d1d';ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);
+ ctx.fillStyle='#fff';ctx.font='bold 14px Heebo';ctx.textAlign='center';ctx.fillText(m+' kg',W/2,y+bh/2+5);
+ // weight arrow
+ const al=15+Wt*0.35;ctx.strokeStyle='#0f172a';ctx.fillStyle='#0f172a';ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(W/2,y-al-6);ctx.lineTo(W/2,y-6);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(W/2,y-2);ctx.lineTo(W/2-7,y-14);ctx.lineTo(W/2+7,y-14);ctx.fill();
+ ctx.font='bold 15px Heebo';ctx.fillText('F = '+Wt+' N',W/2+60,y-al/2);
+ // pressure bar
+ const bx=20,by=20,bwid=Math.min(220,W*0.35);ctx.fillStyle='#fff';ctx.fillRect(bx,by,bwid,18);ctx.strokeStyle='#0891B2';ctx.lineWidth=2;ctx.strokeRect(bx,by,bwid,18);
+ ctx.fillStyle='#0891B2';ctx.fillRect(bx,by,bwid*Math.min(P/40000,1),18);
+ ctx.fillStyle='#0f172a';ctx.textAlign='left';ctx.font='14px Heebo';ctx.fillText('P = '+fmt(P)+' Pa',bx,by+36);
+}
+function drawB(){
+ const L=+$('lev').value,d=Math.min(+$('dep').value,L);$('dep').max=L;
+ $('levV').textContent=L.toFixed(1)+' m';$('depV').textContent=d.toFixed(2)+' m';
+ const P=1000*10*d;$('rG').textContent='לחץ המים במד: '+fmt(P)+' Pa';$('rH').textContent='P = ρ·g·h = 1000 · 10 · '+d.toFixed(2)+' = '+fmt(P)+' Pa';
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,W,H);
+ const groundY=H-20,sc=(H-70)/2.6,tankH=2.0*sc,tankW=Math.min(W*0.22,140);
+ const tx=W*0.72,baseY=groundY-0.5*sc; // tank stands on 0.5 m stand
+ ctx.fillStyle='#a3e635';ctx.fillRect(0,groundY,W,20);
+ ctx.fillStyle='#64748b';ctx.fillRect(tx+10,baseY,12,groundY-baseY);ctx.fillRect(tx+tankW-22,baseY,12,groundY-baseY);
+ const wy=baseY-L*sc;
+ ctx.fillStyle='#7dd3fc';ctx.fillRect(tx,wy,tankW,L*sc);
+ ctx.strokeStyle='#0369a1';ctx.lineWidth=3;ctx.strokeRect(tx,baseY-tankH,tankW,tankH);
+ // scale
+ ctx.fillStyle='#0f172a';ctx.font='12px Heebo';ctx.textAlign='left';
+ for(let k=0;k<=20;k+=5){const yy=baseY-k/10*sc;ctx.fillRect(tx+tankW,yy,8,1.5);ctx.fillText((k/10).toFixed(1)+' m',tx+tankW+10,yy+4)}
+ // holes at heights above bottom 0.2,0.6,1.0 m (if under water)
+ const holes=[0.2,0.6,1.0];const g=10;
+ holes.forEach(hb=>{const yy=baseY-hb*sc;ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(tx,yy,4,0,7);ctx.fill();
+  const depth=L-hb;if(depth<=0.01)return;
+  const v=Math.sqrt(2*g*depth),fall=(groundY-yy)/sc,tf=Math.sqrt(2*fall/g),range=v*tf;
+  ctx.strokeStyle='#0284c7';ctx.lineWidth=4;ctx.beginPath();
+  const flick=1+0.02*Math.sin(t0/120+hb*9);
+  for(let s=0;s<=30;s++){const tt=tf*s/30,xx=tx-v*tt*sc*flick,y2=yy+0.5*g*tt*tt*sc;if(s)ctx.lineTo(xx,y2);else ctx.moveTo(xx,y2)}ctx.stroke();
+  ctx.fillStyle='#0369a1';ctx.textAlign='right';ctx.fillText('עומק '+depth.toFixed(1)+' m',tx-6,yy-6);
+ });
+ // gauge probe
+ const gy=wy+d*sc;ctx.strokeStyle='#dc2626';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(tx+tankW/2,wy-30);ctx.lineTo(tx+tankW/2,gy);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(tx+tankW/2,gy,7,0,7);ctx.fill();
+ // gauge dial
+ const cx=50,cy=60,r=26;ctx.strokeStyle='#dc2626';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(cx+r,cy);ctx.lineTo(tx+tankW/2,cy);ctx.lineTo(tx+tankW/2,wy-30);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#fff';ctx.strokeStyle='#334155';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.stroke();
+ const ang=Math.PI*0.75+Math.min(P/20000,1)*Math.PI*1.5;ctx.strokeStyle='#dc2626';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*0.8*Math.cos(ang),cy+r*0.8*Math.sin(ang));ctx.stroke();
+ ctx.fillStyle='#0f172a';ctx.textAlign='center';ctx.font='bold 12px Heebo';ctx.fillText(fmt(P)+' Pa',cx,cy+r+16);ctx.fillText('מד לחץ',cx,cy-r-6);
+ ctx.textAlign='right';ctx.font='13px Heebo';ctx.fillText('ככל שהחור עמוק יותר – הסילון רחוק יותר',W-10,18);
+}
+function draw(){if(mode==='A')drawA();else drawB();}
+function loop(t){t0=t;if(mode==='A'){if(Math.abs(sink-sinkTarget)>0.0002){sink+=(sinkTarget-sink)*0.08;}}draw();requestAnimationFrame(loop)}
+function setMode(m){mode=m;$('mA').classList.toggle('off',m!=='A');$('mB').classList.toggle('off',m!=='B');$('ctlA').classList.toggle('hide',m!=='A');$('ctlB').classList.toggle('hide',m!=='B');draw()}
+$('mA').onclick=()=>setMode('A');$('mB').onclick=()=>setMode('B');
+$('face').onchange=()=>{sink=0};$('mass').oninput=()=>{};
+window.addEventListener('resize',resize);resize();requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: הפקת חשמל ומקורות אנרגיה | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#0D9488;--t:#DFF5F2}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.types button{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;cursor:pointer}
+.types button.on{background:var(--c);color:#fff}
+.chain{margin-top:10px;background:#f1f5f9;border-radius:10px;padding:10px 14px;line-height:1.8;font-weight:500}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: הפקת חשמל ומקורות אנרגיה</h1><span></span></div>
+<div class="wrap">
+<div class="box sim">
+<h2>חוקרים תחנות כוח</h2>
+<p class="muted">בחרו סוג תחנה וצפו בשרשרת המרות האנרגיה – מהמקור ועד רשת החשמל.</p>
+<div class="types" id="types"></div>
+<canvas id="cv"></canvas>
+<div class="chain" id="chain"></div>
+<div class="readout" id="ro"></div>
+</div>
+<div class="box sim">
+<h2>תמהיל החשמל של המדינה (המחשה)</h2>
+<p class="muted">נניח שכל החשמל שאינו מתחדש מופק משריפת גז ופחם. מה קורה לפליטות הפחמן הדו־חמצני כשמגדילים את חלק האנרגיה המתחדשת? (המספרים להמחשה בלבד.)</p>
+<canvas id="cv2"></canvas>
+<div class="controls"><label>אחוז ייצור מאנרגיה מתחדשת: <input type="range" id="ren" min="0" max="100" value="10" step="5"> <span class="ltr" id="renv">10%</span></label></div>
+<div class="readout" id="ro2"></div>
+<div class="task"><b>משימה 1:</b> בחרו "פחם". כתבו את שרשרת המרות האנרגיה מהדלק ועד הרשת. אילו שלבים משותפים לתחנה גרעינית?</div>
+<div class="task"><b>משימה 2:</b> עברו בין כל סוגי התחנות. באילו תחנות אין שלב של קיטור? ובאיזו תחנה אין אפילו טורבינה?</div>
+<div class="task"><b>משימה 3:</b> מיינו את כל התחנות למקורות מתחדשים ומתכלים. היעזרו בשורת הנתונים מתחת לשרטוט.</div>
+<div class="task"><b>משימה 4:</b> הזיזו את המחוון מ־<span class="ltr">0%</span> ל־<span class="ltr">50%</span> ול־<span class="ltr">100%</span>. מה קורה לפליטות? למה קשה להגיע ל־<span class="ltr">100%</span> אנרגיה מתחדשת בפועל (רמז: לילה, ימים בלי רוח)?</div>
+</div>
+</div>
+<script>
+(function(){
+const T={
+coal:{name:'פחם',ren:false,co2:'גבוהה',st:[['fuel','פחם','אנרגיה כימית'],['fire','שריפה בדוד','חום'],['steam','קיטור','אנרגיית תנועה'],['turbine','טורבינה','אנרגיית תנועה (סיבוב)'],['gen','גנרטור','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]},
+gas:{name:'גז טבעי',ren:false,co2:'בינונית',st:[['gas','גז טבעי','אנרגיה כימית'],['fire','שריפה בדוד','חום'],['steam','קיטור','אנרגיית תנועה'],['turbine','טורבינה','אנרגיית תנועה (סיבוב)'],['gen','גנרטור','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]},
+geo:{name:'גאותרמית',ren:true,co2:'כמעט אין',st:[['earth','חום מבטן האדמה','אנרגיה תרמית (חום)'],['steam','קיטור','אנרגיית תנועה'],['turbine','טורבינה','אנרגיית תנועה (סיבוב)'],['gen','גנרטור','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]},
+nuc:{name:'גרעינית',ren:false,co2:'כמעט אין',st:[['atom','אורניום','אנרגיה גרעינית'],['fire','כור גרעיני','חום'],['steam','קיטור','אנרגיית תנועה'],['turbine','טורבינה','אנרגיית תנועה (סיבוב)'],['gen','גנרטור','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]},
+hydro:{name:'הידרואלקטרית',ren:true,co2:'כמעט אין',st:[['dam','מים במאגר גבוה','אנרגיית גובה'],['fall','מים זורמים למטה','אנרגיית תנועה'],['turbine','טורבינה','אנרגיית תנועה (סיבוב)'],['gen','גנרטור','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]},
+wind:{name:'רוח',ren:true,co2:'כמעט אין',st:[['wind','רוח','אנרגיית תנועה של האוויר'],['rotor','להבים מסתובבים','אנרגיית תנועה (סיבוב)'],['gen','גנרטור','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]},
+sth:{name:'תרמו־סולארית',ren:true,co2:'כמעט אין',st:[['sun','אור השמש','אנרגיית אור'],['mirror','מראות ומגדל','חום'],['steam','קיטור','אנרגיית תנועה'],['turbine','טורבינה','אנרגיית תנועה (סיבוב)'],['gen','גנרטור','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]},
+pv:{name:'פוטו־וולטאית',ren:true,co2:'כמעט אין',st:[['sun','אור השמש','אנרגיית אור'],['panel','תא פוטו־וולטאי','אנרגיה חשמלית'],['grid','רשת החשמל','אנרגיה חשמלית']]}
+};
+let cur='coal',t=0,last=performance.now();
+const tb=document.getElementById('types');
+tb.innerHTML=Object.keys(T).map(k=>`<button data-k="${k}" class="${k===cur?'on':''}">${T[k].name}</button>`).join('');
+tb.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));info()};
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let W=600,H=300,vert=false;
+const cv2=document.getElementById('cv2'),c2=cv2.getContext('2d');let W2=600,H2=200;
+function resize(){const r=window.devicePixelRatio||1;W=Math.min(920,cv.parentElement.clientWidth-4);vert=W<640;
+ H=vert?Math.max(560,T[cur].st.length*110):260;cv.width=W*r;cv.height=H*r;cv.style.height=H+'px';ctx.setTransform(r,0,0,r,0,0);
+ W2=Math.min(920,cv2.parentElement.clientWidth-4);H2=200;cv2.width=W2*r;cv2.height=H2*r;cv2.style.height=H2+'px';c2.setTransform(r,0,0,r,0,0);drawMix()}
+window.addEventListener('resize',resize);
+const ECOL={'אנרגיה כימית':'#A16207','חום':'#EA580C','אנרגיה תרמית (חום)':'#EA580C','אנרגיית תנועה':'#0284C7','אנרגיית תנועה (סיבוב)':'#0284C7','אנרגיה חשמלית':'#7C3AED','אנרגיה גרעינית':'#16A34A','אנרגיית גובה':'#0D9488','אנרגיית תנועה של האוויר':'#0284C7','אנרגיית אור':'#CA8A04'};
+function pos(i,n){if(!vert){const gap=W/n;return {x:W-gap*(i+0.5),y:H*0.42,s:Math.min(gap*0.36,52)}}const gap=H/n;return {x:W*0.74,y:gap*(i+0.5),s:Math.min(gap*0.3,40)}}
+function icon(k,x,y,s){
+ ctx.save();ctx.translate(x,y);ctx.lineWidth=2;ctx.strokeStyle='#111';
+ const rot=(blades,r,col)=>{ctx.save();ctx.rotate(t*3);ctx.fillStyle=col;for(let b=0;b<blades;b++){ctx.rotate(Math.PI*2/blades);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-r*0.15,-r);ctx.lineTo(r*0.15,-r);ctx.closePath();ctx.fill();ctx.stroke()}ctx.restore();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(0,0,r*0.13,0,7);ctx.fill()};
+ if(k==='fuel'){ctx.fillStyle='#1f2937';for(const [a,b,c] of [[-.4,.2,.35],[.3,.25,.3],[0,-.2,.35],[.4,-.3,.22]]){ctx.beginPath();ctx.arc(a*s,b*s,c*s,0,7);ctx.fill()}}
+ else if(k==='gas'){ctx.fillStyle='#93C5FD';ctx.beginPath();ctx.ellipse(0,0,s*0.45,s*0.75,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#111';ctx.font='bold '+Math.round(s*0.4)+'px Heebo';ctx.textAlign='center';ctx.fillText('גז',0,s*0.15)}
+ else if(k==='fire'){const f=1+0.12*Math.sin(t*12);ctx.fillStyle='#F97316';ctx.beginPath();ctx.moveTo(-s*0.5,s*0.6);ctx.quadraticCurveTo(-s*0.6,-s*0.2*f,0,-s*0.8*f);ctx.quadraticCurveTo(s*0.6,-s*0.2*f,s*0.5,s*0.6);ctx.closePath();ctx.fill();ctx.fillStyle='#FACC15';ctx.beginPath();ctx.moveTo(-s*0.25,s*0.6);ctx.quadraticCurveTo(-s*0.3,0,0,-s*0.35*f);ctx.quadraticCurveTo(s*0.3,0,s*0.25,s*0.6);ctx.closePath();ctx.fill()}
+ else if(k==='steam'){ctx.fillStyle='rgba(148,163,184,.9)';for(let j=0;j<4;j++){const ph=(t*0.8+j/4)%1;ctx.beginPath();ctx.arc(Math.sin(ph*6+j)*s*0.2,s*0.6-ph*s*1.3,s*(0.18+0.2*ph),0,7);ctx.fill()}}
+ else if(k==='turbine'){ctx.fillStyle='#E0F2FE';ctx.beginPath();ctx.arc(0,0,s*0.85,0,7);ctx.fill();ctx.stroke();rot(8,s*0.75,'#0EA5E9')}
+ else if(k==='rotor'){ctx.fillStyle='#e5e7eb';ctx.fillRect(-s*0.06,0,s*0.12,s*0.9);rot(3,s*0.85,'#fff')}
+ else if(k==='gen'){ctx.fillStyle='#C7D2FE';ctx.fillRect(-s*0.8,-s*0.6,s*1.6,s*1.2);ctx.strokeRect(-s*0.8,-s*0.6,s*1.6,s*1.2);ctx.save();ctx.rotate(t*3);ctx.fillStyle='#DC2626';ctx.fillRect(-s*0.45,-s*0.12,s*0.45,s*0.24);ctx.fillStyle='#2563EB';ctx.fillRect(0,-s*0.12,s*0.45,s*0.24);ctx.restore();
+  ctx.strokeStyle='#B45309';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,s*0.55,0,7);ctx.stroke()}
+ else if(k==='grid'){ctx.strokeStyle='#475569';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-s*0.45,s*0.8);ctx.lineTo(0,-s*0.8);ctx.lineTo(s*0.45,s*0.8);ctx.moveTo(-s*0.6,-s*0.4);ctx.lineTo(s*0.6,-s*0.4);ctx.moveTo(-s*0.4,0);ctx.lineTo(s*0.4,0);ctx.stroke();
+  ctx.fillStyle='#FACC15';ctx.font=Math.round(s*0.6)+'px sans-serif';ctx.textAlign='center';if(Math.sin(t*8)>0)ctx.fillText('⚡',s*0.75,-s*0.5)}
+ else if(k==='earth'){ctx.fillStyle='#92400E';ctx.fillRect(-s*0.9,-s*0.2,s*1.8,s*0.9);ctx.fillStyle='#DC2626';ctx.beginPath();ctx.arc(0,s*0.7,s*0.5,Math.PI,0);ctx.fill();ctx.fillStyle='#16A34A';ctx.fillRect(-s*0.9,-s*0.3,s*1.8,s*0.12)}
+ else if(k==='atom'){ctx.strokeStyle='#16A34A';for(let a=0;a<3;a++){ctx.save();ctx.rotate(a*Math.PI/3+t*0.5);ctx.beginPath();ctx.ellipse(0,0,s*0.85,s*0.3,0,0,7);ctx.stroke();ctx.restore()}ctx.fillStyle='#16A34A';ctx.beginPath();ctx.arc(0,0,s*0.18,0,7);ctx.fill()}
+ else if(k==='dam'){ctx.fillStyle='#60A5FA';ctx.fillRect(-s*0.9,-s*0.5,s*1.2,s*1.2);ctx.fillStyle='#9ca3af';ctx.fillRect(s*0.3,-s*0.8,s*0.3,s*1.5)}
+ else if(k==='fall'){ctx.strokeStyle='#3B82F6';ctx.lineWidth=s*0.25;for(let j=0;j<3;j++){const ph=(t*1.5+j/3)%1;ctx.globalAlpha=1-ph;ctx.beginPath();ctx.moveTo(-s*0.3+j*s*0.3,-s*0.8+ph*s*0.6);ctx.lineTo(-s*0.3+j*s*0.3,-s*0.2+ph*s*0.9);ctx.stroke()}ctx.globalAlpha=1}
+ else if(k==='wind'){ctx.strokeStyle='#64748b';ctx.lineWidth=3;for(let j=0;j<3;j++){const ph=(t*1.2+j/3)%1;const yy=-s*0.5+j*s*0.5;ctx.beginPath();ctx.moveTo(s*0.8-ph*s*1.2,yy);ctx.lineTo(s*0.2-ph*s*1.2,yy);ctx.stroke()}}
+ else if(k==='sun'){ctx.fillStyle='#FACC15';ctx.beginPath();ctx.arc(0,0,s*0.45,0,7);ctx.fill();ctx.strokeStyle='#FACC15';ctx.lineWidth=3;for(let a=0;a<8;a++){const an=a*Math.PI/4+t*0.4;ctx.beginPath();ctx.moveTo(Math.cos(an)*s*0.6,Math.sin(an)*s*0.6);ctx.lineTo(Math.cos(an)*s*0.9,Math.sin(an)*s*0.9);ctx.stroke()}}
+ else if(k==='mirror'){ctx.fillStyle='#9ca3af';ctx.fillRect(-s*0.08,-s*0.8,s*0.16,s*1.4);ctx.fillStyle='#F97316';ctx.fillRect(-s*0.18,-s*0.9,s*0.36,s*0.25);ctx.fillStyle='#93C5FD';[-0.8,-0.5,0.5,0.8].forEach(p=>{ctx.save();ctx.translate(p*s,s*0.7);ctx.rotate(p>0?0.4:-0.4);ctx.fillRect(-s*0.15,-s*0.05,s*0.3,s*0.1);ctx.restore()})}
+ else if(k==='panel'){ctx.save();ctx.rotate(-0.2);ctx.fillStyle='#1E3A8A';ctx.fillRect(-s*0.85,-s*0.45,s*1.7,s*0.9);ctx.strokeStyle='#93C5FD';ctx.lineWidth=1.5;for(let j=1;j<4;j++){ctx.beginPath();ctx.moveTo(-s*0.85+j*s*0.425,-s*0.45);ctx.lineTo(-s*0.85+j*s*0.425,s*0.45);ctx.stroke()}ctx.beginPath();ctx.moveTo(-s*0.85,0);ctx.lineTo(s*0.85,0);ctx.stroke();ctx.restore()}
+ ctx.restore();
+}
+function draw(){
+ const now=performance.now();t+=Math.min(0.05,(now-last)/1000);last=now;
+ const st=T[cur].st,n=st.length;
+ const needH=vert?Math.max(560,n*110):260;if(Math.abs(needH-H)>1)resize();
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,W,H);
+ for(let i=0;i<n-1;i++){const a=pos(i,n),b=pos(i+1,n);const col=ECOL[st[i][2]]||'#0D9488';
+  const x1=vert?a.x:a.x-a.s*1.05,y1=vert?a.y+a.s*1.1:a.y,x2=vert?b.x:b.x+b.s*1.05,y2=vert?b.y-b.s*1.05:b.y;
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.fillStyle=col;for(let j=0;j<3;j++){const f=(t*0.7+j/3)%1;ctx.beginPath();ctx.arc(x1+(x2-x1)*f,y1+(y2-y1)*f,5,0,7);ctx.fill()}
+  ctx.fillStyle='#94a3b8';ctx.beginPath();if(vert){ctx.moveTo(x2,y2);ctx.lineTo(x2-7,y2-11);ctx.lineTo(x2+7,y2-11)}else{ctx.moveTo(x2,y2);ctx.lineTo(x2+11,y2-7);ctx.lineTo(x2+11,y2+7)}ctx.closePath();ctx.fill()}
+ st.forEach((s,i)=>{const p=pos(i,n);ctx.fillStyle='#fff';ctx.strokeStyle='#e2e8f0';ctx.lineWidth=2;const bw=p.s*2.1,bh=p.s*2.1;ctx.beginPath();ctx.roundRect?ctx.roundRect(p.x-bw/2,p.y-bh/2,bw,bh,12):ctx.rect(p.x-bw/2,p.y-bh/2,bw,bh);ctx.fill();ctx.stroke();
+  icon(s[0],p.x,p.y,p.s*0.8);
+  ctx.textAlign='center';ctx.fillStyle='#111';ctx.font='bold '+(vert?14:13)+'px Heebo';
+  if(vert){ctx.textAlign='right';ctx.fillText(s[1],p.x-bw/2-10,p.y-4);ctx.fillStyle=ECOL[s[2]]||'#0D9488';ctx.font='bold 13px Heebo';ctx.fillText(s[2],p.x-bw/2-10,p.y+16)}
+  else{ctx.fillText(s[1],p.x,p.y+bh/2+18);ctx.fillStyle=ECOL[s[2]]||'#0D9488';ctx.font='bold 12px Heebo';wrapText(s[2],p.x,p.y+bh/2+36,W/n-6)}});
+ requestAnimationFrame(draw);
+}
+function wrapText(s,x,y,mw){const w=s.split(' ');let line='',yy=y;for(const word of w){const test=line?line+' '+word:word;if(ctx.measureText(test).width>mw&&line){ctx.fillText(line,x,yy);line=word;yy+=15}else line=test}ctx.fillText(line,x,yy)}
+function info(){const x=T[cur];resize();
+ document.getElementById('chain').innerHTML='<b>שרשרת ההמרות:</b> '+x.st.map(s=>s[2].replace(/ \(.*\)/,'')).filter((s,i,a)=>i===0||s!==a[i-1]).join(' ← ');
+ document.getElementById('ro').innerHTML=`<span>תחנה: ${x.name}</span><span>מקור ${x.ren?'מתחדש ♻️':'מתכלה'}</span><span>פליטת CO₂ בזמן הייצור: ${x.co2}</span><span>יש טורבינה? ${x.st.some(s=>s[0]==='turbine'||s[0]==='rotor')?'כן':'לא'}</span>`}
+const ren=document.getElementById('ren');ren.oninput=drawMix;
+function drawMix(){const p=+ren.value;document.getElementById('renv').textContent=p+'%';
+ const c=c2;c.clearRect(0,0,W2,H2);c.fillStyle='#f8fafc';c.fillRect(0,0,W2,H2);
+ const L=20,R=W2-20,bw=R-L;c.font='bold 14px Heebo';c.textAlign='right';c.fillStyle='#111';
+ c.fillText('תמהיל הייצור',R,26);c.fillStyle='#16A34A';c.fillRect(R-bw*p/100,36,bw*p/100,30);c.fillStyle='#6b7280';c.fillRect(L,36,bw*(100-p)/100,30);
+ c.fillStyle='#fff';c.textAlign='center';if(p>=12)c.fillText('מתחדש '+p+'%',R-bw*p/200,56);if(p<=88)c.fillText('גז ופחם '+(100-p)+'%',L+bw*(100-p)/200,56);
+ const e=100-p;c.textAlign='right';c.fillStyle='#111';c.fillText('פליטות CO₂ (המחשה, יחסית למצב של 0% מתחדש)',R,108);
+ c.fillStyle='#e2e8f0';c.fillRect(L,118,bw,30);const col=e>66?'#DC2626':e>33?'#F59E0B':'#16A34A';c.fillStyle=col;c.fillRect(R-bw*e/100,118,bw*e/100,30);
+ c.fillStyle='#111';c.textAlign='center';c.fillText(e+'%',Math.max(L+24,R-bw*e/100-26),138);
+ c.font='13px Heebo';c.fillStyle='#475569';c.fillText('☁️'.repeat(Math.round(e/12.5)),W2/2,180);
+ document.getElementById('ro2').innerHTML=`<span>מתחדש: <span class="ltr">${p}%</span></span><span>דלקים מתכלים: <span class="ltr">${100-p}%</span></span><span>פליטות יחסיות: <span class="ltr">${e}%</span></span>`}
+info();requestAnimationFrame(draw);
+})();
+</script>
+</body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: חום, טמפרטורה ומעבר חום | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#DC2626;--t:#FEE2E2}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs .btn{padding:8px 14px;font-size:.95rem}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: חום, טמפרטורה ומעבר חום</h1><span></span></div>
+<div class="wrap"><div class="box sim">
+<div class="tabs" id="tabs"><button class="btn" data-m="contact">שני גופים במגע</button><button class="btn soft" data-m="cond">הולכה</button><button class="btn soft" data-m="conv">הסעה</button><button class="btn soft" data-m="rad">קרינה</button></div>
+<canvas id="cv"></canvas>
+<div class="controls" id="c1">
+ <label>טמפ׳ גוף א <input type="range" id="ta" min="0" max="100" step="5" value="80"><span id="tav"></span></label>
+ <label>מסת גוף א <input type="range" id="ma" min="1" max="5" step="1" value="1"><span id="mav"></span></label>
+ <label>טמפ׳ גוף ב <input type="range" id="tb" min="0" max="100" step="5" value="20"><span id="tbv"></span></label>
+ <label>מסת גוף ב <input type="range" id="mb" min="1" max="5" step="1" value="1"><span id="mbv"></span></label>
+</div>
+<div class="controls" id="c2">
+ <label id="lmat">חומר המוט <select id="mat"><option value="metal">מתכת (נחושת)</option><option value="wood">עץ</option></select></label>
+ <label id="lsrc">מקור החום <select id="src"><option value="on">דולק</option><option value="off">כבוי</option></select></label>
+</div>
+<div class="controls">
+ <button class="btn" id="play">▶ התחלה</button>
+ <button class="btn soft" id="reset">↺ מההתחלה</button>
+ <button class="btn soft" id="fast">מהירות ×1</button>
+</div>
+<div class="readout" id="ro"></div>
+<div class="task"><b>משימה 1:</b> בלשונית "שני גופים במגע" קבעו גוף א ב־<span class="ltr">80°C</span> וגוף ב ב־<span class="ltr">20°C</span>, שניהם <span class="ltr">1</span> ק״ג. לחצו "התחלה". לאיזו טמפרטורה משותפת הם מגיעים? מתי מעבר החום נפסק?</div>
+<div class="task"><b>משימה 2:</b> השאירו את הטמפרטורות, אבל שנו את מסת גוף ב ל־<span class="ltr">3</span> ק״ג. האם הטמפרטורה הסופית קרובה יותר לגוף א או לגוף ב? הסבירו בעזרת המושג "אנרגיה תרמית".</div>
+<div class="task"><b>משימה 3:</b> הסתכלו על החלקיקים בשני הגופים בהתחלה ובסוף. באיזה גוף הם זזים מהר יותר בהתחלה? מה קורה למהירותם בסוף?</div>
+<div class="task"><b>משימה 4:</b> בלשונית "הולכה" השוו מוט מתכת למוט עץ. באיזה מוט המדחום בקצה השמאלי מתחמם מהר יותר? מה זה אומר על מוליכים ומבודדים?</div>
+<div class="task"><b>משימה 5:</b> בלשונית "קרינה" — איזה לוח מתחמם מהר יותר, השחור או הלבן? ובלשונית "הסעה" — לאן זזים המים החמים ולאן הקרים?</div>
+</div></div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');const $=id=>document.getElementById(id);
+let mode='contact',run=false,speed=1,V=820,sc=1,t=0,S={},anim=0;const H=540;
+function tcol(T){const f=Math.max(0,Math.min(1,T/100));return `rgb(${Math.round(59+f*161)},${Math.round(130-f*92)},${Math.round(246-f*208)})`;}
+function txt(s,x,y,size,color,align,bold){ctx.font=(bold?'700 ':'500 ')+size+'px Heebo, sans-serif';ctx.fillStyle=color||'#111827';ctx.textAlign=align||'center';ctx.direction='rtl';ctx.fillText(s,x,y);}
+function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
+function thermo(x,y,T,label){ctx.fillStyle='#fff';ctx.strokeStyle='#475569';ctx.lineWidth=2;rr(x-7,y,14,90,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(x,y+98,11,0,7);ctx.fillStyle='#DC2626';ctx.fill();ctx.stroke();
+ const h=80*Math.max(0,Math.min(1,T/100));ctx.fillStyle='#DC2626';ctx.fillRect(x-3,y+88-h,6,h+4);txt(T.toFixed(1)+'°C',x,y+128,13,'#111827','center',true);if(label)txt(label,x,y-8,12,'#475569');}
+function flame(x,y,s){const f=1+0.12*Math.sin(anim*20);ctx.fillStyle='#F97316';ctx.beginPath();ctx.moveTo(x-12*s,y);ctx.quadraticCurveTo(x-14*s,y-22*s*f,x,y-38*s*f);ctx.quadraticCurveTo(x+14*s,y-22*s*f,x+12*s,y);ctx.fill();
+ ctx.fillStyle='#FDE047';ctx.beginPath();ctx.moveTo(x-6*s,y);ctx.quadraticCurveTo(x-6*s,y-12*s*f,x,y-20*s*f);ctx.quadraticCurveTo(x+6*s,y-12*s*f,x+6*s,y);ctx.fill();}
+// ---------- setup ----------
+function reset(){t=0;run=false;$('play').textContent='▶ התחלה';
+ ['ta','tb'].forEach(id=>$(id+'v').textContent=$(id).value+'°C');['ma','mb'].forEach(id=>$(id+'v').textContent=$(id).value+' ק״ג');
+ if(mode==='contact'){const mA=+$('ma').value,mB=+$('mb').value,TA=+$('ta').value,TB=+$('tb').value;
+  S={mA,mB,TA,TB,TA0:TA,hist:[{t:0,a:TA,b:TB}],pA:parts(mA),pB:parts(mB)};}
+ else if(mode==='cond'){S={T:new Array(16).fill(25)};}
+ else if(mode==='conv'){S={p:[]};for(let i=0;i<140;i++)S.p.push({x:Math.random(),y:Math.random(),T:25});}
+ else if(mode==='rad'){S={Tb:25,Tw:25};}
+ draw();}
+function parts(m){const a=[];for(let i=0;i<m*9;i++)a.push({x:Math.random(),y:Math.random(),ph:Math.random()*6.28,ph2:Math.random()*6.28});return a;}
+document.querySelectorAll('#tabs .btn').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#tabs .btn').forEach(x=>x.classList.add('soft'));b.classList.remove('soft');
+ $('c1').classList.toggle('hide',mode!=='contact');$('c2').classList.toggle('hide',mode==='contact');$('lmat').classList.toggle('hide',mode!=='cond');reset();});
+['ta','tb','ma','mb','mat'].forEach(id=>$(id).oninput=reset);
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'⏸ עצירה':'▶ המשך'};$('reset').onclick=reset;
+$('fast').onclick=()=>{speed=speed===1?4:1;$('fast').textContent='מהירות ×'+speed};
+function size(){let W=cv.parentElement.clientWidth-48;if(W<260)W=260;V=W<600?420:820;sc=W/V;const d=window.devicePixelRatio||1;cv.width=W*d;cv.height=H*sc*d;cv.style.height=H*sc+'px';ctx.setTransform(d*sc,0,0,d*sc,0,0);draw();}
+window.addEventListener('resize',size);
+// ---------- physics ----------
+function step(dt){t+=dt;
+ if(mode==='contact'){const k=0.3,n=10,h=dt/n;for(let i=0;i<n;i++){const d=S.TA-S.TB;S.TA-=k*d/S.mA*h;S.TB+=k*d/S.mB*h;}
+  const L=S.hist[S.hist.length-1];if(t-L.t>0.1)S.hist.push({t,a:S.TA,b:S.TB});}
+ else if(mode==='cond'){const D=$('mat').value==='metal'?6:0.35,T=S.T,n=20,h=dt/n,on=$('src').value==='on';
+  for(let k=0;k<n;k++){const N=T.slice();for(let i=0;i<16;i++){const l=i>0?T[i-1]:T[i],r=i<15?T[i+1]:(on?100:T[i]);N[i]=T[i]+D*(l+r-2*T[i])*h-0.01*(T[i]-25)*h;}for(let i=0;i<16;i++)T[i]=N[i];}}
+ else if(mode==='conv'){const on=$('src').value==='on';S.p.forEach(p=>{
+   // two convection cells: rising in the middle, sinking at the sides
+   const cell=p.x<0.5?0:1,xl=cell?(p.x-0.5)*2:p.x*2,dir=cell?-1:1;const sp=on?0.35:0.04;
+   const u=-dir*Math.sin(Math.PI*xl)*Math.cos(Math.PI*p.y)*sp,v=dir*Math.cos(Math.PI*xl)*Math.sin(Math.PI*p.y)*sp;
+   p.x+=u*dt*0.5;p.y+=v*dt;p.x=Math.max(0.005,Math.min(0.995,p.x));p.y=Math.max(0.01,Math.min(0.99,p.y));
+   if(on&&p.y>0.85&&Math.abs(p.x-0.5)<0.2)p.T+=(95-p.T)*dt*1.5; p.T+=(25-p.T)*dt*(p.y<0.15?0.6:0.08);});}
+ else if(mode==='rad'){const on=$('src').value==='on',P=on?6:0;S.Tb+=(P*0.9-0.08*(S.Tb-25))*dt;S.Tw+=(P*0.25-0.08*(S.Tw-25))*dt;}
+}
+// ---------- drawing ----------
+function drawContact(){const mA=S.mA,mB=S.mB;const bh=150,wA=40+22*mA,wB=40+22*mB,y=40,cx=V/2;
+ const xA=cx,xB=cx-wB; // A on the right, B on the left
+ [[xA,wA,S.TA,S.pA,'גוף א'],[xB,wB,S.TB,S.pB,'גוף ב']].forEach(([x,w,T,P,lab])=>{ctx.fillStyle=tcol(T);ctx.globalAlpha=.25;ctx.fillRect(x,y,w,bh);ctx.globalAlpha=1;ctx.strokeStyle=tcol(T);ctx.lineWidth=3;ctx.strokeRect(x,y,w,bh);
+  const amp=1.5+T/100*7,fr=3+T/100*14;ctx.fillStyle=tcol(T);P.forEach(p=>{const px=x+8+p.x*(w-16)+amp*Math.sin(anim*fr+p.ph),py=y+8+p.y*(bh-16)+amp*Math.cos(anim*fr*1.13+p.ph2);ctx.beginPath();ctx.arc(px,py,4.5,0,7);ctx.fill();});
+  txt(lab,x+w/2,y-10,15,'#111827','center',true);txt(T.toFixed(1)+'°C',x+w/2,y+bh+22,16,tcol(T),'center',true);});
+ const d=S.TA-S.TB;if(Math.abs(d)>0.3){const w=Math.min(16,2+Math.abs(d)/6),ay=y+bh+48,dir=d>0?-1:1;ctx.strokeStyle='#F97316';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(cx-dir*50,ay);ctx.lineTo(cx+dir*40,ay);ctx.stroke();
+  ctx.fillStyle='#F97316';ctx.beginPath();ctx.moveTo(cx+dir*56,ay);ctx.lineTo(cx+dir*38,ay-w-4);ctx.lineTo(cx+dir*38,ay+w+4);ctx.fill();txt('חום',cx,ay-w-6,14,'#C2410C','center',true);}
+ else txt('שיווי משקל תרמי — החום מפסיק לעבור',cx,y+bh+52,15,'#15803D','center',true);
+ // graph
+ const gx=50,gy=270,gw=V-80,gh=220;ctx.strokeStyle='#334155';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+gh);ctx.lineTo(gx+gw,gy+gh);ctx.stroke();
+ for(let T=0;T<=100;T+=25){const yy=gy+gh-gh*T/100;txt(T+'°',gx-18,yy+4,11,'#475569');ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(gx+1,yy);ctx.lineTo(gx+gw,yy);ctx.stroke();}
+ const tm=Math.max(20,t*1.05);txt('זמן (שניות)',gx+gw/2,gy+gh+34,12,'#475569');for(let s=0;s<=tm;s+=tm>200?50:tm>60?20:5){txt(String(s),gx+gw*s/tm,gy+gh+16,11,'#475569');}
+ const Tf=(S.mA*S.TA0+S.mB*S.hist[0].b)/(S.mA+S.mB);ctx.setLineDash([6,5]);ctx.strokeStyle='#15803D';ctx.beginPath();ctx.moveTo(gx,gy+gh-gh*Tf/100);ctx.lineTo(gx+gw,gy+gh-gh*Tf/100);ctx.stroke();ctx.setLineDash([]);
+ const pts=S.hist.concat([{t,a:S.TA,b:S.TB}]);[['a',tcol(S.TA0)],['b',tcol(S.hist[0].b)]].forEach(([k,c])=>{ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>{const x=gx+gw*p.t/tm,y=gy+gh-gh*p[k]/100;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();});
+ txt('גוף א',gx+gw-4,gy+gh-gh*S.TA/100-8,12,tcol(S.TA0),'right',true);txt('גוף ב',gx+gw-4,gy+gh-gh*S.TB/100+16,12,tcol(S.hist[0].b),'right',true);
+ const Q=450*S.mA*(S.TA0-S.TA);
+ $('ro').innerHTML=`<span>זמן: ${t.toFixed(1)} שניות</span><span>גוף א: ${S.TA.toFixed(1)}°C</span><span>גוף ב: ${S.TB.toFixed(1)}°C</span><span>טמפרטורה סופית צפויה: ${Tf.toFixed(1)}°C</span><span>חום שעבר (גושי ברזל): ${Math.abs(Q).toFixed(0)} J</span>`;}
+function drawCond(){const x0=V<600?40:120,x1=V-(V<600?70:160),y=170,n=16,dx=(x1-x0)/(n-1),metal=$('mat').value==='metal';
+ ctx.fillStyle=metal?'#E5E7EB':'#D6B48A';rr(x0-20,y-40,x1-x0+40,80,10);ctx.fill();
+ S.T.forEach((T,i)=>{const amp=1+(T-20)/80*6;for(let r=0;r<3;r++){const px=x0+i*dx+amp*Math.sin(anim*(8+T/6)+i*1.7+r),py=y-24+r*24+amp*Math.cos(anim*(9+T/6)+i+r*2);ctx.fillStyle=tcol(T);ctx.beginPath();ctx.arc(px,py,6,0,7);ctx.fill();}});
+ if($('src').value==='on'){flame(x1+30,y+75,1.3);}
+ ctx.fillStyle='#64748b';ctx.fillRect(x1+20,y+75,22,8);
+ thermo(x0-5,y+60,S.T[0],'');thermo(x0+(x1-x0)/2,y+60,S.T[8],'');
+ txt(metal?'מוט מתכת — מוליך חום טוב':'מוט עץ — מבודד',V/2,y-60,17,'#111827','center',true);
+ txt('החלקיקים לא עוברים ממקום למקום — הם רק רועדים ומעבירים את התנועה לשכנים',V/2,40,V<600?12:14,'#475569');
+ $('ro').innerHTML=`<span>זמן: ${t.toFixed(1)} שניות</span><span>טמפ׳ ליד הלהבה: ${S.T[15].toFixed(1)}°C</span><span>טמפ׳ באמצע: ${S.T[8].toFixed(1)}°C</span><span>טמפ׳ בקצה הרחוק: ${S.T[0].toFixed(1)}°C</span>`;}
+function drawConv(){const bx=V/2-150,by=60,bw=300,bh=330;ctx.fillStyle='#EFF6FF';ctx.fillRect(bx,by,bw,bh);ctx.strokeStyle='#475569';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(bx,by-20);ctx.lineTo(bx,by+bh);ctx.lineTo(bx+bw,by+bh);ctx.lineTo(bx+bw,by-20);ctx.stroke();
+ S.p.forEach(p=>{ctx.fillStyle=tcol(p.T);ctx.beginPath();ctx.arc(bx+p.x*bw,by+p.y*bh,5,0,7);ctx.fill();});
+ if($('src').value==='on'){flame(V/2-25,by+bh+55,1.2);flame(V/2+25,by+bh+55,1.2);}
+ txt('מים חמים עולים באמצע, מים קרים יורדים בצדדים',V/2,30,V<600?13:15,'#111827','center',true);
+ const avg=S.p.reduce((s,p)=>s+p.T,0)/S.p.length;
+ $('ro').innerHTML=`<span>זמן: ${t.toFixed(1)} שניות</span><span>טמפ׳ ממוצעת של חלקיקי הצבע: ${avg.toFixed(1)}°C</span><span>החומר עצמו זורם ולוקח איתו את החום</span>`;}
+function drawRad(){const sx=V/2,sy=60,on=$('src').value==='on';ctx.fillStyle='#0f172a';ctx.fillRect(0,0,V,H);
+ ctx.fillStyle=on?'#FCD34D':'#57534e';ctx.beginPath();ctx.arc(sx,sy,34,0,7);ctx.fill();txt('מנורת חימום',sx,sy+55,13,'#e2e8f0');
+ const px1=V/2+(V<600?50:110),px2=V/2-(V<600?50:110)-120,py=320;
+ if(on){ctx.strokeStyle='rgba(250,204,21,.8)';ctx.lineWidth=2;[px1+60,px2+60].forEach(tx=>{for(let k=-1;k<=1;k++){ctx.beginPath();const x0=sx,y0=sy+38,x1=tx+k*40,y1=py-4,L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L;for(let s=0;s<=L;s+=4){const w=5*Math.sin(s/9-anim*12);const x=x0+ux*s-uy*w,y=y0+uy*s+ux*w;s?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}});}
+ ctx.fillStyle='#111827';ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.fillRect(px1,py,120,30);ctx.strokeRect(px1,py,120,30);ctx.fillStyle='#F8FAFC';ctx.fillRect(px2,py,120,30);
+ txt('לוח שחור',px1+60,py+55,14,'#e2e8f0','center',true);txt('לוח לבן',px2+60,py+55,14,'#e2e8f0','center',true);
+ ctx.save();ctx.fillStyle='#fff';ctx.globalAlpha=.95;rr(px1+20,py+70,80,140,10);ctx.fill();rr(px2+20,py+70,80,140,10);ctx.fill();ctx.restore();
+ thermo(px1+60,py+78,S.Tb,'');thermo(px2+60,py+78,S.Tw,'');
+ txt('הקרינה עוברת גם בלי אוויר — גם בחלל הריק',V/2,H-8,13,'#cbd5e1');
+ $('ro').innerHTML=`<span>זמן: ${t.toFixed(1)} שניות</span><span>לוח שחור: ${S.Tb.toFixed(1)}°C</span><span>לוח לבן: ${S.Tw.toFixed(1)}°C</span>`;}
+function draw(){ctx.clearRect(0,0,V,H);ctx.fillStyle='#F8FAFC';ctx.fillRect(0,0,V,H);
+ if(mode==='contact')drawContact();else if(mode==='cond')drawCond();else if(mode==='conv')drawConv();else drawRad();}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;anim+=dt;if(run)step(dt*speed);draw();requestAnimationFrame(loop);}
+$('c2').classList.add('hide');reset();size();requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

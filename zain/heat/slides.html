@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: חום, טמפרטורה ומעבר חום | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#DC2626;--t:#FEE2E2}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: חום, טמפרטורה ומעבר חום</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:"כפית בכוס תה חם",html:`
+<div class="two"><div>
+<ul>
+<li>שמים כפית מתכת בכוס תה חם.</li>
+<li>אחרי דקה — הכפית חמה, והתה התקרר קצת.</li>
+<li>למה הכפית מתחממת והתה מתקרר — <b>ולעולם לא להפך?</b></li>
+</ul>
+<div class="q">מתי יפסיק החום לעבור? <span class="reveal">כשהטמפרטורה של התה ושל הכפית תהיה שווה.</span></div>
+</div>
+<svg viewBox="0 0 260 250" width="260">
+<path d="M50 90 h140 v120 a16 16 0 0 1 -16 16 h-108 a16 16 0 0 1 -16 -16 z" fill="#FDE68A" stroke="#92400E" stroke-width="4"/>
+<rect x="54" y="110" width="132" height="110" fill="#B45309" opacity=".75"/>
+<line x1="150" y1="200" x2="215" y2="30" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+<path d="M90 80 q-8 -12 0 -24 q8 -12 0 -24" fill="none" stroke="#DC2626" stroke-width="3"/><path d="M120 80 q-8 -12 0 -24 q8 -12 0 -24" fill="none" stroke="#DC2626" stroke-width="3"/>
+<text x="120" y="245" text-anchor="middle" font-size="15">תה חם → כפית</text>
+</svg></div>`},
+{title:"חום עובר מהחם אל הקר",html:`
+<div class="big">חום עובר תמיד מגוף חם לגוף קר — עד שהטמפרטורות שוות</div>
+<svg viewBox="0 0 560 150" width="560">
+<rect x="360" y="30" width="170" height="90" rx="12" fill="#DC2626"/><text x="445" y="70" text-anchor="middle" font-size="20" fill="#fff" font-weight="700">חם</text><text x="445" y="97" text-anchor="middle" font-size="17" fill="#fff" direction="ltr">80°C</text>
+<rect x="30" y="30" width="170" height="90" rx="12" fill="#2563EB"/><text x="115" y="70" text-anchor="middle" font-size="20" fill="#fff" font-weight="700">קר</text><text x="115" y="97" text-anchor="middle" font-size="17" fill="#fff" direction="ltr">20°C</text>
+<line x1="350" y1="75" x2="225" y2="75" stroke="#F97316" stroke-width="14"/><polygon points="208,75 230,60 230,90" fill="#F97316"/>
+<text x="280" y="55" text-anchor="middle" font-size="17" font-weight="700">חום</text>
+</svg>
+<p>המצב שבו הטמפרטורות שוות והחום מפסיק לעבור נקרא <b>שיווי משקל תרמי</b>.</p>`},
+{title:"מודל החלקיקים",html:`
+<div class="two"><div>
+<ul>
+<li>כל חומר בנוי מ<b>חלקיקים</b> זעירים.</li>
+<li>החלקיקים <b>תמיד</b> בתנועה.</li>
+<li>בחומר חם החלקיקים נעים <b>מהר</b>; בחומר קר — <b>לאט</b>.</li>
+<li>כשמחממים — החלקיקים מאיצים. כשמקררים — מאטים.</li>
+</ul></div>
+<svg viewBox="0 0 300 200" width="300">
+<rect x="10" y="20" width="130" height="130" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="3"/>
+<rect x="160" y="20" width="130" height="130" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
+<g fill="#2563EB"><circle cx="40" cy="50" r="7"/><circle cx="90" cy="60" r="7"/><circle cx="60" cy="100" r="7"/><circle cx="110" cy="120" r="7"/><circle cx="35" cy="130" r="7"/></g>
+<g stroke="#2563EB" stroke-width="2"><line x1="48" y1="50" x2="58" y2="50"/><line x1="98" y1="60" x2="106" y2="55"/><line x1="68" y1="100" x2="76" y2="104"/></g>
+<g fill="#DC2626"><circle cx="190" cy="50" r="7"/><circle cx="250" cy="55" r="7"/><circle cx="210" cy="100" r="7"/><circle cx="265" cy="115" r="7"/><circle cx="185" cy="130" r="7"/></g>
+<g stroke="#DC2626" stroke-width="2"><line x1="198" y1="50" x2="228" y2="42"/><line x1="242" y1="55" x2="215" y2="70"/><line x1="218" y1="100" x2="245" y2="92"/><line x1="257" y1="115" x2="232" y2="128"/><line x1="193" y1="130" x2="220" y2="140"/></g>
+<text x="75" y="175" text-anchor="middle" font-size="15">קר: תנועה איטית</text><text x="225" y="175" text-anchor="middle" font-size="15">חם: תנועה מהירה</text>
+</svg></div>`},
+{title:"למה החום עובר מחם לקר?",html:`
+<ul>
+<li>במקום שבו הגופים נוגעים, חלקיקים מהירים (מהגוף החם) <b>מתנגשים</b> בחלקיקים איטיים (מהגוף הקר).</li>
+<li>בכל התנגשות המהיר מאט קצת, והאיטי מאיץ קצת.</li>
+<li>כך הגוף החם מתקרר והגוף הקר מתחמם.</li>
+<li>כשהחלקיקים בשני הגופים נעים <b>בממוצע</b> באותה מהירות — הטמפרטורות שוות, ומעבר החום נפסק.</li>
+</ul>
+<svg viewBox="0 0 400 110" width="400">
+<circle cx="250" cy="55" r="16" fill="#DC2626"/><line x1="300" y1="55" x2="272" y2="55" stroke="#DC2626" stroke-width="4"/><polygon points="268,55 280,48 280,62" fill="#DC2626"/>
+<circle cx="150" cy="55" r="16" fill="#2563EB"/>
+<text x="200" y="60" text-anchor="middle" font-size="22">💥</text>
+<text x="280" y="100" text-anchor="middle" font-size="14">מהיר — יאט</text><text x="130" y="100" text-anchor="middle" font-size="14">איטי — יאיץ</text>
+</svg>`},
+{title:"טמפרטורה",html:`
+<div class="two"><div>
+<ul>
+<li><b>טמפרטורה</b> מודדת כמה מהר נעים חלקיקי החומר <b>בממוצע</b>.</li>
+<li>מודדים במדחום, ביחידה <b>מעלות צלזיוס</b> (<span class="ltr">°C</span>).</li>
+<li>מים קופאים ב־<span class="ltr">0°C</span> ורותחים ב־<span class="ltr">100°C</span>.</li>
+<li>הטמפרטורה <b>לא תלויה בכמות</b>: כפית מים מקומקום רותח וכל הקומקום — שניהם ב־<span class="ltr">100°C</span>.</li>
+</ul></div>
+<svg viewBox="0 0 120 260" width="120">
+<rect x="48" y="10" width="24" height="200" rx="12" fill="#fff" stroke="#475569" stroke-width="3"/>
+<circle cx="60" cy="225" r="24" fill="#DC2626" stroke="#475569" stroke-width="3"/>
+<rect x="54" y="90" width="12" height="130" fill="#DC2626"/>
+<g stroke="#475569" stroke-width="2"><line x1="74" y1="40" x2="88" y2="40"/><line x1="74" y1="90" x2="88" y2="90"/><line x1="74" y1="140" x2="88" y2="140"/><line x1="74" y1="190" x2="88" y2="190"/></g>
+<text x="93" y="45" font-size="13" direction="ltr">100</text><text x="93" y="95" font-size="13" direction="ltr">70</text><text x="93" y="145" font-size="13" direction="ltr">40</text><text x="93" y="195" font-size="13" direction="ltr">10</text>
+</svg></div>`},
+{title:"אנרגיה תרמית",html:`
+<ul>
+<li><b>אנרגיה תרמית</b> = סכום אנרגיות התנועה של <b>כל</b> החלקיקים בגוף.</li>
+<li>היא תלויה בטמפרטורה <b>וגם בכמות החומר (במסה)</b>.</li>
+</ul>
+<svg viewBox="0 0 560 180" width="560">
+<path d="M370 60 h70 v80 a10 10 0 0 1 -10 10 h-50 a10 10 0 0 1 -10 -10 z" fill="#FCA5A5" stroke="#991B1B" stroke-width="3"/>
+<text x="405" y="175" text-anchor="middle" font-size="15">כוס מים <tspan direction="ltr">90°C</tspan></text>
+<path d="M40 70 h260 v50 a30 30 0 0 1 -30 30 h-200 a30 30 0 0 1 -30 -30 z" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="3"/>
+<text x="170" y="175" text-anchor="middle" font-size="15">אמבטיה <tspan direction="ltr">40°C</tspan></text>
+</svg>
+<div class="q">באיזו הטמפרטורה גבוהה יותר? באיזו יש יותר אנרגיה תרמית? <span class="reveal">בכוס — טמפרטורה גבוהה יותר. באמבטיה — הרבה יותר אנרגיה תרמית, כי יש בה המון יותר חלקיקים.</span></div>`},
+{title:"חום, טמפרטורה, אנרגיה תרמית",html:`
+<table>
+<tr><th>מושג</th><th>מה זה?</th><th>תלוי במסה?</th></tr>
+<tr><td><b>טמפרטורה</b></td><td>מדד לתנועה הממוצעת של החלקיקים (<span class="ltr">°C</span>)</td><td>לא</td></tr>
+<tr><td><b>אנרגיה תרמית</b></td><td>כל אנרגיית התנועה של כל החלקיקים בגוף (<span class="ltr">J</span>)</td><td>כן</td></tr>
+<tr><td><b>חום</b></td><td>אנרגיה <b>שעוברת</b> מגוף חם לגוף קר (<span class="ltr">J</span>)</td><td>—</td></tr>
+</table>
+<p style="margin-top:14px">💡 לא אומרים "בגוף יש חום" — אומרים "בגוף יש אנרגיה תרמית", ו"חום <b>עבר</b> מגוף לגוף".</p>`},
+{title:"גרף: התקררות והתחממות",html:`
+<svg viewBox="0 0 520 260" width="520">
+<line x1="60" y1="220" x2="500" y2="220" stroke="#334155" stroke-width="2"/><line x1="60" y1="220" x2="60" y2="20" stroke="#334155" stroke-width="2"/>
+<text x="480" y="245" font-size="14">זמן</text><text x="70" y="25" font-size="14">טמפרטורה</text>
+<path d="M60 40 C140 110 220 125 480 128" fill="none" stroke="#DC2626" stroke-width="4"/>
+<path d="M60 200 C140 150 220 135 480 132" fill="none" stroke="#2563EB" stroke-width="4"/>
+<line x1="60" y1="130" x2="490" y2="130" stroke="#94a3b8" stroke-dasharray="6 5"/>
+<text x="120" y="60" font-size="14" fill="#DC2626">הגוף החם מתקרר</text><text x="120" y="205" font-size="14" fill="#2563EB">הגוף הקר מתחמם</text>
+<text x="390" y="118" font-size="14">טמפרטורה משותפת</text>
+</svg>
+<p>בהתחלה השינוי מהיר (הפרש טמפרטורות גדול), ובהמשך איטי יותר. בסוף — קו ישר: שיווי משקל תרמי.</p>`},
+{title:"חימום, קירור ומצבי צבירה",html:`
+<svg viewBox="0 0 600 190" width="600">
+<rect x="420" y="20" width="160" height="130" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<rect x="220" y="20" width="160" height="130" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<rect x="20" y="20" width="160" height="130" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<g fill="#2563EB"><circle cx="455" cy="55" r="9"/><circle cx="478" cy="55" r="9"/><circle cx="501" cy="55" r="9"/><circle cx="524" cy="55" r="9"/><circle cx="547" cy="55" r="9"/><circle cx="455" cy="78" r="9"/><circle cx="478" cy="78" r="9"/><circle cx="501" cy="78" r="9"/><circle cx="524" cy="78" r="9"/><circle cx="547" cy="78" r="9"/><circle cx="455" cy="101" r="9"/><circle cx="478" cy="101" r="9"/><circle cx="501" cy="101" r="9"/><circle cx="524" cy="101" r="9"/><circle cx="547" cy="101" r="9"/></g>
+<g fill="#7C3AED"><circle cx="240" cy="130" r="9"/><circle cx="262" cy="125" r="9"/><circle cx="286" cy="132" r="9"/><circle cx="310" cy="126" r="9"/><circle cx="335" cy="131" r="9"/><circle cx="358" cy="127" r="9"/><circle cx="250" cy="106" r="9"/><circle cx="275" cy="104" r="9"/><circle cx="300" cy="108" r="9"/><circle cx="326" cy="104" r="9"/><circle cx="350" cy="107" r="9"/><circle cx="262" cy="84" r="9"/><circle cx="312" cy="86" r="9"/></g>
+<g fill="#DC2626"><circle cx="45" cy="40" r="9"/><circle cx="140" cy="55" r="9"/><circle cx="80" cy="95" r="9"/><circle cx="155" cy="125" r="9"/><circle cx="50" cy="130" r="9"/></g>
+<text x="500" y="175" text-anchor="middle" font-size="16" font-weight="700">מוצק</text><text x="300" y="175" text-anchor="middle" font-size="16" font-weight="700">נוזל</text><text x="100" y="175" text-anchor="middle" font-size="16" font-weight="700">גז</text>
+</svg>
+<ul>
+<li>מחממים ← החלקיקים זזים מהר יותר ← מוצק נמס, נוזל מתאדה/רותח.</li>
+<li>מקררים ← החלקיקים מאטים ← גז מתעבה (טיפות על בקבוק קר), נוזל קופא.</li>
+</ul>`},
+{title:"דרך 1: הולכה",html:`
+<div class="two"><div>
+<ul>
+<li>חום עובר <b>בתוך</b> גוף או בין גופים <b>שנוגעים</b> — מחלקיק לחלקיק, בתנודות ובהתנגשויות.</li>
+<li>החומר עצמו <b>לא זורם</b> — רק האנרגיה עוברת.</li>
+<li>דוגמאות: כפית בתה, ידית של מחבת, יד על ברזל קר.</li>
+</ul></div>
+<svg viewBox="0 0 300 180" width="300">
+<rect x="20" y="60" width="240" height="40" fill="url(#gr)"/>
+<defs><linearGradient id="gr" x1="1" x2="0"><stop offset="0" stop-color="#DC2626"/><stop offset="1" stop-color="#93C5FD"/></linearGradient></defs>
+<path d="M265 140 q15 -30 0 -50 q25 15 20 50 z" fill="#F97316"/><path d="M272 140 q8 -20 0 -34 q14 12 10 34 z" fill="#FDE047"/>
+<g fill="#fff" opacity=".8"><circle cx="40" cy="80" r="5"/><circle cx="80" cy="80" r="5"/><circle cx="120" cy="80" r="5"/><circle cx="160" cy="80" r="5"/><circle cx="200" cy="80" r="5"/><circle cx="240" cy="80" r="5"/></g>
+<line x1="230" y1="40" x2="60" y2="40" stroke="#DC2626" stroke-width="3"/><polygon points="50,40 64,33 64,47" fill="#DC2626"/>
+<text x="140" y="30" text-anchor="middle" font-size="14">החום מתקדם לאורך המוט</text>
+<text x="140" y="125" text-anchor="middle" font-size="14">מוט מתכת</text>
+</svg></div>`},
+{title:"מוליכי חום ומבודדים",html:`
+<table>
+<tr><th>מוליכים טובים (החום עובר מהר)</th><th>מבודדים (החום עובר לאט)</th></tr>
+<tr><td>מתכות: נחושת, אלומיניום, ברזל</td><td>עץ, פלסטיק, גומי</td></tr>
+<tr><td>סיר בישול, רדיאטור</td><td>אוויר, צמר, נוצות, קלקר</td></tr>
+</table>
+<ul style="margin-top:12px">
+<li>ידית סיר עשויה פלסטיק — כדי שלא נכווה.</li>
+<li>מעיל צמר "מחזיק" אוויר, והאוויר מבודד טוב — כך החום שלנו לא בורח.</li>
+</ul>
+<div class="q">למה מתכת בחורף מרגישה קרה יותר מעץ, אף ששתיהן באותה טמפרטורה? <span class="reveal">המתכת מוליכה חום טוב ולכן "מושכת" חום מהיד מהר. העץ מבודד — החום עובר ממנו לאט.</span></div>`},
+{title:"דרך 2: הסעה",html:`
+<div class="two"><div>
+<ul>
+<li>בנוזלים ובגזים החומר החם <b>זז</b> ממקום למקום ולוקח איתו את החום.</li>
+<li>מים חמים ואוויר חם <b>עולים</b> למעלה; קרים <b>יורדים</b> — נוצרים <b>זרמי הסעה</b>.</li>
+<li>לכן תנור חימום שמים למטה, ומזגן לקירור — למעלה.</li>
+</ul></div>
+<svg viewBox="0 0 260 240" width="260">
+<path d="M40 40 v150 a10 10 0 0 0 10 10 h160 a10 10 0 0 0 10 -10 v-150" fill="#DBEAFE" stroke="#475569" stroke-width="4"/>
+<path d="M130 180 C130 120 130 80 130 60 C180 60 190 80 190 120 C190 160 160 180 135 180" fill="none" stroke="#DC2626" stroke-width="3"/>
+<path d="M130 180 C130 120 130 80 130 60 C80 60 70 80 70 120 C70 160 100 180 125 180" fill="none" stroke="#DC2626" stroke-width="3"/>
+<polygon points="130,55 123,70 137,70" fill="#DC2626"/><polygon points="190,130 183,118 197,118" fill="#2563EB"/><polygon points="70,130 63,118 77,118" fill="#2563EB"/>
+<path d="M105 225 q10 -20 0 -30 q20 10 15 30 z" fill="#F97316"/><path d="M140 225 q10 -20 0 -30 q20 10 15 30 z" fill="#F97316"/>
+</svg></div>`},
+{title:"דרך 3: קרינה",html:`
+<div class="two"><div>
+<ul>
+<li>חום עובר <b>בלי מגע ובלי חומר</b> — גם בריק!</li>
+<li>כך מגיע אלינו החום מהשמש דרך החלל.</li>
+<li>גוף <b>כהה</b> בולע קרינה טוב ומתחמם מהר; גוף <b>בהיר</b> מחזיר אותה.</li>
+<li>לכן לוחות הקולטים של דוד השמש שחורים, ובקיץ לובשים בגדים בהירים.</li>
+</ul></div>
+<svg viewBox="0 0 280 220" width="280">
+<circle cx="230" cy="50" r="34" fill="#FCD34D"/>
+<g stroke="#F59E0B" stroke-width="3" fill="none"><path d="M195 70 q-10 10 -20 5 q-10 -5 -20 5 q-10 10 -20 5 q-10 -5 -20 5"/><path d="M205 90 q-10 10 -20 5 q-10 -5 -20 5 q-10 10 -20 5 q-10 -5 -20 5 q-10 10 -20 5"/></g>
+<rect x="20" y="150" width="90" height="40" fill="#111827"/><rect x="150" y="150" width="90" height="40" fill="#F8FAFC" stroke="#94a3b8" stroke-width="2"/>
+<text x="65" y="210" text-anchor="middle" font-size="14">כהה: מתחמם</text><text x="195" y="210" text-anchor="middle" font-size="14">בהיר: פחות</text>
+</svg></div>`},
+{title:"תרמוס: עוצרים את שלוש הדרכים",html:`
+<div class="two"><div>
+<ul>
+<li><b>ריק</b> בין שתי דפנות — אין חלקיקים, ולכן אין הולכה ואין הסעה.</li>
+<li><b>דפנות מבריקות</b> — מחזירות קרינה.</li>
+<li><b>פקק מבודד</b> — מונע הסעה של אוויר חם החוצה.</li>
+</ul>
+<p>התרמוס שומר על משקה חם — וגם על משקה קר!</p></div>
+<svg viewBox="0 0 200 260" width="200">
+<rect x="40" y="40" width="120" height="200" rx="20" fill="#CBD5E1" stroke="#475569" stroke-width="4"/>
+<rect x="56" y="56" width="88" height="170" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="3"/>
+<rect x="62" y="90" width="76" height="130" fill="#B45309"/>
+<rect x="70" y="20" width="60" height="30" rx="6" fill="#1f2937"/>
+<text x="100" y="255" text-anchor="middle" font-size="13">ריק בין הדפנות</text>
+</svg></div>`},
+{title:"סיכום",html:`
+<ul>
+<li>חום עובר מגוף חם לגוף קר, עד שהטמפרטורות שוות (שיווי משקל תרמי).</li>
+<li><b>טמפרטורה</b> = תנועה ממוצעת של החלקיקים; לא תלויה במסה.</li>
+<li><b>אנרגיה תרמית</b> = כל אנרגיית התנועה של כל החלקיקים; תלויה במסה.</li>
+<li><b>חום</b> = אנרגיה שעוברת בגלל הפרש טמפרטורות.</li>
+<li>שלוש דרכים: <b>הולכה</b> (מגע, מוצקים), <b>הסעה</b> (זרימה בנוזל ובגז), <b>קרינה</b> (בלי חומר).</li>
+</ul>`},
+{title:"שאלות לכיתה",html:`
+<div class="q">1. מחזיקים קוביית קרח ביד. האם "הקור עובר ליד"? <span class="reveal">לא! חום עובר מהיד החמה לקרח. היד מאבדת אנרגיה ולכן מרגישים קור.</span></div>
+<div class="q">2. למה בבית דו־קומתי הקומה העליונה חמה יותר בקיץ? <span class="reveal">הסעה: אוויר חם עולה למעלה.</span></div>
+<div class="q">3. איך מגיע חום מהמדורה לפנים שלנו כשאנחנו יושבים לידה? <span class="reveal">בעיקר בקרינה (האוויר החם עולה למעלה בהסעה, ולא אלינו הצידה).</span></div>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>

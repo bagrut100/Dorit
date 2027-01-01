@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סימולציה: כוח החיכוך | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#7C3AED;--t:#F1EAFE}
+.controls select{font-size:1rem;padding:6px 10px;border-radius:8px;border:2px solid #cbd5e1}
+table.st{border-collapse:collapse;margin-top:12px;font-size:.95rem}table.st td,table.st th{border:1px solid #cbd5e1;padding:4px 10px;text-align:center}table.st th{background:var(--t)}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>סימולציה: כוח החיכוך</h1></div>
+<div class="wrap">
+<div class="box sim">
+ <h2>מושכים תיבה עם מד-כוח</h2>
+ <p class="muted">מסת התיבה <span class="ltr">0.5 kg</span> ואפשר להוסיף עליה משקולות. נניח g = 10 ניוטון לקילוגרם. מושכים ימינה.</p>
+ <canvas id="cv"></canvas>
+ <div class="controls">
+  <label>משטח: <select id="surf"><option value="0">קרח</option><option value="1" selected>עץ</option><option value="2">שטיח</option><option value="3">נייר זכוכית</option></select></label>
+  <label>משקולות נוספות: <input type="range" id="extra" min="0" max="2" step="0.5" value="0"><span class="ltr" id="exv">0 kg</span></label>
+  <label>כוח המשיכה: <input type="range" id="F" min="0" max="25" step="0.1" value="0"><span class="ltr" id="Fv">0 N</span></label>
+  <button class="btn" id="ramp">משיכה הדרגתית אוטומטית</button>
+  <button class="btn soft" id="reset">התחלה מחדש</button>
+ </div>
+ <div class="readout"><span id="rM"></span><span id="rS"></span><span id="rK"></span><span id="rF"></span><span id="rState"></span></div>
+ <table class="st"><tr><th>משטח</th><th>כוח להתחלת תנועה (לכל <span class="ltr">1 kg</span>)</th><th>כוח להמשך תנועה (לכל <span class="ltr">1 kg</span>)</th></tr>
+ <tr><td>קרח</td><td class="ltr">1 N</td><td class="ltr">0.5 N</td></tr><tr><td>עץ</td><td class="ltr">5 N</td><td class="ltr">3 N</td></tr><tr><td>שטיח</td><td class="ltr">7 N</td><td class="ltr">5 N</td></tr><tr><td>נייר זכוכית</td><td class="ltr">9 N</td><td class="ltr">7 N</td></tr></table>
+ <div class="task">1. לחצו "משיכה הדרגתית" על עץ. מה מראה מד-הכוח רגע לפני שהתיבה זזה? ואחרי שהיא כבר נעה במהירות קבועה?</div>
+ <div class="task">2. חזרו על הניסוי על קרח ועל נייר זכוכית. באיזה משטח החיכוך הכי גדול?</div>
+ <div class="task">3. הוסיפו <span class="ltr">0.5 kg</span> (התיבה עכשיו <span class="ltr">1 kg</span>). פי כמה גדל הכוח הדרוש להתחלת תנועה?</div>
+</div>
+
+<div class="box sim">
+ <h2>כדור מתגלגל ומאט</h2>
+ <canvas id="bv"></canvas>
+ <div class="controls">
+  <label>משטח: <select id="bsurf"><option value="0">קרח</option><option value="1" selected>פרקט עץ</option><option value="2">שטיח</option><option value="3">דשא גבוה</option></select></label>
+  <label>מהירות התחלתית: <input type="range" id="v0" min="1" max="5" step="0.5" value="3"><span class="ltr" id="v0v">3 m/s</span></label>
+  <button class="btn" id="roll">גלגלו!</button>
+ </div>
+ <div class="readout"><span id="bV"></span><span id="bD"></span></div>
+ <div class="task">4. גלגלו את הכדור באותה מהירות על כל המשטחים. איפה הוא מגיע הכי רחוק? למה?</div>
+ <div class="task">5. האם הכדור היה נעצר על משטח בלי שום חיכוך ובלי אוויר? מה דעתכם?</div>
+</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);const g=10;
+const MUS=[0.1,0.5,0.7,0.9],MUK=[0.05,0.3,0.5,0.7],NAMES=['קרח','עץ','שטיח','נייר זכוכית'],COL=['#bae6fd','#d6b48a','#b91c1c','#a8a29e'];
+function fit(c,ctx,hmin,hmax,ratio){const r=window.devicePixelRatio||1;let W=c.parentElement.clientWidth-48;if(W<260)W=260;const H=Math.round(Math.min(hmax,Math.max(hmin,W*ratio)));c.width=W*r;c.height=H*r;c.style.height=H+'px';ctx.setTransform(r,0,0,r,0,0);return[W,H];}
+function arrow(ctx,x1,y1,x2,y2,col,w){ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w||4;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();const a=Math.atan2(y2-y1,x2-x1),s=11;ctx.beginPath();ctx.moveTo(x2+Math.cos(a)*3,y2+Math.sin(a)*3);ctx.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));ctx.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));ctx.closePath();ctx.fill();}
+// block
+const cv=$('cv'),ctx=cv.getContext('2d');let W,H;[W,H]=fit(cv,ctx,200,260,0.36);
+let x=0,v=0,ramping=false,peak=0,moving=false,rampT=0,Fcur=0;
+addEventListener('resize',()=>{[W,H]=fit(cv,ctx,200,260,0.36);[BW,BH]=fit(bv,bx,150,200,0.25);});
+function mass(){return 0.5+ +$('extra').value}
+function reset(){x=0;v=0;ramping=false;peak=0;moving=false;$('F').value=0;Fcur=0;}
+$('reset').onclick=reset;$('surf').onchange=reset;$('extra').oninput=reset;
+$('ramp').onclick=()=>{reset();ramping=true;};
+$('F').oninput=()=>{ramping=false;Fcur=+$('F').value;};
+let last=performance.now();
+function step(t){const dt=Math.min(0.05,(t-last)/1000);last=t;
+ const s=+$('surf').value,m=mass(),fs=MUS[s]*m*g,fk=MUK[s]*m*g;let F=Fcur;
+ if(ramping){ if(!moving){F=Math.min(25,F+Math.max(1,fs/4)*dt);rampT=0;} else {rampT+=dt;F=rampT<0.4?fs+0.1:fk;} Fcur=F;$('F').value=F;}
+ let f=0;
+ if(!moving){ if(F>fs+1e-9){moving=true;f=fk;} else {f=F;v=0;} }
+ else f=fk;
+ if(moving){v+=(F-f)/m*dt; if(v<=0){v=0;moving=false;f=Math.min(F,fs);} }
+ if(!moving)peak=Math.max(peak,F);
+ const L=4; x+=v*dt; if(x>L){x=L;v=0;moving=false;ramping=false;Fcur=0;$('F').value=0;}
+ draw(F,f,s,m,fs,fk,L);requestAnimationFrame(step);}
+function draw(F,f,s,m,fs,fk,L){ctx.clearRect(0,0,W,H);const gy=H-60,pm=(W-200)/L,bw=70,bh=30+(m-0.5)*14,bx0=30+x*pm;
+ ctx.fillStyle=COL[s];ctx.fillRect(0,gy,W,22);
+ if(s===3){ctx.fillStyle='#78716c';for(let k=0;k<W;k+=6)ctx.fillRect(k,gy+(k*7%5),2,2);}
+ if(s===2){ctx.strokeStyle='#7f1d1d';for(let k=0;k<W;k+=8){ctx.beginPath();ctx.moveTo(k,gy);ctx.lineTo(k+3,gy-4);ctx.stroke();}}
+ if(s===0){ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(0,gy+2,W,3);}
+ ctx.fillStyle='#2563eb';ctx.fillRect(bx0,gy-30,bw,30);
+ for(let k=1;k<=(+$('extra').value)*2;k++){ctx.fillStyle='#475569';ctx.fillRect(bx0+12,gy-30-k*7,bw-24,6);}
+ ctx.fillStyle='#fff';ctx.font='bold 13px Heebo';ctx.textAlign='center';ctx.fillText(m.toFixed(1)+' kg',bx0+bw/2,gy-11);
+ // dynamometer to the right
+ const dx=bx0+bw,dy=gy-15,ext=10+F*2;ctx.strokeStyle='#334155';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx+14,dy);
+ for(let k=0;k<10;k++)ctx.lineTo(dx+14+ext*(k+0.5)/10,dy+(k%2?-7:7));ctx.lineTo(dx+14+ext,dy);ctx.stroke();
+ ctx.fillStyle='#e2e8f0';ctx.strokeStyle='#475569';ctx.fillRect(dx+14+ext,dy-12,70,24);ctx.strokeRect(dx+14+ext,dy-12,70,24);
+ ctx.fillStyle='#7C3AED';ctx.font='bold 14px Heebo';ctx.fillText(F.toFixed(1)+' N',dx+14+ext+35,dy+5);
+ // force arrows
+ const sc=6;if(F>0.05)arrow(ctx,bx0+bw/2,gy-48,bx0+bw/2+F*sc,gy-48,'#16A34A',4);
+ if(f>0.05)arrow(ctx,bx0+bw/2,gy+34,bx0+bw/2-f*sc,gy+34,'#7C3AED',4);
+ ctx.font='13px Heebo';ctx.fillStyle='#16A34A';ctx.textAlign='left';if(F>0.05)ctx.fillText('משיכה',bx0+bw/2+F*sc+8,gy-44);
+ ctx.fillStyle='#7C3AED';ctx.textAlign='right';if(f>0.05)ctx.fillText('חיכוך '+f.toFixed(1)+' N',bx0+bw/2-f*sc-8,gy+39);
+ $('exv').textContent=(+$('extra').value)+' kg';$('Fv').textContent=F.toFixed(1)+' N';
+ $('rM').textContent='מסה: '+m.toFixed(1)+' kg';$('rS').textContent='כוח להתחלת תנועה: '+fs.toFixed(1)+' N';$('rK').textContent='כוח להמשך תנועה: '+fk.toFixed(1)+' N';
+ $('rF').textContent='הכי גדול לפני תזוזה: '+peak.toFixed(1)+' N';
+ $('rState').textContent=moving?(Math.abs(F-fk)<0.05?'נעה במהירות קבועה':'נעה ומאיצה'):(x>=L?'הגיעה לסוף – לחצו התחלה מחדש':'במנוחה – החיכוך מאזן את המשיכה');}
+requestAnimationFrame(step);
+
+// ball
+const bv=$('bv'),bx=bv.getContext('2d');let BW,BH;[BW,BH]=fit(bv,bx,150,200,0.25);
+const DEC=[0.3,0.6,1.5,3],BCOL=['#bae6fd','#d6b48a','#b91c1c','#22c55e'];let bxp=0,bvel=0,rolling=false,ang=0;
+$('v0').oninput=()=>{$('v0v').textContent=$('v0').value+' m/s'};
+$('roll').onclick=()=>{bxp=0;bvel=+$('v0').value;rolling=true;};$('bsurf').onchange=()=>{bxp=0;bvel=0;rolling=false;};
+let bl=performance.now();
+function bstep(t){const dt=Math.min(0.05,(t-bl)/1000);bl=t;const s=+$('bsurf').value;
+ if(rolling){bvel-=DEC[s]*dt;if(bvel<=0){bvel=0;rolling=false;}bxp+=bvel*dt;}
+ const Lm=16,pm=(BW-60)/Lm,r=16,gy=BH-40,px=30+Math.min(bxp,Lm)*pm;ang+=bvel*dt/(r/pm);
+ bx.clearRect(0,0,BW,BH);bx.fillStyle=BCOL[s];bx.fillRect(0,gy,BW,18);
+ if(s===3){bx.strokeStyle='#15803d';for(let k=0;k<BW;k+=7){bx.beginPath();bx.moveTo(k,gy);bx.lineTo(k+2,gy-9);bx.stroke();}}
+ bx.fillStyle='#334155';bx.font='12px Heebo';bx.textAlign='center';for(let m=0;m<=Lm;m+=2){const xx=30+m*pm;bx.fillRect(xx,gy+18,1,6);bx.fillText(m+' m',xx,gy+36);}
+ bx.save();bx.translate(px,gy-r);bx.rotate(ang);bx.fillStyle='#f97316';bx.beginPath();bx.arc(0,0,r,0,7);bx.fill();bx.strokeStyle='#7c2d12';bx.lineWidth=2;bx.beginPath();bx.moveTo(-r,0);bx.lineTo(r,0);bx.stroke();bx.restore();
+ if(bvel>0)arrow(bx,px,gy-2*r-10,px-22,gy-2*r-10,'#7C3AED',3);
+ $('bV').textContent='מהירות: '+bvel.toFixed(2)+' m/s';$('bD').textContent='מרחק: '+bxp.toFixed(2)+' m';
+ requestAnimationFrame(bstep);}
+requestAnimationFrame(bstep);
+})();
+</script>
+</body></html>

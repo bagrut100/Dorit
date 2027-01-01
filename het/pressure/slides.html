@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצגת: לחץ | Dorit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../lib/ui.css">
+<style>:root{--c:#0891B2;--t:#CFFAFE}</style>
+</head>
+<body>
+<div class="topbar"><a href="index.html">→ חזרה לנושא</a><h1>מצגת: לחץ</h1><button class="btn soft" id="fs">מסך מלא</button></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="deck" id="deck"></div>
+<div class="nav"><button class="btn soft" id="prev">→ הקודם</button><span class="count" id="count"></span><button class="btn" id="next">הבא ←</button></div>
+<script>window.SLIDES=[
+{title:"לחץ – למה שלג לא תמיד מחזיק אותנו?",html:`
+<div class="two"><div><ul>
+<li>אדם עם נעליים רגילות שוקע בשלג עמוק.</li>
+<li>אותו אדם עם מגלשיים או נעלי שלג – כמעט לא שוקע.</li>
+<li>המשקל שלו לא השתנה! מה כן השתנה?</li></ul>
+<div class="q">מה ההבדל בין שני המצבים? <span class="reveal">השטח שעליו מתחלק הכוח – שטח גדול ⇐ לחץ קטן</span></div></div>
+<svg viewBox="0 0 300 200" width="300">
+<rect x="0" y="150" width="300" height="50" fill="#e0f2fe"/>
+<g><circle cx="80" cy="50" r="12" fill="#fcd34d"/><rect x="72" y="62" width="16" height="45" rx="5" fill="#0891B2"/><rect x="72" y="107" width="6" height="55" fill="#334155"/><rect x="82" y="107" width="6" height="55" fill="#334155"/><rect x="68" y="160" width="26" height="6" fill="#111"/></g>
+<text x="80" y="190" text-anchor="middle" font-size="13" fill="#0f172a">שוקע</text>
+<g><circle cx="220" cy="42" r="12" fill="#fcd34d"/><rect x="212" y="54" width="16" height="45" rx="5" fill="#0891B2"/><rect x="212" y="99" width="6" height="50" fill="#334155"/><rect x="222" y="99" width="6" height="50" fill="#334155"/><rect x="170" y="148" width="100" height="5" rx="2" fill="#b45309"/></g>
+<text x="220" y="175" text-anchor="middle" font-size="13" fill="#0f172a">כמעט לא שוקע</text>
+</svg></div>`},
+{title:"מהו לחץ?",html:`
+<ul><li><b>לחץ</b> אומר כמה כוח פועל על כל יחידת שטח.</li>
+<li>אותו כוח על שטח קטן – לחץ גדול. על שטח גדול – לחץ קטן.</li></ul>
+<div class="big"><span class="ltr">P = F / A</span></div>
+<table><tr><th>סימן</th><th>גודל</th><th>יחידה</th></tr>
+<tr><td><span class="ltr">P</span></td><td>לחץ</td><td>פסקל <span class="ltr">(Pa)</span></td></tr>
+<tr><td><span class="ltr">F</span></td><td>כוח (ניצב למשטח)</td><td>ניוטון <span class="ltr">(N)</span></td></tr>
+<tr><td><span class="ltr">A</span></td><td>שטח</td><td>מטר רבוע <span class="ltr">(m²)</span></td></tr></table>
+<div class="big" style="font-size:1.3rem"><span class="ltr">1 Pa = 1 N/m²</span></div>`},
+{title:"אותה לבנה – לחץ שונה",html:`
+<svg viewBox="0 0 520 190" width="520">
+<rect x="0" y="150" width="520" height="40" fill="#fde68a"/>
+<rect x="30" y="110" width="160" height="40" fill="#b91c1c" stroke="#7f1d1d"/>
+<text x="110" y="135" text-anchor="middle" fill="#fff" font-size="14">שטח גדול</text>
+<text x="110" y="178" text-anchor="middle" font-size="14">לחץ קטן</text>
+<rect x="300" y="30" width="40" height="120" fill="#b91c1c" stroke="#7f1d1d"/>
+<text x="320" y="178" text-anchor="middle" font-size="14">לחץ גדול</text>
+<text x="420" y="80" text-anchor="middle" font-size="14">שטח קטן</text>
+<path d="M385 85 L345 130" stroke="#0f172a" stroke-width="2" marker-end="url(#a1)"/>
+<defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#0f172a"/></marker></defs>
+</svg>
+<ul><li>הלבנה שוקלת אותו דבר בשני המצבים – <b>הכוח זהה</b>.</li>
+<li>כשהיא עומדת על הפאה הקטנה – הלחץ על החול גדול יותר והיא שוקעת עמוק יותר.</li></ul>
+<div class="q">לבנה שמשקלה <span class="ltr">20 N</span> מונחת על פאה ששטחה <span class="ltr">0.1 m²</span>. מה הלחץ? <span class="reveal"><span class="ltr">P = 20 / 0.1 = 200 Pa</span></span></div>`},
+{title:"מגדילים לחץ – מקטינים לחץ",html:`
+<div class="two"><div><b>רוצים לחץ גדול (שטח קטן):</b><ul>
+<li>להב סכין חד</li><li>מחט, מסמר, נעץ</li><li>עקב דק (ועלול לשקוע בדשא!)</li></ul></div>
+<div><b>רוצים לחץ קטן (שטח גדול):</b><ul>
+<li>נעלי שלג ומגלשיים</li><li>טרקטור עם זחלים במקום גלגלים</li><li>תיק עם רצועות רחבות</li></ul></div></div>
+<svg viewBox="0 0 460 130" width="460">
+<path d="M20 90 L180 60 L180 90 Z" fill="#94a3b8" stroke="#334155"/><text x="100" y="115" text-anchor="middle" font-size="13">להב דק – שטח קטן</text>
+<line x1="20" y1="91" x2="180" y2="91" stroke="#dc2626" stroke-width="2"/>
+<rect x="260" y="55" width="170" height="30" rx="14" fill="#475569"/>
+<circle cx="285" cy="70" r="11" fill="#cbd5e1"/><circle cx="345" cy="70" r="11" fill="#cbd5e1"/><circle cx="405" cy="70" r="11" fill="#cbd5e1"/>
+<text x="345" y="115" text-anchor="middle" font-size="13">זחל – שטח גדול</text>
+</svg>`},
+{title:"מיטת המסמרים של הפקיר",html:`
+<svg viewBox="0 0 440 170" width="440">
+<rect x="40" y="120" width="360" height="20" fill="#78350f"/>
+<g fill="#64748b">${Array.from({length:30},(_,k)=>`<polygon points="${52+k*12},120 ${56+k*12},95 ${60+k*12},120"/>`).join('')}</g>
+<rect x="70" y="72" width="280" height="24" rx="12" fill="#f59e0b"/><circle cx="375" cy="80" r="18" fill="#fcd34d"/>
+<text x="220" y="162" text-anchor="middle" font-size="14">מאות מסמרים ⇐ המשקל מתחלק על שטח גדול</text>
+</svg>
+<ul><li>מסמר אחד – כל המשקל על חוד קטן ⇐ לחץ עצום ⇐ כואב!</li>
+<li>מאות מסמרים – השטח הכולל גדל פי מאות ⇐ הלחץ על כל נקודה קטן.</li></ul>
+<div class="q">למה מסוכן לדרוך על מסמר אחד אבל אפשר לשכב על מיטת מסמרים? <span class="reveal">הכוח מתחלק על הרבה חודים – הלחץ בכל חוד קטן</span></div>`},
+{title:"לחץ בנוזלים – לחץ הידרוסטטי",html:`
+<div class="two"><div><ul>
+<li>גם נוזל לוחץ – בגלל המשקל של הנוזל שמעליו.</li>
+<li>ככל שיורדים <b>עמוק יותר</b> – הלחץ <b>גדל</b>.</li>
+<li>הלחץ תלוי בעומק, לא בצורת הכלי ולא בכמות המים בצדדים.</li>
+<li>בכל נקודה הלחץ פועל <b>שווה לכל הכיוונים</b>.</li></ul>
+<div class="big" style="font-size:1.3rem"><span class="ltr">P = ρ · g · h</span></div>
+<p style="font-size:1rem">ρ – צפיפות הנוזל (מים: <span class="ltr">1000 kg/m³</span>), h – עומק במטרים</p></div>
+<svg viewBox="0 0 220 240" width="220">
+<rect x="50" y="20" width="120" height="200" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
+<path d="M170 60 q30 0 45 30" stroke="#0284c7" stroke-width="4" fill="none"/>
+<path d="M170 120 q45 0 48 60" stroke="#0284c7" stroke-width="4" fill="none"/>
+<path d="M170 180 q60 0 50 55" stroke="#0284c7" stroke-width="4" fill="none"/>
+<text x="110" y="65" text-anchor="middle" font-size="12">רדוד</text><text x="110" y="185" text-anchor="middle" font-size="12">עמוק</text>
+</svg></div>`},
+{title:"לחץ מים בחיים",html:`
+<div class="two">
+<svg viewBox="0 0 230 200" width="230">
+<path d="M20 190 L20 30 L70 30 L130 190 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+<rect x="130" y="60" width="100" height="130" fill="#7dd3fc"/>
+<text x="55" y="22" text-anchor="middle" font-size="13">סכר</text>
+<text x="180" y="120" text-anchor="middle" font-size="13">אגם</text>
+<text x="75" y="184" text-anchor="middle" font-size="12" fill="#fff">עבה למטה</text>
+</svg>
+<ul>
+<li><b>סכר</b> עבה יותר בתחתית – שם לחץ המים הכי גדול.</li>
+<li><b>יצורי מעמקים</b> מותאמים ללחץ עצום.</li>
+<li><b>צוללנים</b> מרגישים לחץ באוזניים כשהם יורדים.</li>
+<li><b>אינפוזיה</b> תולים גבוה – כדי שלחץ הנוזל יהיה גדול מהלחץ בווריד.</li>
+</ul></div>`},
+{title:"מגדל מים ומעיינות",html:`
+<svg viewBox="0 0 520 210" width="520">
+<rect x="0" y="180" width="520" height="30" fill="#a3e635"/>
+<rect x="40" y="30" width="80" height="50" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+<rect x="72" y="80" width="16" height="100" fill="#64748b"/>
+<path d="M80 175 L470 175 L470 120" stroke="#0284c7" stroke-width="6" fill="none"/>
+<path d="M300 175 L300 140" stroke="#0284c7" stroke-width="6" fill="none"/>
+<rect x="270" y="110" width="60" height="70" fill="#fde68a" stroke="#92400e"/><polygon points="265,110 300,85 335,110" fill="#b45309"/>
+<rect x="440" y="90" width="60" height="90" fill="#fde68a" stroke="#92400e"/><polygon points="435,90 470,65 505,90" fill="#b45309"/>
+<text x="80" y="22" text-anchor="middle" font-size="13">מגדל מים</text>
+<line x1="20" y1="55" x2="520" y2="55" stroke="#0369a1" stroke-dasharray="6 5"/>
+<text x="330" y="48" font-size="12" fill="#0369a1">המים יכולים לעלות כמעט עד גובה המים במגדל</text>
+</svg>
+<ul><li>מגדל המים גבוה מהבתים ⇐ למים בצינורות יש לחץ שמעלה אותם לברזים.</li>
+<li><b>מעיין</b>: מי גשם מחלחלים בהר, לחץ המים שמעל דוחף אותם החוצה במקום נמוך יותר.</li></ul>`},
+{title:"לחץ האוויר – לחץ אטמוספרי",html:`
+<ul><li>אנחנו חיים בתחתית "ים" של אוויר – גם לאוויר יש משקל.</li>
+<li>הלחץ האטמוספרי ליד פני הים: בערך <span class="ltr">100,000 Pa</span>.</li>
+<li>בגובה מסוים הוא פועל <b>שווה לכל הכיוונים</b> – לכן איננו נמעכים.</li>
+<li>ככל שעולים גבוה יותר – יש פחות אוויר מעלינו ⇐ הלחץ <b>קטן</b>.</li></ul>
+<svg viewBox="0 0 420 170" width="420">
+<polygon points="20,160 150,20 280,160" fill="#a8a29e"/><polygon points="120,52 150,20 180,52" fill="#fff"/>
+<text x="150" y="15" text-anchor="middle" font-size="12">לחץ קטן</text>
+<text x="330" y="150" text-anchor="middle" font-size="12">לחץ גדול (פני הים)</text>
+<g fill="#0891B2">${Array.from({length:5},(_,k)=>`<circle cx="${300+k*20}" cy="${40+k%2*8}" r="2"/>`).join('')}${Array.from({length:20},(_,k)=>`<circle cx="${290+(k%7)*18}" cy="${100+Math.floor(k/7)*12}" r="2"/>`).join('')}</g>
+</svg>`},
+{title:"לחץ אוויר – תופעות",html:`
+<ul>
+<li><b>רתיחה בהרים:</b> בחרמון או באוורסט הלחץ נמוך ⇐ המים רותחים בטמפרטורה נמוכה מ־<span class="ltr">100°C</span> ⇐ קשה לבשל פסטה!</li>
+<li><b>פחית נמעכת:</b> מחממים מעט מים בפחית, הופכים אותה לתוך מים קרים – האדים מתעבים, הלחץ בפנים יורד, ולחץ האוויר בחוץ מועך אותה.</li>
+<li><b>רוחות:</b> אוויר זורם מאזור של לחץ גבוה לאזור של לחץ נמוך.</li>
+<li><b>אוזניים במטוס:</b> הלחץ בחוץ משתנה – ואנחנו מרגישים את ההפרש.</li></ul>
+<svg viewBox="0 0 360 110" width="360">
+<rect x="30" y="20" width="60" height="80" rx="6" fill="#cbd5e1" stroke="#475569"/>
+<path d="M130 60 L180 60" stroke="#0f172a" stroke-width="3" marker-end="url(#a2)"/>
+<path d="M230 20 q20 20 0 40 q20 20 0 40 L290 100 q-15 -20 0 -40 q-15 -20 0 -40 Z" fill="#cbd5e1" stroke="#475569"/>
+<defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#0f172a"/></marker></defs>
+<text x="60" y="15" text-anchor="middle" font-size="12">לפני</text><text x="260" y="15" text-anchor="middle" font-size="12">אחרי</text>
+</svg>`},
+{title:"המגבה ההידראולי במוסך",html:`
+<svg viewBox="0 0 480 200" width="480">
+<path d="M40 60 L40 170 L440 170 L440 60 L380 60 L380 150 L100 150 L100 60 Z" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2"/>
+<rect x="40" y="60" width="60" height="14" fill="#475569"/>
+<rect x="380" y="60" width="60" height="14" fill="#475569"/>
+<rect x="60" y="60" width="20" height="0" />
+<rect x="290" y="30" width="180" height="30" rx="6" fill="#2563eb"/><circle cx="320" cy="60" r="10" fill="#111"/><circle cx="440" cy="60" r="10" fill="#111"/>
+<path d="M70 20 L70 55" stroke="#0f172a" stroke-width="3" marker-end="url(#a3)"/>
+<text x="70" y="14" text-anchor="middle" font-size="12">כוח קטן</text>
+<text x="380" y="22" text-anchor="middle" font-size="12">כוח גדול מרים מכונית</text>
+<text x="240" y="192" text-anchor="middle" font-size="13">נוזל (שמן) – הלחץ עובר לכל מקום</text>
+<defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#0f172a"/></marker></defs>
+</svg>
+<ul><li>לוחצים על בוכנה קטנה – הלחץ בנוזל עובר לכל הנוזל.</li>
+<li>על הבוכנה הגדולה אותו לחץ פועל על שטח גדול יותר ⇐ <b>כוח גדול יותר</b>.</li>
+<li>בוכנה עם שטח גדול פי 50 ⇐ כוח גדול פי 50.</li></ul>`},
+{title:"סיכום",html:`
+<ul>
+<li>לחץ = כוח חלקי שטח: <span class="ltr">P = F / A</span>, יחידה: פסקל <span class="ltr">(1 Pa = 1 N/m²)</span>.</li>
+<li>כוח גדול יותר או שטח קטן יותר ⇐ לחץ גדול יותר.</li>
+<li>לחץ בנוזל גדל עם העומק ופועל שווה לכל הכיוונים.</li>
+<li>לחץ האוויר פועל לכל הכיוונים וקטן ככל שעולים לגובה.</li>
+<li>במגבה הידראולי – אותו לחץ על שטח גדול נותן כוח גדול.</li></ul>`},
+{title:"שאלה לכיתה 1",html:`
+<div class="q">ילדה שמשקלה <span class="ltr">400 N</span> עומדת על שתי רגליים. שטח כל כף רגל <span class="ltr">0.02 m²</span>. מה הלחץ על הרצפה? ומה יקרה ללחץ אם תעמוד על רגל אחת?</div>
+<p style="margin-top:14px"><span class="reveal">שטח כולל <span class="ltr">0.04 m²</span> ⇐ <span class="ltr">P = 400 / 0.04 = 10,000 Pa</span>. על רגל אחת השטח חצי ⇐ הלחץ כפול: <span class="ltr">20,000 Pa</span>.</span></p>`},
+{title:"שאלה לכיתה 2",html:`
+<div class="q">צוללן ירד לעומק <span class="ltr">20 m</span> בים. כמה לחץ מים פועל עליו (בלי לחץ האוויר)? נניח <span class="ltr">ρ = 1000 kg/m³</span>, g = 10 ניוטון לקילוגרם.</div>
+<p style="margin-top:14px"><span class="reveal"><span class="ltr">P = 1000 · 10 · 20 = 200,000 Pa</span> – פי שניים מלחץ האוויר!</span></p>`},
+{title:"שאלה לכיתה 3",html:`
+<div class="q">למה קשה יותר לבשל ביצה קשה על פסגת החרמון מאשר בתל אביב?</div>
+<p style="margin-top:14px"><span class="reveal">בגובה לחץ האוויר נמוך יותר, ולכן המים רותחים בטמפרטורה נמוכה מ־<span class="ltr">100°C</span>. המים החמים פחות מבשלים לאט יותר.</span></p>`}
+];</script>
+<script src="../../lib/slides.js"></script>
+</body></html>
