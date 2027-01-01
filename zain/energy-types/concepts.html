@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבינים: מושגי יסוד בסוגי אנרגיה והמרות אנרגיה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#5b6478;--line:#e3e6ee;--a:#2563eb;--b:#7c3aed;--c:#0f766e;--d:#b45309;--e:#be123c;--f:#334155}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.toc a{text-decoration:none;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;color:#fff}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;margin-bottom:16px}
+section h2{font-size:21px;margin:12px 0 6px;padding-right:10px;border-right:6px solid var(--k)}
+h3{font-size:17px;margin:16px 0 4px;color:var(--k)}
+ol.pts{margin:4px 0;padding-right:24px}
+ol.pts li{margin:3px 0}
+ol.pts li::marker{font-weight:800;color:var(--k)}
+.def{background:#f6f7fb;border-right:4px solid var(--k);border-radius:8px;padding:8px 12px;margin:8px 0}
+.def b:first-child{color:var(--k)}
+.f{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:2px 10px;margin:2px 0}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+.trap{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px;margin:8px 0}
+.trap::before{content:"🪤 מלכודת: ";font-weight:800;color:#c2410c}
+.chk{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.chk h4{margin:4px 0;font-size:15px}
+details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 12px;margin:6px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:4px}
+details .a{color:#166534}
+table.u{border-collapse:collapse;margin:6px 0}
+table.u td{border:1px solid #e2e8f0;padding:4px 10px}
+.sA{--k:var(--a)}.sB{--k:var(--b)}.sC{--k:var(--c)}.sD{--k:var(--d)}.sE{--k:var(--e)}.sF{--k:var(--f)}
+@media print{header,.toc,.chk{display:none}section{break-inside:avoid-page}}
+ol.pts ul{margin:2px 0;padding-right:20px}
+.def{direction:rtl}
+.fig{margin:10px 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{color:#475569;font-size:.92rem}.def.big{font-size:1.5rem;text-align:center;font-weight:700}table.u th{border:1px solid #e2e8f0;padding:4px 10px;background:#f1f5f9;text-align:start}table.u .hl td{background:#ecfdf5;font-weight:700}section{overflow-x:auto}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}</style>
+</head>
+<body>
+<header><h1>מבינים: מושגי יסוד בסוגי אנרגיה והמרות אנרגיה</h1><a href="index.html">← חזרה לסוגי אנרגיה</a></header>
+<div class="wrap">
+<div class="intro">
+  כאן כל ההגדרות והכללים של הנושא "סוגי אנרגיה והמרות אנרגיה". קראו כל חלק, ובסופו ענו על השאלות של "בדקו את עצמכם" (לוחצים כדי לראות תשובה).
+  בנושא הזה לא מחשבים בנוסחאות: כמויות האנרגיה נתונות בג'אול, ואנחנו רק עוקבים לאן האנרגיה הולכת.
+  <div class="toc">
+    <a href="#A" style="background:var(--a)">א. מהי אנרגיה</a>
+    <a href="#B" style="background:var(--b)">ב. סוגי אנרגיה</a>
+    <a href="#C" style="background:var(--c)">ג. המרת אנרגיה</a>
+    <a href="#D" style="background:var(--d)">ד. מעבר אנרגיה</a>
+    <a href="#E" style="background:var(--e)">ה. תרשים זרימה ושימור האנרגיה</a>
+    <a href="#F" style="background:var(--f)">ו. אנרגיה מועילה ואנרגיה מבוזבזת</a>
+  </div>
+</div>
+
+<section id="A" class="sA">
+<h2>א. מהי אנרגיה</h2>
+<ol class="pts">
+  <li><b>אנרגיה</b> היא היכולת לגרום לשינוי: להזיז גוף, לחמם, להאיר, להשמיע קול או לשנות צורה.</li>
+  <li>את האנרגיה עצמה לא רואים. רואים את <b>מה שהיא עושה</b>: השמש מחממת, המכונית נוסעת, הנורה מאירה.
+    <div class="def"><b>יחידה:</b> את האנרגיה מודדים ב<b>ג'אול</b> (סימן: <span class="eq">J</span>), על שם המדען ג'יימס ג'אול. אלף ג'אול הם קילו־ג'אול: <span class="eq">1 kJ = 1,000 J</span>.</div></li>
+  <li>כמה זה ג'אול אחד? בערך האנרגיה שצריך כדי להרים תפוח קטן מהרצפה לשולחן. ביסקוויט אחד נותן לגוף כ-<span class="eq">200 kJ</span>, כלומר כ-<span class="eq">200,000 J</span>.</li>
+  <li>בלי אנרגיה שום דבר לא קורה: צמח לא גדל, לב לא פועם, טלפון לא נדלק.</li>
+</ol>
+<div class="trap">"אין לי אנרגיה היום" זה משפט מהשפה של היום־יום. בפיזיקה אנרגיה היא גודל שמודדים במספר וביחידה, ג'אול. היא לא ניוטון, לא וואט ולא מעלות.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>כמה ג'אול הם 3 קילו־ג'אול?</summary><div class="a"><span class="eq">3 · 1,000 = 3,000 J</span>.</div></details>
+<details><summary>איך יודעים שיש אנרגיה, אם אי אפשר לראות אותה?</summary><div class="a">רואים את מה שהיא עושה: משהו זז, מתחמם, מאיר, משמיע קול או משנה צורה.</div></details>
+</div>
+</section>
+
+<section id="B" class="sB">
+<h2>ב. סוגי אנרגיה</h2>
+<table class="u"><tr><th>סוג האנרגיה</th><th>מתי יש אותה</th><th>דוגמה</th></tr>
+<tr><td><b>אנרגיית גובה</b></td><td>גוף נמצא בגובה</td><td>ספר על מדף, מים בסכר</td></tr>
+<tr><td><b>אנרגיית תנועה</b></td><td>גוף נע</td><td>מכונית נוסעת, רוח, כדור מתגלגל</td></tr>
+<tr><td><b>אנרגיה אלסטית</b></td><td>גוף מתוח או מכווץ</td><td>קפיץ, גומייה, קשת דרוכה</td></tr>
+<tr><td><b>אנרגיה כימית</b></td><td>אגורה בחומרים</td><td>מזון, דלק, עצים, סוללה</td></tr>
+<tr><td><b>אנרגיה חשמלית</b></td><td>זרם חשמלי</td><td>שקע בקיר, סוללה במעגל</td></tr>
+<tr><td><b>חום</b> (אנרגיה תרמית)</td><td>החלקיקים של החומר זזים</td><td>מים חמים, תנור</td></tr>
+<tr><td><b>קול</b></td><td>גוף רועד, והרעידות עוברות באוויר</td><td>תוף, רמקול</td></tr>
+<tr><td><b>קרינה</b> (אור)</td><td>אור וקרינה</td><td>שמש, נורה, תנור חימום</td></tr></table>
+<ol class="pts">
+  <li><b>אנרגיית גובה</b> גדולה יותר כשהגוף <b>גבוה יותר</b> וכשהוא <b>כבד יותר</b>.</li>
+  <li><b>אנרגיית תנועה</b> גדולה יותר כשהגוף <b>מהיר יותר</b> וכשהוא <b>כבד יותר</b>. לגוף שעומד במקום אין אנרגיית תנועה.</li>
+  <li>לגוף אחד יכולים להיות כמה סוגי אנרגיה בבת אחת: לציפור שעפה יש גם אנרגיית גובה, גם אנרגיית תנועה וגם אנרגיה כימית (מהמזון שאכלה).</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 560 170" width="560" role="img" aria-label="שני עציצים בגבהים שונים"><g font-family="Heebo,sans-serif" font-weight="700" text-anchor="middle" font-size="14"><line x1="20" y1="150" x2="540" y2="150" stroke="#94a3b8" stroke-width="3"/><rect x="390" y="20" width="60" height="130" fill="#e2e8f0"/><rect x="400" y="4" width="40" height="18" rx="4" fill="#7c3aed"/><text x="420" y="168" font-size="12">גבוה: הרבה אנרגיית גובה</text><rect x="110" y="110" width="60" height="40" fill="#e2e8f0"/><rect x="120" y="92" width="40" height="18" rx="4" fill="#7c3aed"/><text x="140" y="168" font-size="12">נמוך: מעט אנרגיית גובה</text></g></svg><figcaption>שני עציצים זהים. לעציץ הגבוה יותר יש יותר אנרגיית גובה.</figcaption></figure>
+<div class="trap">"לספר שמונח על מדף אין אנרגיה, כי הוא לא זז." לא נכון. אין לו אנרגיית תנועה, אבל יש לו אנרגיית גובה. אם הוא ייפול, היא תהפוך לתנועה.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>איזו אנרגיה אגורה בגומייה מתוחה של קלע?</summary><div class="a">אנרגיה אלסטית.</div></details>
+<details><summary>משאית ואופנוע נוסעים באותה מהירות. למי יותר אנרגיית תנועה?</summary><div class="a">למשאית, כי היא כבדה יותר.</div></details>
+<details><summary>איזו אנרגיה יש בכריך שאתם לוקחים לבית הספר?</summary><div class="a">אנרגיה כימית, שהגוף משחרר בעיכול.</div></details>
+</div>
+</section>
+
+<section id="C" class="sC">
+<h2>ג. המרת אנרגיה</h2>
+<ol class="pts">
+  <li><b>המרת אנרגיה</b>: אנרגיה מסוג אחד הופכת לאנרגיה מסוג אחר. בקומקום חשמלי אנרגיה חשמלית הופכת לחום.</li>
+  <li>כותבים המרה עם חץ, מהאנרגיה שנכנסת אל האנרגיה שיוצאת: <b>חשמלית ← חום</b>.</li>
+  <li><b>שרשרת המרות</b>: כמה המרות אחת אחרי השנייה.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 700 120" width="700" direction="rtl" role="img" aria-label="שרשרת המרות בתחנת כוח הידרואלקטרית"><defs><marker id="ab" markerWidth="6" markerHeight="6" viewBox="0 0 9 9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#0f766e"/></marker></defs><g font-family="Heebo,sans-serif" font-weight="700" text-anchor="middle"><rect x="560" y="30" width="130" height="56" rx="12" fill="#dbeafe"/><text x="625" y="55" font-size="15">גובה</text><text x="625" y="75" font-size="12" font-weight="500">מים בסכר</text><rect x="400" y="30" width="130" height="56" rx="12" fill="#fef3c7"/><text x="465" y="55" font-size="15">תנועה</text><text x="465" y="75" font-size="12" font-weight="500">מים נופלים, טורבינה</text><rect x="240" y="30" width="130" height="56" rx="12" fill="#ede9fe"/><text x="305" y="55" font-size="15">חשמלית</text><text x="305" y="75" font-size="12" font-weight="500">גנרטור, חוטי חשמל</text><rect x="10" y="30" width="200" height="56" rx="12" fill="#fee2e2"/><text x="110" y="55" font-size="15">אור + חום</text><text x="110" y="75" font-size="12" font-weight="500">מנורה בבית</text></g><path d="M556 58H536M396 58H376M236 58H216" stroke="#0f766e" stroke-width="4" marker-end="url(#ab)"/></svg><figcaption>שרשרת המרות: מהמים בסכר ועד המנורה בבית.</figcaption></figure>
+<table class="u"><tr><th>מכשיר</th><th>נכנסת</th><th>יוצאת (מה שרצינו)</th><th>יוצאת גם</th></tr>
+<tr><td>קומקום חשמלי</td><td>חשמלית</td><td>חום במים</td><td>חום לאוויר, קול</td></tr>
+<tr><td>נורה</td><td>חשמלית</td><td>אור</td><td>חום</td></tr>
+<tr><td>מאוורר</td><td>חשמלית</td><td>תנועה</td><td>חום, קול</td></tr>
+<tr><td>רמקול</td><td>חשמלית</td><td>קול</td><td>חום</td></tr>
+<tr><td>לוח סולרי</td><td>קרינה (אור)</td><td>חשמלית</td><td>חום</td></tr>
+<tr><td>פנס</td><td>כימית (בסוללה)</td><td>אור</td><td>חום</td></tr>
+<tr><td>מכונית</td><td>כימית (בדלק)</td><td>תנועה</td><td>חום, קול</td></tr></table>
+<ol class="pts" start="4">
+  <li>עוד שרשראות: <b>האוכל שלנו</b>: קרינה (שמש) ← כימית (בצמח) ← כימית (בגוף) ← תנועה וחום. <b>קשת וחץ</b>: כימית (שרירים) ← אלסטית (קשת דרוכה) ← תנועה (החץ).</li>
+</ol>
+<div class="trap">"הסוללה מייצרת אנרגיה." לא בדיוק. הסוללה <b>ממירה</b> אנרגיה כימית שכבר הייתה בה לאנרגיה חשמלית. שום מכשיר לא מייצר אנרגיה מכלום.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>מה ההמרה העיקרית במאוורר?</summary><div class="a">חשמלית ← תנועה (ועוד קצת חום וקול).</div></details>
+<details><summary>תארו בשרשרת את ההמרות כשתפוח נופל מעץ ונעצר על הדשא.</summary><div class="a">גובה ← תנועה ← חום וקול (בפגיעה).</div></details>
+</div>
+</section>
+
+<section id="D" class="sD">
+<h2>ד. מעבר אנרגיה</h2>
+<ol class="pts">
+  <li><b>מעבר אנרגיה</b>: האנרגיה עוברת <b>מגוף לגוף</b>, והסוג שלה לא משתנה.</li>
+  <li><b>דוגמאות:</b> כוס תה חם מתקררת: חום עובר מהתה לאוויר ולשולחן. כדור ביליארד פוגע בכדור אחר: אנרגיית תנועה עוברת מכדור לכדור. רגל בועטת בכדור: אנרגיית תנועה עוברת מהרגל לכדור.</li>
+  <li>איך מבדילים?
+    <div class="def"><b>המרה:</b> הסוג של האנרגיה <b>השתנה</b> (חשמלית ← חום).<br><b>מעבר:</b> הסוג <b>לא השתנה</b>, רק הגוף שמחזיק אותה (חום מהתה ← חום באוויר).</div></li>
+  <li>הרבה פעמים יש גם וגם: בכיריים גז יש <b>המרה</b> (כימית ← חום בלהבה), ואחר כך <b>מעבר</b> של החום מהלהבה לסיר ולמים.</li>
+</ol>
+<div class="trap">"כשהתה מתקרר, הקור עובר מהאוויר לתה." לא נכון. עובר רק <b>חום</b>, תמיד מהחם אל הקר. התה מתקרר כי הוא מוסר חום.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>משפשפים ידיים והן מתחממות. המרה או מעבר?</summary><div class="a">המרה: אנרגיית תנועה הפכה לחום.</div></details>
+<details><summary>שמים קרח בכוס מיץ, והמיץ מתקרר. המרה או מעבר?</summary><div class="a">מעבר: חום עובר מהמיץ אל הקרח. הסוג לא השתנה.</div></details>
+</div>
+</section>
+
+<section id="E" class="sE">
+<h2>ה. תרשים זרימה ושימור האנרגיה</h2>
+<ol class="pts">
+  <li><b>תרשים זרימה</b> מראה לאן הולכת האנרגיה. מצד אחד נכנס חץ אחד, ומהצד השני יוצאים כמה חצים. <b>עובי החץ</b> מראה כמה אנרגיה עוברת בו.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 600 200" width="600" role="img" aria-label="תרשים זרימה של נורת להט"><g font-family="Heebo,sans-serif" font-weight="700" font-size="14" text-anchor="middle"><path d="M560 60H330" stroke="#7c3aed" stroke-width="80" fill="none"/><text x="470" y="65" fill="#fff" direction="rtl">חשמלית 100 J</text><path d="M330 28H80" stroke="#be123c" stroke-width="16" fill="none"/><path d="M80 18L50 28L80 38z" fill="#be123c"/><text x="200" y="20" direction="rtl">אור 10 J</text><path d="M330 92Q300 92 290 130L280 160" stroke="#f97316" stroke-width="64" fill="none"/><text x="215" y="160" direction="rtl">חום 90 J</text></g></svg><figcaption>תרשים זרימה של נורת להט: נכנסים 100 ג'אול, יוצאים 10 ג'אול אור ו-90 ג'אול חום.</figcaption></figure>
+<ol class="pts" start="2">
+  <li><b>חוק שימור האנרגיה:</b>
+    <div class="def"><b>אנרגיה לא נוצרת יש מאין ולא נעלמת.</b> היא רק עוברת מגוף לגוף ומשנה צורה.</div></li>
+  <li>לכן בכל תרשים זרימה:
+    <div class="def big">אנרגיה שנכנסת = סכום כל האנרגיות שיוצאות</div></li>
+  <li><b>דוגמה.</b> מאוורר מקבל <span class="eq">3,000 J</span>. יוצאים <span class="eq">2,100 J</span> תנועה ו-<span class="eq">150 J</span> קול. כמה חום? <span class="eq">3,000 - 2,100 - 150 = 750 J</span>.</li>
+  <li><b>כדור קופץ.</b> לכדור יש <span class="eq">20 J</span> אנרגיית גובה. רגע לפני הפגיעה כל זה הפך לתנועה. בשיא הקפיצה יש לו רק <span class="eq">15 J</span>. לאן הלכו <span class="eq">5 J</span>? לחום ולקול בזמן הפגיעה. לכן כל קפיצה נמוכה מהקודמת.</li>
+</ol>
+<div class="trap">"בנורה 90 ג'אול נעלמו." הם לא נעלמו, הם הפכו לחום. כשסופרים את כל החצים היוצאים, מקבלים בדיוק את מה שנכנס.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>לוח סולרי קיבל 500 ג'אול אור ונתן 100 ג'אול חשמלית. כמה הפך לחום?</summary><div class="a"><span class="eq">500 - 100 = 400 J</span>.</div></details>
+<details><summary>בתרשים זרימה של מכונית, איזה חץ יוצא הכי עבה?</summary><div class="a">חץ החום. במכונית רוב האנרגיה הכימית של הדלק הופכת לחום, ורק חלק קטן לתנועה.</div></details>
+</div>
+</section>
+
+<section id="F" class="sF">
+<h2>ו. אנרגיה מועילה ואנרגיה מבוזבזת</h2>
+<ol class="pts">
+  <li><b>אנרגיה מועילה</b>: האנרגיה שרצינו לקבל מהמכשיר. בנורה: אור. במאוורר: תנועה.</li>
+  <li><b>אנרגיה מבוזבזת</b>: אנרגיה שיוצאת בלי שרצינו, כמעט תמיד <b>חום</b> (ולפעמים קול). היא לא נעלמת, אבל קשה להשתמש בה.</li>
+  <li>כמעט בכל המרה חלק מהאנרגיה הופך לחום. לכן מטען של טלפון, מחשב וטלוויזיה מתחממים, אף שלא נועדו לחמם.</li>
+  <li><b>איזה חלק מועיל?</b> בנורת להט רק <span class="eq">10 J</span> מכל <span class="eq">100 J</span> הופכים לאור, כלומר <span class="eq">10%</span>. בנורת לד כ-<span class="eq">40 J</span> מכל <span class="eq">100 J</span>, כלומר <span class="eq">40%</span>. לכן נורת לד חוסכת חשמל: היא נותנת אותו אור עם פחות אנרגיה חשמלית.</li>
+  <li>מה מועיל תלוי במטרה: במייבש שיער ובתנור החום הוא דווקא האנרגיה המועילה.</li>
+</ol>
+<h3>איך פותרים שאלה על המרות, צעד אחר צעד</h3>
+<ol class="pts">
+  <li><b>מה נכנס?</b> איזו אנרגיה נכנסת למכשיר, וכמה ג'אול.</li>
+  <li><b>מה יוצא?</b> מה רצינו לקבל, ומה יוצא גם (חום, קול).</li>
+  <li><b>ציור:</b> תרשים זרימה עם חץ נכנס וחצים יוצאים.</li>
+  <li><b>חשבון:</b> נכנס = סכום היוצאים. את מה שחסר מוצאים בחיסור.</li>
+  <li><b>בדיקה:</b> שום חץ יוצא לא יכול להיות גדול מהחץ הנכנס.</li>
+</ol>
+<div class="trap">"מכשיר טוב מוציא יותר אנרגיה ממה שהוא מקבל." אין מכשיר כזה. אפילו המכשיר הכי טוב מוציא בדיוק מה שנכנס, וחלק מזה הוא חום.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>מה האנרגיה המועילה בקומקום חשמלי, ומה המבוזבזת?</summary><div class="a">מועילה: החום שנכנס למים. מבוזבזת: החום שעובר לאוויר ולקומקום, והקול.</div></details>
+<details><summary>מנוע קיבל 600 ג'אול ונתן 450 ג'אול תנועה. איזה אחוז מועיל?</summary><div class="a">450 מתוך 600 הם <span class="eq">75%</span>. השאר, 150 ג'אול, הפך לחום ולקול.</div></details>
+</div>
+</section>
+</div>
+
+
+</body>
+</html>

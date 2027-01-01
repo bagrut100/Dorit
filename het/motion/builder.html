@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותרים יחד: תנועה ומהירות</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#65A30D}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.intro{margin:0 0 12px;color:#334155}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px;font-size:1.1rem}.task p{margin:6px 0 0}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tt b{color:var(--k)}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}.step.dn{border-color:#86efac}.step p{margin:0 0 10px;font-weight:500}.no{unicode-bidi:isolate}.step p .no{background:#e2e8f0;border-radius:8px;padding:2px 9px;font-size:.82rem;font-weight:700;margin-inline-end:6px}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:150px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 17px Heebo}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.fin{background:#dcfce7;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>פותרים יחד: צעד אחר צעד</h1><a href="index.html">← חזרה לתנועה ומהירות</a></header>
+<div class="wrap">
+ <p class="intro">בוחרים סוג תרגיל ופותרים אותו צעד אחר צעד. אחרי כל צעד נכון נפתח הצעד הבא. טעיתם? מקבלים הסבר ומנסים שוב. "תרגיל חדש" מחליף את המספרים.</p>
+ <div class="tabs" id="tabs"></div>
+ <div class="task"><div class="tt"><b id="ti"></b><button class="b" id="nw">תרגיל חדש ↻</button></div><p id="tx"></p></div>
+ <div id="st"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=x=>(+x.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}),E=s=>`<span class="eq">${s}</span>`,FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const EH=E('E<sub>h</sub>'),EK=E('E<sub>k</sub>'),HALF=FR('1','2');
+/* צעד: c = בחירה (o תשובות, הראשונה נכונה, w הסבר לכל שגויה) ; n = מספר */
+/* גרף דרך–זמן לתרגיל הגרף */
+function dtSvg(pts,x1,y1,xs,ys){const W=360,H=220,L=48,B=30,Tp=14,pw=W-L-14,ph=H-Tp-B,X=x=>L+x/x1*pw,Y=y=>Tp+ph-y/y1*ph;let b='';
+ for(let x=0;x<=x1;x+=xs)b+=`<line x1="${X(x)}" y1="${Tp}" x2="${X(x)}" y2="${Tp+ph}" stroke="#e5e7eb"/><text x="${X(x)}" y="${Tp+ph+16}" text-anchor="middle">${x}</text>`;
+ for(let y=0;y<=y1;y+=ys)b+=`<line x1="${L}" y1="${Y(y)}" x2="${L+pw}" y2="${Y(y)}" stroke="#e5e7eb"/><text x="${L-5}" y="${Y(y)+4}" text-anchor="end">${y}</text>`;
+ b+=`<line x1="${L}" y1="${Tp+ph}" x2="${L+pw}" y2="${Tp+ph}" stroke="#1d2433"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${Tp+ph}" stroke="#1d2433"/><text x="${L+pw}" y="${Tp+ph-5}" text-anchor="end" font-weight="700">t (s)</text><text x="${L+5}" y="${Tp+10}" font-weight="700">d (m)</text>`;
+ b+=`<polyline points="${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="#65A30D" stroke-width="3"/>`;
+ return `<div style="text-align:center"><svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;font:500 12px Heebo,sans-serif;fill:#475569;direction:ltr;background:#fbfcfe;border:1px solid #dbe2ea;border-radius:10px">${b}</svg></div>`;}
+const HRS=t=>({0.5:'חצי שעה',1:'שעה אחת',1.5:'שעה וחצי',2:'שעתיים',3:'שלוש שעות'})[t]||F(t)+' שעות';
+const KINDS=[
+{n:'מהירות מדרך וזמן',f(){const [who,vb,dl,dh,vs]=pick([['ילדה שהולכת לבית הספר','עוברת',600,1500,[1,1.2,1.25,1.5]],['רץ באימון','עובר',1200,3000,[3,4,5,6]],['רוכב אופניים','עובר',2000,6000,[4,5,6,8]]]);let v,d,tmin;do{v=pick(vs);tmin=pick([5,8,10,12,15,20,25]);d=v*tmin*60;}while(d<dl||d>dh*2);
+ const ts=tmin*60,s=[
+ {q:'באיזו נוסחה מחשבים מהירות?',o:[E('v = '+FR('d','t')),E('v = d · t'),E('v = '+FR('t','d'))],w:['','כך המהירות הייתה גדלה ככל שהזמן ארוך יותר. זה לא הגיוני.','זה הפוך: יוצא "כמה שניות לכל מטר".'],y:'דרך חלקי זמן.'},
+ {q:'הדרך במטרים. באילו יחידות צריך את הזמן כדי לקבל מטר לשנייה?',o:['שניות','דקות, כמו שכתוב','שעות'],w:['','בדקות יוצא "מטר לדקה", לא מטר לשנייה.','בשעות ובמטרים יוצאת יחידה מוזרה, מטר לשעה.'],y:'מטרים ושניות נותנים '+E('m/s')+'.'},
+ {q:'המירו את הזמן לשניות.',a:ts,u:'s',h:`${tmin} כפול 60.`,y:E(`t = ${tmin} · 60 = ${ts} s`)},
+ {q:'חשבו את המהירות.',a:v,u:'m/s',h:`${F(d)} חלקי ${ts}.`,y:E(`v = ${F(d)} : ${ts} = ${F(v)} m/s`)},
+ {q:'המירו את המהירות לקמ"ש.',a:v*3.6,u:'km/h',h:'ממטר לשנייה לקמ"ש מכפילים ב-3.6.',y:E(`${F(v)} · 3.6 = ${F(v*3.6)} km/h`)}];
+ return{t:`${who} ${vb} ${F(d)} מטר ב-${tmin} דקות, במהירות קבועה. מה המהירות, במטר לשנייה ובקמ"ש?`,s};}},
+{n:'המרה והשוואה',f(){let a,av,akmh,b,bv,bkmh;do{[a,av,akmh]=pick([['הברדלס','רץ',R(25,32)],['הסוס','דוהר',R(12,16)],['מכונית המרוץ','נוסעת',R(60,90)],['היונה','עפה',R(15,22)]]);[b,bv,bkmh]=pick([['המכונית','נוסעת',pick([72,90,100,108,110])],['האופנוע','נוסע',pick([54,72,80,99])],['הרכבת','נוסעת',pick([120,144,160])]]);}while(Math.abs(akmh*3.6-bkmh)<3);
+ const ak=akmh*3.6,bm=bkmh/3.6,aFast=ak>bkmh,s=[
+ {q:'האם אפשר להשוות ישר את המספרים '+akmh+' ו-'+bkmh+'?',o:['לא, קודם ממירים לאותן יחידות','כן, המספר הגדול מהיר יותר','כן, המספר הקטן מהיר יותר'],w:['','היחידות שונות. 1 m/s הוא 3.6 km/h, ולכן המספרים לא ניתנים להשוואה ישירה.','היחידות שונות, אי אפשר להשוות ישר.'],y:'ממירים קודם.'},
+ {q:`המירו את המהירות של ${a} לקמ"ש.`,a:ak,u:'km/h',h:'מכפילים ב-3.6.',y:E(`${akmh} · 3.6 = ${F(ak)} km/h`)},
+ {q:`המירו את המהירות של ${b} למטר לשנייה.`,a:bm,u:'m/s',h:'מחלקים ב-3.6.',y:E(`${bkmh} : 3.6 ≈ ${F(+bm.toFixed(2))} m/s`)},
+ {q:'מי מהיר יותר?',o:[aFast?a:b,aFast?b:a,'הם שווים'],w:['','השוו באותן יחידות: '+E(F(ak)+' km/h')+' לעומת '+E(bkmh+' km/h')+'.','ההפרש ברור אחרי ההמרה.'],y:`${E(F(ak)+' km/h')} לעומת ${E(bkmh+' km/h')}.`},
+ {q:'בדיקה: המספר בקמ"ש תמיד…',o:['גדול מהמספר במטר לשנייה','קטן מהמספר במטר לשנייה','שווה לו'],w:['','הפוך: בשעה יש הרבה שניות, ולכן המספר בקמ"ש גדול פי 3.6.','הם שווים רק באפס.'],y:'גדול פי 3.6.'}];
+ return{t:`${a} ${av} במהירות ${E(akmh+' m/s')}. ${b} ${bv} במהירות ${E(bkmh+' km/h')}. מי מהיר יותר?`,s};}},
+{n:'דרך בזמן קצר',f(){const kmh=pick([36,54,72,90,108,126]),t=pick([1,1.5,2,2.5,3,4]),[why]=pick([['הנהג מסתכל בטלפון'],['הנהג מתכופף להרים משהו'],['הנהג מסתכל על השלט']]);const v=kmh/3.6,d=v*t,s=[
+ {q:'הזמן בשניות. באילו יחידות צריך את המהירות?',o:['מטר לשנייה','קמ"ש, כמו שכתוב','קילומטר לשנייה'],w:['','קמ"ש עם שניות נותן יחידה מבולבלת. צריך להתאים.','יוצא מספר קטן מאוד בקילומטרים. נוח יותר במטרים.'],y:'שניות עם '+E('m/s')+'.'},
+ {q:'המירו את המהירות למטר לשנייה.',a:v,u:'m/s',h:`${kmh} חלקי 3.6.`,y:E(`${kmh} : 3.6 = ${F(v)} m/s`)},
+ {q:'באיזו נוסחה מחשבים דרך?',o:[E('d = v · t'),E('d = '+FR('v','t')),E('d = '+FR('t','v'))],w:['','ככה יוצאת דרך קטנה יותר בזמן ארוך יותר. לא הגיוני.','זו לא נוסחה של דרך.'],y:'מהירות כפול זמן.'},
+ {q:'חשבו את הדרך.',a:d,u:'m',h:`${F(v)} כפול ${F(t)}.`,y:E(`d = ${F(v)} · ${F(t)} = ${F(d)} m`)},
+ {q:'אילו המהירות הייתה כפולה, הדרך באותו זמן הייתה…',o:['כפולה','פי 4','אותו דבר'],w:['','פי 4 זה באנרגיה ובבלימה. כאן הדרך ביחס ישר למהירות.','באותו זמן, מהירות גדולה יותר נותנת יותר דרך.'],y:E(F(2*d)+' m')+'.'}];
+ return{t:`מכונית נוסעת במהירות קבועה ${E(kmh+' km/h')}. ${why} במשך ${E(F(t)+' s')}. כמה מטרים עוברת המכונית בזמן הזה?`,s};}},
+{n:'גרף דרך–זמן',f(){let v1,t1,ts,v3,t3;do{v1=pick([5,10,15,20]);t1=pick([10,20]);ts=pick([10,20]);v3=pick([5,10,20,25,30]);t3=pick([10,20]);}while(v3===v1||v1*t1+v3*t3>600);
+ const d1=v1*t1,T2=t1+ts,T3=T2+t3,dT=d1+v3*t3,ymax=Math.ceil(dT/100)*100,avg=dT/T3,faster=v3>v1,s=[
+ {q:'מה הדרך שעבר הגוף עד הזמן '+E(t1+' s')+'?',a:d1,u:'m',h:'קוראים מהציר האנכי.',y:E(`d = ${d1} m`)},
+ {q:'חשבו את המהירות בקטע הראשון.',a:v1,u:'m/s',h:`${d1} חלקי ${t1}.`,y:E(`v<sub>1</sub> = ${d1} : ${t1} = ${v1} m/s`)},
+ {q:`מה קורה בין ${E(t1+' s')} ל-${E(T2+' s')}?`,o:['הגוף עומד','הגוף נע במהירות קבועה','הגוף מאיץ'],w:['','מהירות קבועה היא קו עולה. כאן הקו אופקי.','תאוצה היא קו שמתעקם כלפי מעלה.'],y:'קו אופקי: הדרך לא משתנה.'},
+ {q:'חשבו את המהירות בקטע האחרון.',a:v3,u:'m/s',h:`הדרך גדלה מ-${d1} ל-${dT} מטר ב-${t3} שניות.`,y:E(`v<sub>3</sub> = (${dT} - ${d1}) : ${t3} = ${v3} m/s`)},
+ {q:'באיזה קטע הקו תלול יותר?',o:[faster?'בקטע האחרון':'בקטע הראשון',faster?'בקטע הראשון':'בקטע האחרון','באמצע'],w:['','קו תלול יותר שייך למהירות גדולה יותר. השוו את המהירויות שחישבתם.','באמצע הקו אופקי, הכי שטוח שיש.'],y:`המהירות שם ${E(Math.max(v1,v3)+' m/s')}.`},
+ {q:'חשבו את המהירות הממוצעת בכל הנסיעה.',a:avg,u:'m/s',h:`הדרך כולה ${dT} מטר, הזמן כולו ${T3} שניות, כולל העמידה.`,y:E(`v = ${dT} : ${T3} = ${F(avg)} m/s`)}];
+ return{t:`הגרף מתאר נסיעה של אופנוע. ענו על השאלות לפי הגרף.`+dtSvg([[0,0],[t1,d1],[T2,d1],[T3,dT]],T3,ymax,10,100),s};}},
+{n:'מהירות ממוצעת',f(){let v1,t1,v2,t2;do{v1=pick([40,50,60,80,90,100]);t1=pick([0.5,1,1.5,2]);v2=pick([20,30,40,60,80]);t2=pick([0.5,1,1.5,2,3]);}while(v1===v2||t1===t2);
+ const d1=v1*t1,d2=v2*t2,D=d1+d2,Tt=t1+t2,avg=D/Tt,s=[
+ {q:'חשבו את הדרך בקטע הראשון.',a:d1,u:'km',h:E('d = v · t'),y:E(`d<sub>1</sub> = ${v1} · ${F(t1)} = ${F(d1)} km`)},
+ {q:'חשבו את הדרך בקטע השני.',a:d2,u:'km',h:E('d = v · t'),y:E(`d<sub>2</sub> = ${v2} · ${F(t2)} = ${F(d2)} km`)},
+ {q:'מה הדרך כולה?',a:D,u:'km',h:'מחברים את שני הקטעים.',y:E(`${F(d1)} + ${F(d2)} = ${F(D)} km`)},
+ {q:'מה הזמן כולו?',a:Tt,u:'h',h:'מחברים את שני הזמנים.',y:E(`${F(t1)} + ${F(t2)} = ${F(Tt)} h`)},
+ {q:'חשבו את המהירות הממוצעת.',a:avg,u:'km/h',h:'הדרך כולה חלקי הזמן כולו.',y:E(`v = ${F(D)} : ${F(Tt)} ≈ ${F(+avg.toFixed(1))} km/h`)},
+ {q:`האם המהירות הממוצעת שווה ל-${E(F((v1+v2)/2)+' km/h')}, הממוצע הפשוט של המהירויות?`,o:['לא, כי הזמנים בשני הקטעים שונים','כן, תמיד','כן, כי יש שני קטעים'],w:['',`יצא ${E(F(+avg.toFixed(1))+' km/h')}, לא ${E(F((v1+v2)/2)+' km/h')}. הממוצע הפשוט נכון רק כשהזמנים שווים.`,'מספר הקטעים לא קובע. הזמנים קובעים.'],y:`המהירות שבה נסעו ${t1>t2?'בקטע הראשון':'בקטע השני'} "שוקלת" יותר, כי נסעו בה יותר זמן.`}];
+ return{t:`משפחה נסעה ${HRS(t1)} במהירות ${E(v1+' km/h')}, ואחר כך ${HRS(t2)} במהירות ${E(v2+' km/h')}. מה המהירות הממוצעת בכל הנסיעה?`,s};}}
+];
+let k=0,T,i;
+const h=location.hash.match(/^#(\d)$/);if(h&&KINDS[h[1]])k=+h[1];
+$('tabs').innerHTML=KINDS.map((x,j)=>`<button data-k="${j}">${x.n}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fresh();});
+$('nw').onclick=fresh;
+function parse(s){s=String(s).trim().replace(/\s/g,'');s=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');s=s.replace('−','-');if(!s)return null;const n=Number(s);return isNaN(n)?null:n;}
+function fresh(){T=KINDS[k].f();i=0;$('st').innerHTML='';$('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('ti').textContent=KINDS[k].n;$('tx').innerHTML=T.t;step();}
+function step(){
+  if(i>=T.s.length){$('st').insertAdjacentHTML('beforeend','<div class="fin"><b>פתרתם את כל התרגיל! 🎉</b> <button class="b main" id="again">עוד תרגיל כזה</button></div>');$('again').onclick=()=>{fresh();$('tabs').scrollIntoView();};return;}
+  const s=T.s[i],d=document.createElement('div');d.className='step';
+  d.innerHTML=`<p><span class="no">צעד ${i+1} מתוך ${T.s.length}</span> ${s.q}</p>`+(s.o?'<div class="os"></div>':`<div class="nr"><input inputmode="decimal" aria-label="תשובה"><span class="eq">${s.u}</span><button class="b main">בדיקה</button><button class="b hb">רמז</button></div>`)+'<div class="fb" hidden></div>';
+  $('st').appendChild(d);const fb=d.querySelector('.fb'),say=(ok,t)=>{fb.hidden=false;fb.className='fb '+(ok?'ok':'no');fb.innerHTML=t;};
+  const done=()=>{d.classList.add('dn');say(1,'<b>נכון.</b> '+s.y);d.querySelectorAll('button,input').forEach(x=>x.disabled=true);i++;step();d.nextElementSibling&&d.nextElementSibling.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  if(s.o){const ord=s.o.map((_,j)=>j).sort(()=>Math.random()-.5),os=d.querySelector('.os');ord.forEach(j=>{const b=document.createElement('button');b.innerHTML=s.o[j];b.dataset.j=j;b.onclick=()=>{if(j===0){b.classList.add('ok');done();}else{b.classList.add('no');say(0,s.w[j]||'נסו שוב.');}};os.appendChild(b);});}
+  else{const inp=d.querySelector('input'),ck=()=>{const v=parse(inp.value);if(v===null)return say(0,'כתבו מספר.');if(Math.abs(v-s.a)<=Math.abs(s.a)*.04)done();else{const r=v/s.a,l=Math.log10(Math.abs(r));say(0,v&&Math.abs(l-Math.round(l))<.01?'הספרות נכונות, אבל האפסים או הנקודה לא במקום. '+s.h:'עדיין לא. '+s.h);}};
+    d.querySelector('.main').onclick=ck;d.querySelector('.hb').onclick=()=>say(0,s.h);inp.onkeydown=e=>{if(e.key==='Enter')ck();};if(i)inp.focus({preventScroll:true});}
+}
+fresh();
+</script>
+
+
+
+</body>
+</html>

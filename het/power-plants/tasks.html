@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משימות מסכמות: הפקת חשמל ומקורות אנרגיה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#0D9488}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+svg.gr{display:block;max-width:100%;margin:8px auto 12px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px}
+svg.gr text{direction:ltr;unicode-bidi:isolate;font:500 12px Heebo,sans-serif;fill:#5b6478}
+svg.gr .gl{font-weight:700;fill:#1d2433}svg.gr .gn{font-weight:800;font-size:14px}
+svg.gr .ga{stroke:#1d2433;stroke-width:1.4}svg.gr .gah{fill:#1d2433}svg.gr .gg{stroke:#e5e7eb;stroke-width:1}
+.gx{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.gx figure{margin:0;text-align:center}.gx figcaption{font-weight:700;font-size:14px}.gx svg.gr{margin:2px auto}
+table.dt{border-collapse:collapse;margin:10px auto 14px;direction:ltr;font-size:15px}
+table.dt th,table.dt td{border:1px solid #cbd5e1;padding:5px 12px;text-align:center}
+table.dt th{background:#f1f5f9;white-space:nowrap}
+.tx{overflow-x:auto}@media(max-width:480px){table.dt{font-size:13px}table.dt th,table.dt td{padding:4px 6px}table.dt th{white-space:normal}}
+.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px}.bar{height:9px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:#16a34a;width:0}.tabs{margin:0}
+.tk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px}.tk h2{font-size:1.18rem;margin:0 0 6px}.lv{font-size:.8rem;border-radius:999px;padding:3px 11px;vertical-align:2px}.l1{background:#dcfce7;color:#166534}.l2{background:#dbeafe;color:#1e40af}.l3{background:#fce7f3;color:#9d174d}
+.pt{border-top:1px solid var(--line);padding:10px 0}.pt p{margin:0 0 8px}.pt.dn p b::before{content:"✔ ";color:#15803d}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:140px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 16px Heebo}.un{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--mute)}.wr{color:var(--mute)}
+.fb{margin-top:8px;border-radius:10px;padding:6px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.sol{background:#f1f5f9;border-radius:10px;padding:8px 14px;margin-top:8px}.lk{display:inline-block;margin-top:6px;color:#B45309;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>משימות מסכמות: הפקת חשמל ומקורות אנרגיה</h1><a href="index.html">← חזרה להפקת חשמל</a></header>
+<div class="wrap"><div class="intro"><b>6 משימות מסכמות</b>, מהקלה לקשה. בכל משימה כמה סעיפים: פותרים במחברת, בודקים את המספר ופותחים פתרון. מספרים של נצילות, מחיר ופליטה הם ערכים להמחשה. רמה א: חישוב ישיר והסבר. רמה ב: כמה צעדים וטבלה. רמה ג: משלבים כמה רעיונות ומסבירים.
+<div id="pg" style="margin-top:6px;font-weight:700"></div><div class="bar"><i id="pb"></i></div>
+<div class="tabs" id="fl"><button data-f="0">הכול</button><button data-f="1">רמה א</button><button data-f="2">רמה ב</button><button data-f="3">רמה ג</button><button id="rs">איפוס</button></div></div><div id="list"></div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function G(o){return PhysGraph.g(o,{"t": "s", "x": "m", "y": "m", "h": "m", "Δx": "m", "v": "m/s", "vᵧ": "m/s", "v_y": "m/s", "a": "m/s²", "F": "N", "ΣF": "N", "f_s": "N", "f": "N", "N": "N", "p": "kg·m/s", "P": "W", "T²": "s²", "ω": "rad/s", "ω²": "rad²/s²", "v²": "m²/s²", "r³": "m³", "g": "m/s²", "g*": "m/s²", "L": "m", "r": "m", "R": "m", "E": "J", "Eₖ": "J", "E_k": "J", "E_p": "J", "U": "J", "W": "J", "m": "kg", "ΔL": "m", "f²": "Hz²", "1/f²": "s²", "θ": "°", "α": "°"});}
+function M(gs){return '<div class="gx">'+gs.map((g,i)=>`<figure><figcaption>גרף ${i+1}</figcaption>${G(Object.assign({w:150,h:104,mini:1},g))}</figure>`).join('')+'</div>';}
+function TB(rows){return '<table class="dt">'+rows.map(r=>'<tr>'+r.map((c,j)=>j?`<td>${String(c).replace(/^-/,'−')}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table>';}
+
+const TASKS=[
+
+{lv:1,ti:"תחנה הידרואלקטרית",bl:0,txt:'בתחנה הידרואלקטרית מים יורדים ממאגר גבוה דרך צינור ומסובבים טורבינה שמחוברת לגנרטור.',p:[
+ {t:"כתבו את שרשרת ההמרות, מהמים במאגר ועד רשת החשמל.",s:"גובה (מים במאגר) ← תנועה (מים זורמים וטורבינה מסתובבת) ← חשמלית (גנרטור)."},
+ {t:"האם המקור מתחדש? הסבירו.",s:"כן. השמש מאדה מים, הגשם ממלא שוב את המאגר."},
+ {t:"כמה המרות (חצים) יש בשרשרת?",ans:2,chk:"3-1",u:"חצים",s:"שלושה שלבים: גובה, תנועה, חשמלית. ביניהם <span class=\"eq\">2</span> חצים."}]},
+{lv:1,ti:"טורבינת רוח",bl:2,txt:'טורבינת רוח ברמת הגולן מייצרת 6,000 קילוואט־שעה ביום עם רוח. בית ממוצע צורך 20 קילוואט־שעה ביום.',p:[
+ {t:"לכמה בתים מספיקה הטורבינה?",ans:300,chk:"6000/20",u:"בתים",s:"<span class=\"eq\">6,000 : 20 = 300</span> בתים."},
+ {t:"ביום בלי רוח הטורבינה מייצרת רק רבע מזה. לכמה בתים היא מספיקה אז?",ans:75,chk:"6000/4/20",u:"בתים",s:"<span class=\"eq\">6,000 : 4 = 1,500 kWh</span>. <span class=\"eq\">1,500 : 20 = 75</span> בתים."},
+ {t:"למה חברת החשמל לא יכולה לסמוך רק על שמש ורוח?",s:"בלילה אין שמש, ולפעמים אין רוח. צריך תחנות גיבוי (גז) או אגירה: סוללות ותחנת שאיבה."}]},
+{lv:2,ti:"תחנת כוח בגז",bl:1,txt:'תחנת כוח בגז טבעי שורפת בשעה דלק עם 9,000 מגה־ג\'אול של אנרגיה כימית. הנצילות שלה 55% (להמחשה).',p:[
+ {t:"כתבו את שרשרת ההמרות בתחנה.",s:"כימית (גז) ← חום (גזים חמים וקיטור) ← תנועה (טורבינה) ← חשמלית (גנרטור)."},
+ {t:"כמה אנרגיה חשמלית היא מייצרת בשעה?",ans:4950,chk:"9000*0.55",u:"MJ",s:"<span class=\"eq\">9,000 · 0.55 = 4,950 MJ</span>"},
+ {t:"כמה אנרגיה עוברת לסביבה כחום בשעה?",ans:4050,chk:"9000-4950",u:"MJ",s:"<span class=\"eq\">9,000 - 4,950 = 4,050 MJ</span>. האנרגיה לא נעלמה, היא חיממה את האוויר ואת מי הקירור."},
+ {t:"האם הגז הטבעי של ישראל מתחדש? הסבירו.",s:"לא. הוא נוצר במשך מיליוני שנים ומה שנשרף לא חוזר. יום אחד המאגרים ייגמרו."}]},
+{lv:2,ti:"טבלה: החשמל בבית",bl:3,txt:'בטבלה המכשירים בבית של משפחת כהן:'+TB([["מכשיר","מזגן","מקרר","טלוויזיה","נורות"],["הספק (kW)","1.5","0.2","0.1","0.3"],["שעות ביום","6","24","4","5"]]),p:[
+ {t:"כמה קילוואט־שעה צורך המזגן ביום?",ans:9,chk:"1.5*6",u:"kWh",s:"<span class=\"eq\">1.5 · 6 = 9 kWh</span>"},
+ {t:"כמה צורכים כל המכשירים יחד ביום?",ans:15.7,chk:"1.5*6+0.2*24+0.1*4+0.3*5",u:"kWh",s:"<span class=\"eq\">9 + 4.8 + 0.4 + 1.5 = 15.7 kWh</span>"},
+ {t:"מחיר לדוגמה 0.6 שקל לקילוואט־שעה. כמה עולה החשמל ב-30 ימים?",ans:282.6,chk:"15.7*30*0.6",u:"₪",s:"<span class=\"eq\">15.7 · 30 = 471 kWh</span>. <span class=\"eq\">471 · 0.6 = 282.6</span> שקלים."},
+ {t:"איזה מכשיר הכי כדאי לחסוך בו? הסבירו.",s:"המזגן: הוא צורך 9 מתוך 15.7 קילוואט־שעה ביום, יותר מחצי. לכבות אותו בחדר ריק ולכוון טמפרטורה סבירה חוסך הכי הרבה."}]},
+{lv:3,ti:"הבית עובר לשמש",bl:4,txt:'משפחה צורכת 600 קילוואט־שעה בחודש מתחנת גז שפולטת (להמחשה) 0.5 קילוגרם פחמן דו־חמצני לכל קילוואט־שעה. היא מתקינה 12 לוחות סולאריים. כל לוח מייצר בממוצע 20 קילוואט־שעה בחודש.',p:[
+ {t:"כמה פחמן דו־חמצני נפלט בחודש לפני הלוחות?",ans:300,chk:"600*0.5",u:"kg",s:"<span class=\"eq\">600 · 0.5 = 300 kg</span>"},
+ {t:"כמה קילוואט־שעה מייצרים הלוחות בחודש?",ans:240,chk:"12*20",u:"kWh",s:"<span class=\"eq\">12 · 20 = 240 kWh</span>"},
+ {t:"כמה פחמן דו־חמצני נפלט בחודש אחרי הלוחות?",ans:180,chk:"(600-240)*0.5",u:"kg",s:"מהרשת: <span class=\"eq\">600 - 240 = 360 kWh</span>. פליטה: <span class=\"eq\">360 · 0.5 = 180 kg</span>."},
+ {t:"איזה אחוז מהצריכה מכסים הלוחות?",ans:40,chk:"240/600*100",u:"%",s:"<span class=\"eq\">240 : 600 · 100% = 40%</span>"},
+ {t:"בלוח הסולארי אין טורבינה. כתבו את ההמרה בו, והסבירו למה בערב המשפחה עדיין צריכה את הרשת.",s:"קרינה (אור) ← חשמלית, ישירות. בערב אין אור, ולכן הלוחות לא מייצרים. בלי סוללה המשפחה מקבלת חשמל מהרשת."}]},
+{lv:3,ti:"קצר בבית",bl:3,txt:'דני חיבר את שני החוטים של כבל חשמל קרוע זה לזה ישירות, בלי מכשיר ביניהם. המפסק בלוח החשמל "קפץ" והחשמל נותק. אחר כך החליפו במטבח נורת להט של 100 וואט בנורת LED של 12 וואט.',p:[
+ {t:"מה קרה כשדני חיבר את החוטים? הסבירו.",s:"נוצר קצר: מסלול כמעט בלי התנגדות. הזרם גדל מאוד והחוטים מתחממים, ויש סכנת שריפה."},
+ {t:"למה המפסק חשוב, ומה צריך לעשות עכשיו?",s:"המפסק מזהה זרם גדול מדי ומנתק את המעגל, וכך מונע שריפה. לא נוגעים בחוט הקרוע: מנתקים אותו ומזמינים חשמלאי."},
+ {t:"נורת המטבח דולקת 5 שעות ביום. כמה קילוואט־שעה חוסכים ב-30 ימים בזכות ה-LED?",ans:13.2,chk:"(0.1-0.012)*5*30",u:"kWh",s:"החיסכון בהספק: <span class=\"eq\">0.1 - 0.012 = 0.088 kW</span>. <span class=\"eq\">0.088 · 5 · 30 = 13.2 kWh</span>."},
+ {t:"נורת להט ממירה כ-5% לאור (להמחשה). כמה ג'אול חום היא פולטת על כל 1,000 ג'אול של חשמל?",ans:950,chk:"1000*0.95",u:"J",s:"<span class=\"eq\">1,000 · 0.95 = 950 J</span>. לכן היא חמה מאוד, ו-LED חסכונית כל כך."}]},
+
+];
+const KEY='dorit-power-plants-tasks-v1',LV=['','א','ב','ג'];let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+let f=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+function parse(s){s=String(s).trim().replace(/\s/g,'').replace('−','-');
+  s=/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');
+  const n=Number(s);return s===''||isNaN(n)?null:n;}
+const BN=['שרשרת המרות בתחנה','נצילות של תחנת כוח','לכמה בתים מספיק?','חיסכון בנורות','פליטת פחמן דו־חמצני'];
+function prog(){const all=TASKS.reduce((a,t)=>a+t.p.length,0),d=Object.keys(S).length;$('pg').textContent=`סומנו ${d} סעיפים מתוך ${all}`;$('pb').style.width=100*d/all+'%';}
+function render(){
+ $('fl').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.f===f));
+ $('list').innerHTML=TASKS.map((t,i)=>f&&t.lv!==f?'':`<article class="tk"><h2><span class="lv l${t.lv}">רמה ${LV[t.lv]}</span> ${i+1}. ${t.ti}</h2><div class="tx">${t.txt}</div>`+
+  t.p.map((p,j)=>{const id=i+'_'+j;return `<div class="pt ${S[id]?'dn':''}" id="p${id}"><p><b>${'אבגדה'[j]}.</b> ${p.t}</p><div class="nr">${p.ans!==undefined?`<input inputmode="decimal" aria-label="תשובה לסעיף ${'אבגדה'[j]}"><span class="un">${p.u}</span><button class="b main" data-c="${id}">בדיקה</button>`:'<span class="wr">כותבים את ההסבר במחברת, ואז משווים.</span>'}<button class="b" data-s="${id}">פתרון</button></div><div class="fb" hidden></div><div class="sol" hidden>${p.s}</div></div>`;}).join('')+
+  `<a class="lk" href="builder.html#${t.bl}">תרגיל דומה, צעד אחר צעד: ${BN[t.bl]} ←</a></article>`).join('');
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s,x=$('p'+id),q=get(id),s=x.querySelector('.sol');s.hidden=!s.hidden;if(q.ans===undefined&&!s.hidden){S[id]=1;save();x.classList.add('dn');prog();}});
+ document.querySelectorAll('[data-c]').forEach(b=>{const go=()=>{const id=b.dataset.c,x=$('p'+id),q=get(id),v=parse(x.querySelector('input').value),fb=x.querySelector('.fb');fb.hidden=false;
+   if(v===null){fb.className='fb no';fb.textContent='כתבו מספר.';return;}
+   if(Math.abs(v-q.ans)<=Math.abs(q.ans)*.04){fb.className='fb ok';fb.textContent='✔ נכון!';S[id]=1;save();x.classList.add('dn');prog();}else{fb.className='fb no';fb.textContent='עדיין לא. בדקו יחידות (קילוגרם, מטר, מטר לשנייה) ונסו שוב.';}};
+   b.onclick=go;$('p'+b.dataset.c).querySelector('input').onkeydown=e=>{if(e.key==='Enter')go();};});
+ prog();}
+const get=id=>{const [i,j]=id.split('_');return TASKS[i].p[j];};
+$('fl').querySelectorAll('button').forEach(b=>b.onclick=()=>{f=+b.dataset.f;render();});
+$('rs').onclick=()=>{S={};save();render();};
+render();
+</script>
+
+
+</body>
+</html>

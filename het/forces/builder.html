@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותרים יחד: כוחות וסוגיהם</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#1D4ED8}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.intro{margin:0 0 12px;color:#334155}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px;font-size:1.1rem}.task p{margin:6px 0 0}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tt b{color:var(--k)}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}.step.dn{border-color:#86efac}.step p{margin:0 0 10px;font-weight:500}.no{unicode-bidi:isolate}.step p .no{background:#e2e8f0;border-radius:8px;padding:2px 9px;font-size:.82rem;font-weight:700;margin-inline-end:6px}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:150px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 17px Heebo}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.fin{background:#dcfce7;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>פותרים יחד: צעד אחר צעד</h1><a href="index.html">← חזרה לכוחות וסוגיהם</a></header>
+<div class="wrap">
+ <p class="intro">בוחרים סוג תרגיל ופותרים אותו צעד אחר צעד. אחרי כל צעד נכון נפתח הצעד הבא. טעיתם? מקבלים הסבר ומנסים שוב. "תרגיל חדש" מחליף את המספרים.</p>
+ <div class="tabs" id="tabs"></div>
+ <div class="task"><div class="tt"><b id="ti"></b><button class="b" id="nw">תרגיל חדש ↻</button></div><p id="tx"></p></div>
+ <div id="st"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=x=>(+x.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}),E=s=>`<span class="eq">${s}</span>`,FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const RL=['ימינה','שמאלה'];
+/* צעד: c = בחירה (o תשובות, הראשונה נכונה, w הסבר לכל שגויה) ; n = מספר */
+const KINDS=[
+{n:'כוח שקול בקו אחד',f(){const same=Math.random()<.45,[who,obj]=pick([['שני ילדים','ארגז'],['שתי סבלות','ספה'],['שני כלבים','מזחלת'],['שני גוררים','סירה']]);let F1=R(4,16)*5,F2=R(2,14)*5;if(!same&&F1===F2)F1+=10;if(!same&&F2>F1)[F1,F2]=[F2,F1];const N=same?F1+F2:F1-F2;
+ const s=[{q:'מה צריך לבדוק קודם כדי לחשב כוח שקול?',o:['אם הכוחות באותו כיוון או בכיוונים הפוכים','מה המסה של '+obj,'מי חזק יותר'],w:['','המסה לא משנה את החיבור או החיסור של כוחות.','גם החלש משתתף בחישוב. צריך לדעת את הכיוונים.'],y:'כוחות באותו כיוון מחברים, וכוחות הפוכים מחסרים.'},
+ {q:'אז מה עושים עם שני הכוחות?',o:same?['מחברים','מחסרים','מכפילים']:['מחסרים','מחברים','מכפילים'],w:same?['','מחסרים רק כשהכוחות הפוכים.','כוחות לא מכפילים זה בזה.']:['','מחברים רק כשהכוחות באותו כיוון.','כוחות לא מכפילים זה בזה.'],y:same?'שניהם מושכים לאותו צד, ולכן מחברים.':'הם מושכים לצדדים הפוכים, ולכן מחסרים את הקטן מהגדול.'},
+ {q:'חשבו את גודל הכוח השקול.',a:N,u:'N',h:same?`${F1} ועוד ${F2}.`:`${F1} פחות ${F2}.`,y:E(same?`${F1} + ${F2} = ${N} N`:`${F1} - ${F2} = ${N} N`)},
+ {q:'מה הכיוון של הכוח השקול?',o:same?['קדימה, כמו שני הכוחות','אחורה','אין לו כיוון']:['ימינה, כמו הכוח הגדול','שמאלה, כמו הכוח הקטן','אין לו כיוון'],w:same?['','שני הכוחות קדימה, ולכן גם השקול.','לכוח תמיד יש כיוון.']:['','השקול תמיד בכיוון של הכוח הגדול.','לכוח תמיד יש כיוון. רק כשהשקול אפס אין לו כיוון.'],y:same?'קדימה.':'ימינה, בכיוון של '+E(F1+' N')+'.'},
+ {q:'מה יקרה לתנועה של '+obj+' (שעומד במקום, בלי חיכוך)?',o:['יתחיל לנוע בכיוון השקול','יישאר במנוחה','ינוע במהירות קבועה מיד'],w:['','השקול לא אפס, ולכן התנועה משתנה.','השקול לא אפס, ולכן המהירות משתנה ולא נשארת קבועה.'],y:'כוח שקול שאינו אפס משנה את התנועה.'}];
+ return{t:same?`${who} מושכים ${obj} קדימה, באותו כיוון. אחד מושך בכוח של ${F1} ניוטון והשני בכוח של ${F2} ניוטון. מה הכוח השקול על ה${obj}?`:`${who} מושכים ${obj} לצדדים הפוכים: אחד ימינה בכוח של ${F1} ניוטון, והשני שמאלה בכוח של ${F2} ניוטון. מה הכוח השקול?`,s};}},
+{n:'חץ בקנה מידה',f(){const sc=pick([2,5,10,20,25,50]),L1=pick([2,2.5,3,3.5,4,4.5,5,6,7]),F1=sc*L1,L2=pick([1.5,2,3,5,8].filter(x=>x!==L1)),F2=sc*L2;
+ return{t:`בשרטוט בחרו קנה מידה: סנטימטר אחד מייצג ${sc} ניוטון. צריך לשרטט כוח של ${F(F1)} ניוטון, ואחר כך למצוא איזה כוח מייצג חץ באורך ${F(L2)} סנטימטר.`,s:[
+ {q:'מה מראה האורך של חץ הכוח?',o:['את גודל הכוח','את נקודת האחיזה','את הכיוון'],w:['','נקודת האחיזה היא המקום שבו החץ מתחיל.','את הכיוון מראה ראש החץ.'],y:'האורך מראה את הגודל, לפי קנה המידה.'},
+ {q:'איך מוצאים את אורך החץ?',o:['מחלקים את הכוח בערך של סנטימטר אחד','מכפילים את הכוח בערך של סנטימטר אחד','מחסרים'],w:['','כך מקבלים מספר גדול מדי. כל סנטימטר מכיל '+sc+' ניוטון, ולכן מחלקים.','אין כאן חיסור.'],y:'כמה פעמים '+E(sc+' N')+' נכנס בכוח?'},
+ {q:'חשבו את אורך החץ.',a:L1,u:'cm',h:`${F(F1)} חלקי ${sc}.`,y:E(`${F(F1)} : ${sc} = ${F(L1)} cm`)},
+ {q:'חשבו את הכוח שמייצג חץ באורך '+E(F(L2)+' cm')+'.',a:F2,u:'N',h:`${F(L2)} כפול ${sc}.`,y:E(`${F(L2)} · ${sc} = ${F(F2)} N`)},
+ {q:'אם הכוח גדל פי 2, החץ (באותו קנה מידה)...',o:['ארוך פי 2','ארוך פי 4','באותו אורך'],w:['','האורך ביחס ישר לכוח, בלי ריבוע.','האורך תלוי בגודל הכוח.'],y:'פי 2: '+E(F(2*L1)+' cm')+'.'}]};}},
+{n:'פעולה הדדית',f(){const [sit,A,B,dir]=pick([['רוני עומדת על גלגיליות ודוחפת קיר','רוני','הקיר','אחורה, הרחק מהקיר'],['שחיין דוחף את דופן הבריכה ברגליים','השחיין','הדופן','קדימה, הרחק מהדופן'],['דני על קרח דוחף את אחיו','דני','האח','אחורה'],['ילדה קופצת מסירה אל המזח, ודוחפת את הסירה ברגליים','הילדה','הסירה','קדימה, אל המזח']]),Fv=R(6,30)*5;
+ return{t:`${sit} בכוח של ${Fv} ניוטון. באיזה כוח ${B} פועל על ${A}, ולאיזה כיוון ${A} זז?`,s:[
+ {q:`האם ${B} מפעיל כוח על ${A}?`,o:['כן, תמיד: כוח פועל בין שני גופים','לא, רק מי שדוחף מפעיל כוח','רק אם '+B+' זז'],w:['','כל כוח בא בזוג: גם הגוף שנדחף מפעיל כוח.','גם גוף שלא זז מפעיל כוח בחזרה.'],y:'פעולה הדדית.'},
+ {q:`מה גודל הכוח ש${B} מפעיל על ${A}?`,a:Fv,u:'N',h:'בפעולה הדדית שני הכוחות שווים בגודלם.',y:E(Fv+' N')+', בדיוק כמו הכוח של '+A+'.'},
+ {q:'מה הכיוון של הכוח הזה?',o:['הפוך לכוח של '+A,'אותו כיוון כמו הכוח של '+A,'למטה'],w:['','שני הכוחות בזוג הפוכים בכיוונם.','הכוח פועל לאורך הקו של הדחיפה, לא למטה.'],y:'הפוך בכיוונו.'},
+ {q:`לכן ${A} זז...`,o:[dir,'לא זז בכלל','לצד השני'],w:['','יש עליו כוח, ולכן התנועה שלו משתנה.','הכוח על '+A+' הפוך לדחיפה שלו.'],y:dir+'.'},
+ {q:'למה שני הכוחות לא מבטלים זה את זה?',o:['כי הם פועלים על גופים שונים','כי אחד גדול יותר','כי הם באותו כיוון'],w:['','הם שווים בדיוק.','הם הפוכים בכיוונם.'],y:'כוח אחד על '+A+' והשני על '+B+'. כוחות מתבטלים רק על אותו גוף.'},
+ {q:'זה כוח מגע או כוח מרחוק?',o:['כוח מגע','כוח מרחוק','גם וגם'],w:['','יש מגע: הידיים או הרגליים נוגעות.','זה רק כוח מגע.'],y:'דחיפה היא כוח מגע.'}]};}},
+{n:'מד-כוח',f(){const x1=pick([1,1.5,2,2.5,3]),ms=pick([0.1,0.2,0.3,0.4,0.5,0.6,0.8]),W=ms*10,Fn=pick([2,3,4,5,6,8].filter(v=>v!==W)),L=W*x1,Ln=Fn*x1;
+ return{t:`במד-כוח הקפיץ מתארך ${F(x1)} סנטימטר לכל ניוטון. תולים עליו משקולת של ${F(ms*1000)} גרם. מה מראה מד-הכוח, ובכמה מתארך הקפיץ? (${E('g = 10 N/kg')})`,s:[
+ {q:'מה מודד מד-כוח?',o:['כוח, בניוטונים','מסה, בקילוגרמים','אורך, בסנטימטרים'],w:['','קילוגרם היא יחידה של מסה. מד-כוח מודד את הכוח.','הוא מודד כוח. ההתארכות היא רק הדרך למדוד.'],y:'כאן הוא מודד את משקל המשקולת.'},
+ {q:'המירו את המסה לקילוגרמים.',a:ms,u:'kg',h:'בקילוגרם יש 1,000 גרם.',y:E(`${F(ms*1000)} : 1,000 = ${F(ms)} kg`)},
+ {q:'מה מראה מד-הכוח (המשקל)?',a:W,u:'N',h:E('W = m · g'),y:E(`W = ${F(ms)} · 10 = ${F(W)} N`)},
+ {q:'בכמה מתארך הקפיץ?',a:L,u:'cm',h:`${F(W)} ניוטון, כפול ${F(x1)} סנטימטר לכל ניוטון.`,y:E(`${F(W)} · ${F(x1)} = ${F(L)} cm`)},
+ {q:'ובכמה יתארך בכוח של '+E(Fn+' N')+'?',a:Ln,u:'cm',h:'ההתארכות ביחס ישר לכוח.',y:E(`${Fn} · ${F(x1)} = ${F(Ln)} cm`)},
+ {q:'מד-הכוח והמשקולת עומדים במקום. מה נכון?',o:['הקפיץ מושך למעלה בדיוק כמו המשקל','הקפיץ מושך חזק יותר מהמשקל','אין כוחות על המשקולת'],w:['','אז המשקולת הייתה עולה.','יש שני כוחות, והם מאוזנים.'],y:'הכוחות מאוזנים: הקפיץ מושך למעלה '+E(F(W)+' N')+'.'}]};}},
+{n:'כוחות מאוזנים',f(){const [obj,who]=pick([['ארגז','סבל'],['מזוודה','תייר'],['עגלת קניות','אבא'],['שולחן','תלמידה']]),f=R(4,24)*5,add=R(2,8)*5;
+ return{t:`${who} דוחף ${obj} על הרצפה, וה${obj} נע במהירות קבועה ובקו ישר. מד-כוח שבין היד ל${obj} מראה ${f} ניוטון. מה כוח החיכוך? ומה יקרה אם ${who} ידחוף ב-${f+add} ניוטון?`,s:[
+ {q:'ה'+obj+' נע במהירות קבועה ובקו ישר. מה זה אומר על הכוחות?',o:['הם מאוזנים, והשקול אפס','הדחיפה גדולה מהחיכוך','אין חיכוך'],w:['','אילו הדחיפה הייתה גדולה יותר, המהירות הייתה גדלה.','יש חיכוך, אחרת לא היה צריך לדחוף בכלל.'],y:'מהירות קבועה בקו ישר = כוחות מאוזנים.'},
+ {q:'מה גודל כוח החיכוך?',a:f,u:'N',h:'הכוחות מאוזנים: החיכוך שווה לדחיפה.',y:E(f+' N')},
+ {q:'מה הכיוון של כוח החיכוך?',o:['נגד התנועה, אחורה','עם התנועה, קדימה','למעלה'],w:['','חיכוך פועל נגד התנועה.','החיכוך פועל לאורך הרצפה.'],y:'אחורה.'},
+ {q:'עכשיו הדחיפה '+E((f+add)+' N')+' והחיכוך נשאר '+E(f+' N')+'. מה הכוח השקול?',a:add,u:'N',h:'כוחות הפוכים: מחסרים.',y:E(`${f+add} - ${f} = ${add} N`)+' קדימה.'},
+ {q:'מה יקרה למהירות?',o:['תגדל','תישאר קבועה','תקטן'],w:['','השקול כבר לא אפס.','השקול קדימה, בכיוון התנועה.'],y:'השקול קדימה, ולכן המהירות גדלה.'},
+ {q:'ואם '+who+' יפסיק לדחוף לגמרי?',o:['ה'+obj+' יאט ויעצור','ימשיך במהירות קבועה','ייעצר ברגע הזה בדיוק'],w:['','נשאר רק החיכוך, והוא לא מאוזן.','החיכוך מאט אותו בהדרגה, לא ברגע אחד.'],y:'נשאר רק החיכוך, נגד התנועה, ולכן הוא מאט ונעצר.'}]};}}
+];
+let k=0,T,i;
+const h=location.hash.match(/^#(\d)$/);if(h&&KINDS[h[1]])k=+h[1];
+$('tabs').innerHTML=KINDS.map((x,j)=>`<button data-k="${j}">${x.n}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fresh();});
+$('nw').onclick=fresh;
+function parse(s){s=String(s).trim().replace(/\s/g,'');s=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');s=s.replace('−','-');if(!s)return null;const n=Number(s);return isNaN(n)?null:n;}
+function fresh(){T=KINDS[k].f();i=0;$('st').innerHTML='';$('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('ti').textContent=KINDS[k].n;$('tx').innerHTML=T.t;step();}
+function step(){
+  if(i>=T.s.length){$('st').insertAdjacentHTML('beforeend','<div class="fin"><b>פתרתם את כל התרגיל! 🎉</b> <button class="b main" id="again">עוד תרגיל כזה</button></div>');$('again').onclick=()=>{fresh();$('tabs').scrollIntoView();};return;}
+  const s=T.s[i],d=document.createElement('div');d.className='step';
+  d.innerHTML=`<p><span class="no">צעד ${i+1} מתוך ${T.s.length}</span> ${s.q}</p>`+(s.o?'<div class="os"></div>':`<div class="nr"><input inputmode="decimal" aria-label="תשובה"><span class="eq">${s.u}</span><button class="b main">בדיקה</button><button class="b hb">רמז</button></div>`)+'<div class="fb" hidden></div>';
+  $('st').appendChild(d);const fb=d.querySelector('.fb'),say=(ok,t)=>{fb.hidden=false;fb.className='fb '+(ok?'ok':'no');fb.innerHTML=t;};
+  const done=()=>{d.classList.add('dn');say(1,'<b>נכון.</b> '+s.y);d.querySelectorAll('button,input').forEach(x=>x.disabled=true);i++;step();d.nextElementSibling&&d.nextElementSibling.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  if(s.o){const ord=s.o.map((_,j)=>j).sort(()=>Math.random()-.5),os=d.querySelector('.os');ord.forEach(j=>{const b=document.createElement('button');b.innerHTML=s.o[j];b.dataset.j=j;b.onclick=()=>{if(j===0){b.classList.add('ok');done();}else{b.classList.add('no');say(0,s.w[j]||'נסו שוב.');}};os.appendChild(b);});}
+  else{const inp=d.querySelector('input'),ck=()=>{const v=parse(inp.value);if(v===null)return say(0,'כתבו מספר.');if(Math.abs(v-s.a)<=Math.abs(s.a)*.04)done();else{const r=v/s.a,l=Math.log10(Math.abs(r));say(0,v&&Math.abs(l-Math.round(l))<.01?'הספרות נכונות, אבל האפסים או הנקודה לא במקום. '+s.h:'עדיין לא. '+s.h);}};
+    d.querySelector('.main').onclick=ck;d.querySelector('.hb').onclick=()=>say(0,s.h);inp.onkeydown=e=>{if(e.key==='Enter')ck();};if(i)inp.focus({preventScroll:true});}
+}
+fresh();
+</script>
+
+
+
+</body>
+</html>

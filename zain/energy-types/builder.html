@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותרים יחד: סוגי אנרגיה והמרות אנרגיה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#D97706}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.intro{margin:0 0 12px;color:#334155}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px;font-size:1.1rem}.task p{margin:6px 0 0}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tt b{color:var(--k)}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}.step.dn{border-color:#86efac}.step p{margin:0 0 10px;font-weight:500}.no{unicode-bidi:isolate}.step p .no{background:#e2e8f0;border-radius:8px;padding:2px 9px;font-size:.82rem;font-weight:700;margin-inline-end:6px}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:150px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 17px Heebo}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.fin{background:#dcfce7;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>פותרים יחד: צעד אחר צעד</h1><a href="index.html">← חזרה לסוגי אנרגיה</a></header>
+<div class="wrap">
+ <p class="intro">בוחרים סוג תרגיל ופותרים אותו צעד אחר צעד. אחרי כל צעד נכון נפתח הצעד הבא. טעיתם? מקבלים הסבר ומנסים שוב. "תרגיל חדש" מחליף את המספרים.</p>
+ <div class="tabs" id="tabs"></div>
+ <div class="task"><div class="tt"><b id="ti"></b><button class="b" id="nw">תרגיל חדש ↻</button></div><p id="tx"></p></div>
+ <div id="st"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=x=>(+x.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}),E=s=>`<span class="eq">${s}</span>`,FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+
+const TYPES=['חשמלית','כימית','תנועה','גובה','אלסטית','חום','קול','קרינה (אור)'];
+const others=(not,n)=>{const a=TYPES.filter(x=>!not.includes(x));for(let j=a.length-1;j>0;j--){const r=R(0,j);[a[j],a[r]]=[a[r],a[j]];}return a.slice(0,n);};
+/* צעד: c = בחירה (o תשובות, הראשונה נכונה, w הסבר לכל שגויה) ; n = מספר */
+const KINDS=[
+{n:'שרשרת המרות במכשיר',f(){
+ const D=pick([
+  {n:'קומקום חשמלי',i:'חשמלית',u:'חום',x:'קול',iy:'הקומקום מחובר לשקע בקיר.',uy:'רוצים מים חמים.',xy:'שומעים את הקומקום רוחש.'},
+  {n:'מאוורר',i:'חשמלית',u:'תנועה',x:'חום',iy:'המאוורר מחובר לשקע.',uy:'רוצים שהכנפיים יסתובבו ויזיזו אוויר.',xy:'המנוע של המאוורר מתחמם.'},
+  {n:'רמקול',i:'חשמלית',u:'קול',x:'חום',iy:'הרמקול מקבל זרם חשמלי מהמגבר.',uy:'רוצים לשמוע מוזיקה.',xy:'הרמקול מתחמם קצת.'},
+  {n:'לוח סולרי',i:'קרינה (אור)',u:'חשמלית',x:'חום',iy:'הלוח קולט את אור השמש.',uy:'רוצים חשמל לבית.',xy:'בצהריים הלוח חם מאוד.'},
+  {n:'פנס עם סוללה',i:'כימית',u:'קרינה (אור)',x:'חום',iy:'בסוללה אגורה אנרגיה כימית.',uy:'רוצים אור.',xy:'הנורה של הפנס מתחממת.'},
+  {n:'מכונית בנזין',i:'כימית',u:'תנועה',x:'חום',iy:'המנוע שורף דלק, ובדלק אגורה אנרגיה כימית.',uy:'רוצים שהמכונית תיסע.',xy:'המנוע והפליטה חמים מאוד.'},
+  {n:'קשת ששולחת חץ',i:'אלסטית',u:'תנועה',x:'קול',iy:'הקשת הדרוכה מתוחה.',uy:'רוצים שהחץ יעוף.',xy:'שומעים את המיתר מזמזם.'},
+  {n:'טורבינת רוח',i:'תנועה',u:'חשמלית',x:'קול',iy:'הרוח היא אוויר שנע, ויש לה אנרגיית תנועה.',uy:'רוצים חשמל.',xy:'הכנפיים משמיעות רעש.'},
+  {n:'טוסטר',i:'חשמלית',u:'חום',x:'קרינה (אור)',iy:'הטוסטר מחובר לשקע.',uy:'רוצים לחם קלוי וחם.',xy:'החוטים בפנים זוהרים באדום.'}]);
+ const d1=others([D.i],2),d2=others([D.i,D.u],2),d3=others([D.i,D.u,D.x],1);
+ return{t:`${D.n} פועל. מצאו איזו אנרגיה נכנסת אליו, לאיזו אנרגיה רצינו להמיר אותה, ואיזו אנרגיה יוצאת גם בלי שרצינו.`,s:[
+ {q:`איזו אנרגיה נכנסת ל${D.n}?`,o:[D.i,...d1],w:['',`לא. ${D.iy}`,`לא. ${D.iy}`],y:`${D.iy} נכנסת אנרגיה ${D.i}.`},
+ {q:'לאיזו אנרגיה רצינו להמיר אותה (האנרגיה המועילה)?',o:[D.u,...d2],w:['',`לא זו המטרה. ${D.uy}`,`לא זו המטרה. ${D.uy}`],y:`${D.uy} האנרגיה המועילה: ${D.u}.`},
+ {q:'איזו אנרגיה יוצאת גם, בלי שרצינו?',o:[D.x,D.i,...d3],w:['','זו האנרגיה שנכנסת, לא זו שיוצאת.','לא. חשבו מה מרגישים או שומעים ליד המכשיר.'],y:`${D.xy} יוצאת גם ${D.x}.`},
+ {q:'איך כותבים את ההמרה?',o:[`${D.i} ← ${D.u} + ${D.x}`,`${D.u} ← ${D.i} + ${D.x}`,`${D.i} ← ${D.i}`],w:['','החץ הפוך. כותבים מהאנרגיה שנכנסת אל האנרגיות שיוצאות.','במכשיר הזה הסוג משתנה, זו המרה.'],y:'מהאנרגיה שנכנסת, בחץ, אל האנרגיות שיוצאות.'},
+ {q:`האם ה${D.n} מייצר אנרגיה?`,o:['לא, הוא רק ממיר אנרגיה מסוג אחד לסוגים אחרים','כן, הוא מייצר אנרגיה חדשה','כן, אבל רק כשהוא חם'],w:['','אנרגיה לא נוצרת יש מאין. מה שיוצא שווה למה שנכנס.','אנרגיה לא נוצרת, גם לא כשמשהו מתחמם.'],y:'חוק שימור האנרגיה: אנרגיה לא נוצרת ולא נעלמת.'}]};}},
+{n:'חשבון בתרשים זרימה',f(){
+ const D=pick([{n:'מאוורר',i:'חשמלית',u:'תנועה',us:[0.6,0.7,0.75]},{n:'מקדחה חשמלית',i:'חשמלית',u:'תנועה',us:[0.5,0.6,0.65]},{n:'מכונית',i:'כימית',u:'תנועה',us:[0.2,0.25,0.3]},{n:'מכונת כביסה',i:'חשמלית',u:'תנועה',us:[0.5,0.55,0.6]}]);
+ const Ein=pick([1000,1200,1500,2000,2400,3000,4000]),u=pick(D.us),sf=pick([0.02,0.05,0.1]),U=Ein*u,S=Ein*sf,Q=Ein-U-S;
+ const big=U>Q?'תנועה':'חום';
+ return{t:`${D.n} קיבל ${E(Ein+' J')} אנרגיה ${D.i}. יצאו ממנו ${E(F(U)+' J')} אנרגיית תנועה ו-${E(F(S)+' J')} קול. השאר הפך לחום. ציירו בראש תרשים זרימה וענו.`,s:[
+ {q:'מה הכלל בכל תרשים זרימה?',o:['האנרגיה שנכנסת שווה לסכום כל האנרגיות שיוצאות','האנרגיה שנכנסת גדולה מסכום היוצאות, כי חלק נעלם','האנרגיה שיוצאת גדולה מזו שנכנסת'],w:['','אנרגיה לא נעלמת. מה שנראה "חסר" הפך לחום.','אי אפשר לקבל יותר אנרגיה ממה שנכנס.'],y:'חוק שימור האנרגיה: נכנס = סכום היוצאים.'},
+ {q:'כמה אנרגיה יוצאת בסך הכול כתנועה וכקול?',a:U+S,u:'J',h:`${F(U)} ועוד ${F(S)}.`,y:E(`${F(U)} + ${F(S)} = ${F(U+S)} J`)},
+ {q:'כמה אנרגיה הפכה לחום?',a:Q,u:'J',h:'מה שנכנס פחות מה שכבר יודעים שיצא.',y:E(`${F(Ein)} - ${F(U+S)} = ${F(Q)} J`)},
+ {q:'איזה חץ יוצא הוא העבה ביותר?',o:[big,big==='תנועה'?'חום':'תנועה','קול'],w:['',`לא. השוו: תנועה ${F(U)} ג'אול, חום ${F(Q)} ג'אול.`,`הקול הוא רק ${F(S)} ג'אול, החץ הדק ביותר.`],y:`החץ העבה ביותר הוא ה${big}: ${E(F(Math.max(U,Q))+' J')}.`},
+ {q:'איזה אחוז מהאנרגיה הפך לתנועה (האנרגיה המועילה)?',a:u*100,u:'%',h:`כמה ג'אול תנועה יש מכל 100 ג'אול שנכנסו? חלקו ${F(U)} ב-${F(Ein)} וכפלו ב-100.`,y:E(`${F(U)} : ${F(Ein)} · 100% = ${F(u*100)}%`)}]};}},
+{n:'המרה או מעבר?',f(){
+ const S=pick([
+  {t:'כוס תה חם מתקררת על השולחן.',b:'חום',a:'חום',m:0,y:'חום עבר מהתה אל האוויר והשולחן.'},
+  {t:'כדור ביליארד לבן פוגע בכדור אדום ונעצר, והכדור האדום מתגלגל.',b:'תנועה',a:'תנועה',m:0,y:'אנרגיית התנועה עברה מהכדור הלבן לאדום.'},
+  {t:'שמים קוביות קרח בכוס מיץ, והמיץ מתקרר.',b:'חום',a:'חום',m:0,y:'חום עבר מהמיץ אל הקרח.'},
+  {t:'רגל בועטת בכדור שעומד, והכדור עף.',b:'תנועה',a:'תנועה',m:0,y:'אנרגיית תנועה עברה מהרגל לכדור.'},
+  {t:'משפשפים ידיים והן מתחממות.',b:'תנועה',a:'חום',m:1,y:'החיכוך הפך את אנרגיית התנועה לחום.'},
+  {t:'תפוח נופל מעץ.',b:'גובה',a:'תנועה',m:1,y:'אנרגיית הגובה הפכה לאנרגיית תנועה.'},
+  {t:'קומקום חשמלי מרתיח מים.',b:'חשמלית',a:'חום',m:1,y:'האנרגיה החשמלית הפכה לחום.'},
+  {t:'לוח סולרי על הגג מפעיל מנורה בחצר.',b:'קרינה (אור)',a:'חשמלית',m:1,y:'אור השמש הפך לאנרגיה חשמלית.'},
+  {t:'סוללה מפעילה שעון קיר.',b:'כימית',a:'חשמלית',m:1,y:'האנרגיה הכימית בסוללה הפכה לחשמלית.'},
+  {t:'משחררים קפיץ מכווץ, והוא מעיף גולה.',b:'אלסטית',a:'תנועה',m:1,y:'האנרגיה האלסטית הפכה לאנרגיית תנועה.'}]);
+ const d1=others([S.b],2),d2=others([S.a,S.b],2);
+ return{t:`${S.t} האם זו המרת אנרגיה או מעבר אנרגיה?`,s:[
+ {q:'איזו אנרגיה יש בהתחלה?',o:[S.b,...d1],w:['','לא. חשבו מה יש לגוף לפני שהדבר קורה.','לא. חשבו מה יש לגוף לפני שהדבר קורה.'],y:`בהתחלה: ${S.b}.`},
+ {q:'איזו אנרגיה יש בסוף (האנרגיה העיקרית)?',o:[S.a,...d2],w:['','לא. מה רואים או מרגישים בסוף?','לא. מה רואים או מרגישים בסוף?'],y:`בסוף: ${S.a}.`},
+ {q:'האם סוג האנרגיה השתנה?',o:S.m?['כן','לא']:['לא','כן'],w:['',S.m?`בהתחלה ${S.b} ובסוף ${S.a}. אלה סוגים שונים.`:`גם בהתחלה וגם בסוף זו ${S.a}.`],y:S.m?'הסוג השתנה.':'הסוג לא השתנה, רק הגוף שמחזיק אותה.'},
+ {q:'אז זו…',o:S.m?['המרת אנרגיה','מעבר אנרגיה','היעלמות של אנרגיה']:['מעבר אנרגיה','המרת אנרגיה','היעלמות של אנרגיה'],w:['',S.m?'במעבר הסוג נשאר אותו דבר, וכאן הוא השתנה.':'בהמרה הסוג משתנה, וכאן הוא נשאר.','אנרגיה לא נעלמת אף פעם.'],y:S.y}]};}},
+{n:'כדור קופץ',f(){
+ const E0=pick([20,40,60,80,100,120]),L=pick([10,20,25,30,40]),lost=E0*L/100,E1=E0-lost,E2=E1*(100-L)/100;
+ return{t:`מחזיקים כדור גומי ומשחררים אותו. בהתחלה יש לו ${E(E0+' J')} אנרגיית גובה. אין התנגדות אוויר, אבל בכל פגיעה ברצפה ${E(L+'%')} מהאנרגיה שיש לכדור הופכים לחום ולקול.`,s:[
+ {q:'איזו אנרגיה יש לכדור כשמחזיקים אותו למעלה?',o:['אנרגיית גובה','אנרגיית תנועה','אנרגיה אלסטית'],w:['','הכדור עוד לא זז.','הכדור לא מכווץ כשמחזיקים אותו.'],y:'הכדור בגובה ולא זז: רק אנרגיית גובה.'},
+ {q:'כמה אנרגיית תנועה יש לכדור רגע לפני הפגיעה ברצפה?',a:E0,u:'J',h:'בנפילה בלי אוויר כל אנרגיית הגובה הופכת לתנועה.',y:`גובה ← תנועה: ${E(E0+' J')}.`},
+ {q:`בפגיעה ${L}% מהאנרגיה הופכים לחום ולקול. כמה ג'אול זה?`,a:lost,u:'J',h:`${L} מכל 100 ג'אול. כפלו ${E0} ב-${L} וחלקו ב-100.`,y:E(`${E0} · ${L} : 100 = ${F(lost)} J`)},
+ {q:'כמה אנרגיית גובה יש לכדור בשיא הקפיצה הראשונה?',a:E1,u:'J',h:'מה שנשאר אחרי הפגיעה עולה שוב לגובה.',y:E(`${E0} - ${F(lost)} = ${F(E1)} J`)},
+ {q:'לכן הכדור יעלה…',o:['לגובה נמוך מהגובה שממנו שוחרר','בדיוק לאותו גובה','גבוה יותר מהגובה ההתחלתי'],w:['','יש לו פחות אנרגיה מבהתחלה, כי חלק הפך לחום ולקול.','אי אפשר לקבל יותר אנרגיה ממה שהייתה.'],y:'פחות אנרגיית גובה: גובה נמוך יותר.'},
+ {q:`בפגיעה השנייה שוב ${L}% מהאנרגיה שיש לו הופכים לחום ולקול. כמה אנרגיית גובה תהיה לו בשיא השני?`,a:E2,u:'J',h:`נשארים ${100-L}% מ-${F(E1)} ג'אול.`,y:E(`${F(E1)} · ${100-L} : 100 = ${F(E2)} J`)+'. בכל קפיצה הכדור נמוך יותר, עד שהוא נעצר.'}]};}},
+{n:'למי יותר אנרגיה?',f(){
+ if(Math.random()<.5){const a=R(1,4),b=a+R(2,6),same=Math.random()<.5;
+  if(same)return{t:`שני עציצים זהים עומדים על מרפסות של אותו בניין: אחד בקומה ${a} ואחד בקומה ${b}.`,s:[
+   {q:'איזה סוג אנרגיה משווים כאן?',o:['אנרגיית גובה','אנרגיית תנועה','אנרגיה כימית'],w:['','העציצים לא זזים.','אנרגיה כימית יש באדמה ובצמח, אבל השאלה היא על המקום של העציצים.'],y:'העציצים בגובה: אנרגיית גובה.'},
+   {q:'לאיזה עציץ יותר אנרגיית גובה?',o:[`לעציץ בקומה ${b}`,`לעציץ בקומה ${a}`,'לשניהם אותו דבר, כי הם זהים'],w:['','הוא נמוך יותר.','הם זהים, אבל הגובה שלהם שונה. ככל שגוף גבוה יותר, יש לו יותר אנרגיית גובה.'],y:'גבוה יותר: יותר אנרגיית גובה.'},
+   {q:'אם עציץ נופל, לאיזו אנרגיה הופכת אנרגיית הגובה שלו?',o:['תנועה','חשמלית','אלסטית'],w:['','אין כאן חשמל.','העציץ לא נמתח.'],y:'גובה ← תנועה.'},
+   {q:'איזה עציץ יפגע במדרכה עם יותר אנרגיית תנועה (וישבר יותר)?',o:[`העציץ מקומה ${b}`,`העציץ מקומה ${a}`,'שניהם אותו דבר'],w:['','לו הייתה פחות אנרגיית גובה, ולכן פחות אנרגיית תנועה למטה.','לעציץ הגבוה הייתה יותר אנרגיית גובה, והיא כולה הופכת לתנועה.'],y:'יותר גובה בהתחלה: יותר תנועה בסוף.'}]};
+  const [h,l]=pick([['מקרר','כיסא'],['ארגז ספרים','קופסת עפרונות'],['אבטיח','תפוח']]);
+  return{t:`${h} ו${l} עומדים על אותו מדף, בגובה ${R(12,20)/10} מטר מעל הרצפה.`,s:[
+   {q:'איזה סוג אנרגיה משווים כאן?',o:['אנרגיית גובה','אנרגיית תנועה','קול'],w:['','הם לא זזים.','אין כאן קול.'],y:'גופים בגובה: אנרגיית גובה.'},
+   {q:'למי יותר אנרגיית גובה?',o:[`ל${h}`,`ל${l}`,'לשניהם אותו דבר, כי הם באותו גובה'],w:['','הוא קל יותר.','באותו גובה, לגוף הכבד יותר יש יותר אנרגיית גובה.'],y:'אותו גובה, כבד יותר: יותר אנרגיית גובה.'},
+   {q:'מה צריך לעשות כדי להגדיל את אנרגיית הגובה של ה'+l+'?',o:['להרים אותו גבוה יותר','להוריד אותו לרצפה','לדחוף אותו הצידה על המדף'],w:['','ברצפה אנרגיית הגובה קטנה.','בתזוזה הצידה הגובה לא משתנה.'],y:'גבוה יותר: יותר אנרגיית גובה.'}]};}
+ const same=Math.random()<.5;
+ if(same){const a=pick([30,40,50]),b=a+pick([20,30,40]);return{t:`שתי מכוניות זהות נוסעות בכביש: אחת במהירות ${a} קמ"ש והשנייה ב-${b} קמ"ש.`,s:[
+   {q:'איזה סוג אנרגיה משווים כאן?',o:['אנרגיית תנועה','אנרגיית גובה','אנרגיה אלסטית'],w:['','המכוניות על אותו כביש, באותו גובה.','המכוניות לא נמתחות.'],y:'גופים נעים: אנרגיית תנועה.'},
+   {q:'לאיזו מכונית יותר אנרגיית תנועה?',o:[`למכונית שנוסעת ב-${b} קמ"ש`,`למכונית שנוסעת ב-${a} קמ"ש`,'לשתיהן אותו דבר, כי הן זהות'],w:['','היא איטית יותר.','הן זהות, אבל המהירות שונה. מהר יותר: יותר אנרגיית תנועה.'],y:'מהר יותר: יותר אנרגיית תנועה.'},
+   {q:'המכוניות בולמות ועוצרות. לאיזו אנרגיה הופכת אנרגיית התנועה?',o:['חום (בבלמים)','אנרגיית גובה','אנרגיה כימית (חוזרת לדלק)'],w:['','המכוניות לא עולות לגובה.','הדלק לא חוזר למכל. הבלמים מתחממים.'],y:'תנועה ← חום בבלמים (וקצת קול).'},
+   {q:'איזו מכונית תצטרך דרך ארוכה יותר כדי לעצור (עם אותם בלמים)?',o:[`המכונית שנסעה ב-${b} קמ"ש`,`המכונית שנסעה ב-${a} קמ"ש`,'שתיהן אותו דבר'],w:['','לה פחות אנרגיית תנועה להפוך לחום.','למהירה יש יותר אנרגיית תנועה, והבלמים צריכים יותר דרך כדי להפוך את כולה לחום.'],y:'יותר אנרגיית תנועה: דרך בלימה ארוכה יותר.'}]};}
+ const [h,l]=pick([['משאית','אופנוע'],['אוטובוס','מכונית פרטית'],['שחקן כדורגל מבוגר','ילד קטן']]),v=pick([20,30,40,50]);
+ return{t:`${h} ו${l} נעים באותה מהירות, ${v} קמ"ש.`,s:[
+   {q:'איזה סוג אנרגיה משווים כאן?',o:['אנרגיית תנועה','אנרגיית גובה','קרינה'],w:['','הם באותו גובה.','אין כאן אור.'],y:'גופים נעים: אנרגיית תנועה.'},
+   {q:'למי יותר אנרגיית תנועה?',o:[`ל${h}`,`ל${l}`,'לשניהם אותו דבר, כי המהירות שווה'],w:['','הוא קל יותר.','המהירות שווה, אבל אנרגיית התנועה תלויה גם במסה. כבד יותר: יותר אנרגיה.'],y:'אותה מהירות, כבד יותר: יותר אנרגיית תנועה.'},
+   {q:`מה צריך לקרות כדי שלא תהיה ל${l} אנרגיית תנועה בכלל?`,o:['שיעצור','שיאט קצת','שיעלה במדרון'],w:['','גם לאט יש אנרגיית תנועה, רק פחות.','כל עוד הוא נע, יש לו אנרגיית תנועה.'],y:'לגוף שעומד אין אנרגיית תנועה.'}]};}}
+];
+let k=0,T,i;
+const h=location.hash.match(/^#(\d)$/);if(h&&KINDS[h[1]])k=+h[1];
+$('tabs').innerHTML=KINDS.map((x,j)=>`<button data-k="${j}">${x.n}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fresh();});
+$('nw').onclick=fresh;
+function parse(s){s=String(s).trim().replace(/\s/g,'');s=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');s=s.replace('−','-');if(!s)return null;const n=Number(s);return isNaN(n)?null:n;}
+function fresh(){T=KINDS[k].f();i=0;$('st').innerHTML='';$('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('ti').textContent=KINDS[k].n;$('tx').innerHTML=T.t;step();}
+function step(){
+  if(i>=T.s.length){$('st').insertAdjacentHTML('beforeend','<div class="fin"><b>פתרתם את כל התרגיל! 🎉</b> <button class="b main" id="again">עוד תרגיל כזה</button></div>');$('again').onclick=()=>{fresh();$('tabs').scrollIntoView();};return;}
+  const s=T.s[i],d=document.createElement('div');d.className='step';
+  d.innerHTML=`<p><span class="no">צעד ${i+1} מתוך ${T.s.length}</span> ${s.q}</p>`+(s.o?'<div class="os"></div>':`<div class="nr"><input inputmode="decimal" aria-label="תשובה"><span class="eq">${s.u}</span><button class="b main">בדיקה</button><button class="b hb">רמז</button></div>`)+'<div class="fb" hidden></div>';
+  $('st').appendChild(d);const fb=d.querySelector('.fb'),say=(ok,t)=>{fb.hidden=false;fb.className='fb '+(ok?'ok':'no');fb.innerHTML=t;};
+  const done=()=>{d.classList.add('dn');say(1,'<b>נכון.</b> '+s.y);d.querySelectorAll('button,input').forEach(x=>x.disabled=true);i++;step();d.nextElementSibling&&d.nextElementSibling.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  if(s.o){const ord=s.o.map((_,j)=>j).sort(()=>Math.random()-.5),os=d.querySelector('.os');ord.forEach(j=>{const b=document.createElement('button');b.innerHTML=s.o[j];b.dataset.j=j;b.onclick=()=>{if(j===0){b.classList.add('ok');done();}else{b.classList.add('no');say(0,s.w[j]||'נסו שוב.');}};os.appendChild(b);});}
+  else{const inp=d.querySelector('input'),ck=()=>{const v=parse(inp.value);if(v===null)return say(0,'כתבו מספר.');if(Math.abs(v-s.a)<=Math.abs(s.a)*.04)done();else{const r=v/s.a,l=Math.log10(Math.abs(r));say(0,v&&Math.abs(l-Math.round(l))<.01?'הספרות נכונות, אבל האפסים או הנקודה לא במקום. '+s.h:'עדיין לא. '+s.h);}};
+    d.querySelector('.main').onclick=ck;d.querySelector('.hb').onclick=()=>say(0,s.h);inp.onkeydown=e=>{if(e.key==='Enter')ck();};if(i)inp.focus({preventScroll:true});}
+}
+fresh();
+</script>
+
+
+
+</body>
+</html>

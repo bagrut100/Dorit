@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משימות מסכמות: משקל ומסה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#DB2777}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+svg.gr{display:block;max-width:100%;margin:8px auto 12px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px}
+svg.gr text{direction:ltr;unicode-bidi:isolate;font:500 12px Heebo,sans-serif;fill:#5b6478}
+svg.gr .gl{font-weight:700;fill:#1d2433}svg.gr .gn{font-weight:800;font-size:14px}
+svg.gr .ga{stroke:#1d2433;stroke-width:1.4}svg.gr .gah{fill:#1d2433}svg.gr .gg{stroke:#e5e7eb;stroke-width:1}
+.gx{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.gx figure{margin:0;text-align:center}.gx figcaption{font-weight:700;font-size:14px}.gx svg.gr{margin:2px auto}
+table.dt{border-collapse:collapse;margin:10px auto 14px;direction:ltr;font-size:15px}
+table.dt th,table.dt td{border:1px solid #cbd5e1;padding:5px 12px;text-align:center}
+table.dt th{background:#f1f5f9;white-space:nowrap}
+.tx{overflow-x:auto}@media(max-width:480px){table.dt{font-size:13px}table.dt th,table.dt td{padding:4px 6px}table.dt th{white-space:normal}}
+.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px}.bar{height:9px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:#16a34a;width:0}.tabs{margin:0}
+.tk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px}.tk h2{font-size:1.18rem;margin:0 0 6px}.lv{font-size:.8rem;border-radius:999px;padding:3px 11px;vertical-align:2px}.l1{background:#dcfce7;color:#166534}.l2{background:#dbeafe;color:#1e40af}.l3{background:#fce7f3;color:#9d174d}
+.pt{border-top:1px solid var(--line);padding:10px 0}.pt p{margin:0 0 8px}.pt.dn p b::before{content:"✔ ";color:#15803d}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:140px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 16px Heebo}.un{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--mute)}.wr{color:var(--mute)}
+.fb{margin-top:8px;border-radius:10px;padding:6px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.sol{background:#f1f5f9;border-radius:10px;padding:8px 14px;margin-top:8px}.lk{display:inline-block;margin-top:6px;color:#DB2777;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>משימות מסכמות: משקל ומסה</h1><a href="index.html">← חזרה למשקל ומסה</a></header>
+<div class="wrap"><div class="intro"><b>6 משימות מסכמות</b>, מהקלה לקשה. בכל משימה כמה סעיפים: פותרים במחברת, בודקים את המספר ופותחים פתרון. <span class="eq">g = 10 N/kg</span> על כדור הארץ, <span class="eq">1.6 N/kg</span> על הירח, <span class="eq">3.7 N/kg</span> על מאדים, <span class="eq">25 N/kg</span> על צדק. רמה א: חישוב ישיר. רמה ב: כמה צעדים וטבלה. רמה ג: משלבים כמה רעיונות ומסבירים.
+<div id="pg" style="margin-top:6px;font-weight:700"></div><div class="bar"><i id="pb"></i></div>
+<div class="tabs" id="fl"><button data-f="0">הכול</button><button data-f="1">רמה א</button><button data-f="2">רמה ב</button><button data-f="3">רמה ג</button><button id="rs">איפוס</button></div></div><div id="list"></div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function G(o){return PhysGraph.g(o,{"t": "s", "x": "m", "y": "m", "h": "m", "Δx": "m", "v": "m/s", "vᵧ": "m/s", "v_y": "m/s", "a": "m/s²", "F": "N", "ΣF": "N", "f_s": "N", "f": "N", "N": "N", "p": "kg·m/s", "P": "W", "T²": "s²", "ω": "rad/s", "ω²": "rad²/s²", "v²": "m²/s²", "r³": "m³", "g": "m/s²", "g*": "m/s²", "L": "m", "r": "m", "R": "m", "E": "J", "Eₖ": "J", "E_k": "J", "E_p": "J", "U": "J", "W": "J", "m": "kg", "ΔL": "m", "f²": "Hz²", "1/f²": "s²", "θ": "°", "α": "°"});}
+function M(gs){return '<div class="gx">'+gs.map((g,i)=>`<figure><figcaption>גרף ${i+1}</figcaption>${G(Object.assign({w:150,h:104,mini:1},g))}</figure>`).join('')+'</div>';}
+function TB(rows){return '<table class="dt">'+rows.map(r=>'<tr>'+r.map((c,j)=>j?`<td>${String(c).replace(/^-/,'−')}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table>';}
+
+const TASKS=[
+{lv:1,ti:"הילקוט של נועה",bl:0,txt:'בילקוט של נועה ספרים ומחברות במסה של 4.2 קילוגרם, וקלמר של 300 גרם.',p:[
+ {t:"מה המסה של הקלמר בקילוגרמים?",ans:0.3,chk:"300/1000",u:"kg",s:"<span class=\"eq\">300 : 1,000 = 0.3 kg</span>"},
+ {t:"מה המסה של כל התכולה?",ans:4.5,chk:"4.2+0.3",u:"kg",s:"<span class=\"eq\">4.2 + 0.3 = 4.5 kg</span>"},
+ {t:"מה המשקל של כל התכולה על כדור הארץ?",ans:45,chk:"4.5*10",u:"N",s:"<span class=\"eq\">W = 4.5 · 10 = 45 N</span>"},
+ {t:"נועה אומרת: \"הילקוט שלי שוקל 4.5 קילו\". תקנו את המשפט.",s:"המסה של התכולה <span class=\"eq\">4.5 kg</span>, והמשקל שלה <span class=\"eq\">45 N</span>. משקל הוא כוח, ומודדים אותו בניוטון."}]},
+{lv:1,ti:"מד־כוח בשוק",bl:1,txt:'מוכר בשוק תולה שקית על מד־כוח, והמד מראה 25 ניוטון.',p:[
+ {t:"מה המסה של השקית?",ans:2.5,chk:"25/10",u:"kg",s:"<span class=\"eq\">m = 25 : 10 = 2.5 kg</span>"},
+ {t:"מוסיפים לשקית עוד 500 גרם עגבניות. מה יראה מד־הכוח?",ans:30,chk:"3*10",u:"N",s:"מסה חדשה: <span class=\"eq\">3 kg</span>. <span class=\"eq\">W = 30 N</span>."},
+ {t:"למה מד־כוח מודד משקל ולא מסה?",s:"מד־כוח הוא קפיץ שנמתח בגלל הכוח שמושך את הגוף למטה, כלומר המשקל. במקום אחר, עם g אחר, אותה מסה תמתח את הקפיץ אחרת."}]},
+{lv:2,ti:"טבלה: רובוט במערכת השמש",bl:2,txt:'רובוט שמסתו 40 קילוגרם נשלח לכמה גופים שמימיים. השלימו את הטבלה:'+TB([["גוף שמימי","כדור הארץ","הירח","מאדים","צדק"],["g (N/kg)","10","1.6","3.7","25"],["מסה (kg)","40","?","40","40"],["משקל (N)","400","?","?","?"]]),p:[
+ {t:"מה המסה של הרובוט על הירח?",ans:40,chk:"40",u:"kg",s:"המסה לא תלויה במקום: <span class=\"eq\">40 kg</span>."},
+ {t:"מה המשקל על הירח?",ans:64,chk:"40*1.6",u:"N",s:"<span class=\"eq\">40 · 1.6 = 64 N</span>"},
+ {t:"מה המשקל על מאדים?",ans:148,chk:"40*3.7",u:"N",s:"<span class=\"eq\">40 · 3.7 = 148 N</span>"},
+ {t:"מה המשקל על צדק, ופי כמה הוא גדול מהמשקל על כדור הארץ?",ans:1000,chk:"40*25",u:"N",s:"<span class=\"eq\">40 · 25 = 1,000 N</span>, פי <span class=\"eq\">1,000 : 400 = 2.5</span>."},
+ {t:"מה משותף לכל השורה של המשקלים?",s:"בכל עמודה המשקל שווה למסה (אותה מסה) כפול g של המקום. לכן המשקל ביחס ישר ל-g."}]},
+{lv:2,ti:"איפה נחת הרובוט?",bl:3,txt:'רובוט נחת על גוף שמימי לא ידוע. הוא שם אבן על מאזני כפות ואיזן אותה עם משקולות של 6 קילוגרם. אחר כך תלה אותה על מד־כוח, שהראה 22.2 ניוטון.',p:[
+ {t:"מה המסה של האבן?",ans:6,chk:"6",u:"kg",s:"מאזני כפות מודדים מסה: <span class=\"eq\">6 kg</span>."},
+ {t:"מה g במקום?",ans:3.7,chk:"22.2/6",u:"N/kg",s:"<span class=\"eq\">g = 22.2 : 6 = 3.7 N/kg</span>"},
+ {t:"איפה הרובוט? הסבירו.",s:"<span class=\"eq\">3.7 N/kg</span> הוא ה-g של מאדים."},
+ {t:"כמה הייתה שוקלת האבן על כדור הארץ?",ans:60,chk:"6*10",u:"N",s:"<span class=\"eq\">6 · 10 = 60 N</span>"}]},
+{lv:3,ti:"שלושה מכשירים על הירח",bl:4,txt:'אסטרונאוט שמסתו עם הציוד 90 קילוגרם נוחת על הירח (<span class="eq">g = 1.6 N/kg</span>). הוא לוקח איתו מאזני כפות, מד־כוח ומאזני אמבטיה שכוילו בכדור הארץ (הם מודדים כוח ומחלקים ב-10).',p:[
+ {t:"מה יראו מאזני הכפות אם ישקלו את האסטרונאוט?",ans:90,chk:"90",u:"kg",s:"<span class=\"eq\">90 kg</span>: מאזני כפות מודדים מסה."},
+ {t:"מה יראה מד־הכוח?",ans:144,chk:"90*1.6",u:"N",s:"<span class=\"eq\">W = 90 · 1.6 = 144 N</span>"},
+ {t:"מה יראו מאזני האמבטיה?",ans:14.4,chk:"144/10",u:"kg",s:"<span class=\"eq\">144 : 10 = 14.4 kg</span>"},
+ {t:"איזה מכשיר \"משקר\" על הירח, ולמה?",s:"מאזני האמבטיה. הם מודדים כוח, אבל מתרגמים אותו לקילוגרמים לפי g של כדור הארץ. על הירח הכוח קטן פי 6 בערך, והם מראים מסה קטנה מהאמיתית."}]},
+{lv:3,ti:"קפיצה על הירח ועל צדק",bl:2,txt:'על כדור הארץ אסטרונאוטית שמסתה עם החליפה 100 קילוגרם קופצת לגובה 0.4 מטר. כשהשרירים זהים, הגובה שהיא מגיעה אליו קטן כשהמשקל גדל: גובה הקפיצה ביחס הפוך ל-g.',p:[
+ {t:"מה המשקל שלה על הירח?",ans:160,chk:"100*1.6",u:"N",s:"<span class=\"eq\">100 · 1.6 = 160 N</span>"},
+ {t:"לאיזה גובה היא תקפוץ על הירח?",ans:2.5,chk:"0.4*10/1.6",u:"m",s:"g קטן פי <span class=\"eq\">10 : 1.6 = 6.25</span>, והגובה גדל פי 6.25: <span class=\"eq\">0.4 · 6.25 = 2.5 m</span>."},
+ {t:"לאיזה גובה היא תקפוץ על צדק?",ans:0.16,chk:"0.4*10/25",u:"m",s:"g גדול פי 2.5, והגובה קטן פי 2.5: <span class=\"eq\">0.4 : 2.5 = 0.16 m</span>."},
+ {t:"האם על הירח קל יותר גם לעצור אותה כשהיא רצה? הסבירו.",s:"לא. לעצור או להזיז הצידה קשור למסה, והמסה נשארה <span class=\"eq\">100 kg</span>. רק להרים קל יותר, כי המשקל קטן."}]},
+];
+const KEY='dorit-weight-mass-tasks-v1',LV=['','א','ב','ג'];let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+let f=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+function parse(s){s=String(s).trim().replace(/\s/g,'').replace('−','-');
+  s=/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');
+  const n=Number(s);return s===''||isNaN(n)?null:n;}
+const BN=['משקל ממסה','מסה ממשקל','משקל על כוכב אחר','איזה כוכב זה?','מד־כוח או מאזניים?'];
+function prog(){const all=TASKS.reduce((a,t)=>a+t.p.length,0),d=Object.keys(S).length;$('pg').textContent=`סומנו ${d} סעיפים מתוך ${all}`;$('pb').style.width=100*d/all+'%';}
+function render(){
+ $('fl').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.f===f));
+ $('list').innerHTML=TASKS.map((t,i)=>f&&t.lv!==f?'':`<article class="tk"><h2><span class="lv l${t.lv}">רמה ${LV[t.lv]}</span> ${i+1}. ${t.ti}</h2><div class="tx">${t.txt}</div>`+
+  t.p.map((p,j)=>{const id=i+'_'+j;return `<div class="pt ${S[id]?'dn':''}" id="p${id}"><p><b>${'אבגדה'[j]}.</b> ${p.t}</p><div class="nr">${p.ans!==undefined?`<input inputmode="decimal" aria-label="תשובה לסעיף ${'אבגדה'[j]}"><span class="un">${p.u}</span><button class="b main" data-c="${id}">בדיקה</button>`:'<span class="wr">כותבים את ההסבר במחברת, ואז משווים.</span>'}<button class="b" data-s="${id}">פתרון</button></div><div class="fb" hidden></div><div class="sol" hidden>${p.s}</div></div>`;}).join('')+
+  `<a class="lk" href="builder.html#${t.bl}">תרגיל דומה, צעד אחר צעד: ${BN[t.bl]} ←</a></article>`).join('');
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s,x=$('p'+id),q=get(id),s=x.querySelector('.sol');s.hidden=!s.hidden;if(q.ans===undefined&&!s.hidden){S[id]=1;save();x.classList.add('dn');prog();}});
+ document.querySelectorAll('[data-c]').forEach(b=>{const go=()=>{const id=b.dataset.c,x=$('p'+id),q=get(id),v=parse(x.querySelector('input').value),fb=x.querySelector('.fb');fb.hidden=false;
+   if(v===null){fb.className='fb no';fb.textContent='כתבו מספר.';return;}
+   if(Math.abs(v-q.ans)<=Math.abs(q.ans)*.04){fb.className='fb ok';fb.textContent='✔ נכון!';S[id]=1;save();x.classList.add('dn');prog();}else{fb.className='fb no';fb.textContent='עדיין לא. בדקו יחידות (קילוגרם, מטר, מטר לשנייה) ונסו שוב.';}};
+   b.onclick=go;$('p'+b.dataset.c).querySelector('input').onkeydown=e=>{if(e.key==='Enter')go();};});
+ prog();}
+const get=id=>{const [i,j]=id.split('_');return TASKS[i].p[j];};
+$('fl').querySelectorAll('button').forEach(b=>b.onclick=()=>{f=+b.dataset.f;render();});
+$('rs').onclick=()=>{S={};save();render();};
+render();
+</script>
+
+
+</body>
+</html>

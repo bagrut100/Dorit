@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותרים יחד: הפקת חשמל ומקורות אנרגיה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#0D9488}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.intro{margin:0 0 12px;color:#334155}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px;font-size:1.1rem}.task p{margin:6px 0 0}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tt b{color:var(--k)}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}.step.dn{border-color:#86efac}.step p{margin:0 0 10px;font-weight:500}.no{unicode-bidi:isolate}.step p .no{background:#e2e8f0;border-radius:8px;padding:2px 9px;font-size:.82rem;font-weight:700;margin-inline-end:6px}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:150px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 17px Heebo}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.fin{background:#dcfce7;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>פותרים יחד: צעד אחר צעד</h1><a href="index.html">← חזרה להפקת חשמל</a></header>
+<div class="wrap">
+ <p class="intro">בוחרים סוג תרגיל ופותרים אותו צעד אחר צעד. אחרי כל צעד נכון נפתח הצעד הבא. טעיתם? מקבלים הסבר ומנסים שוב. "תרגיל חדש" מחליף את המספרים.</p>
+ <div class="tabs" id="tabs"></div>
+ <div class="task"><div class="tt"><b id="ti"></b><button class="b" id="nw">תרגיל חדש ↻</button></div><p id="tx"></p></div>
+ <div id="st"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=x=>(+x.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}),E=s=>`<span class="eq">${s}</span>`,FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const KWH=E('kWh'),MJ=E('MJ'),CO2=E('CO₂'),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+/* צעד: c = בחירה (o תשובות, הראשונה נכונה, w הסבר לכל שגויה) ; n = מספר */
+const KINDS=[
+
+{n:'שרשרת המרות בתחנה',f(){
+ const DEF={'כימית':'אנרגיה כימית אגורה בחומרים כמו דלק.','חום':'אנרגיית חום יש לגוף חם, כמו קיטור.','תנועה':'אנרגיית תנועה יש לגוף שנע או מסתובב.','חשמלית':'אנרגיה חשמלית היא הזרם שיוצא מהגנרטור או מהלוח הסולארי.','גובה':'אנרגיית גובה יש לגוף שנמצא גבוה, כמו מים במאגר.','גרעינית':'אנרגיה גרעינית אגורה בגרעינים של אורניום.','קרינה':'אנרגיית קרינה היא אור, למשל אור השמש.'};
+ const ST=[
+  ['תחנת כוח פחמית',[['כימית','האנרגיה אגורה בפחם'],['חום','שורפים את הפחם ומרתיחים מים לקיטור'],['תנועה','הקיטור מסובב את הטורבינה'],['חשמלית','הגנרטור ממיר את הסיבוב לזרם']],0,1],
+  ['תחנת כוח בגז טבעי',[['כימית','האנרגיה אגורה בגז'],['חום','שורפים את הגז, והגזים החמים והקיטור דוחפים'],['תנועה','הטורבינה מסתובבת'],['חשמלית','הגנרטור מייצר זרם']],0,1],
+  ['תחנה גרעינית',[['גרעינית','האנרגיה אגורה בגרעיני האורניום'],['חום','הגרעינים מתבקעים ומשחררים חום שמרתיח מים'],['תנועה','הקיטור מסובב את הטורבינה'],['חשמלית','הגנרטור מייצר זרם']],0,1],
+  ['תחנה הידרואלקטרית',[['גובה','המים נמצאים במאגר גבוה'],['תנועה','המים זורמים למטה ומסובבים טורבינה'],['חשמלית','הגנרטור מייצר זרם']],1,1],
+  ['טורבינת רוח',[['תנועה','הרוח היא אוויר שנע'],['תנועה','הלהבים מסתובבים'],['חשמלית','הגנרטור בראש התורן מייצר זרם']],1,1],
+  ['לוח סולארי פוטו־וולטאי',[['קרינה','אור השמש פוגע בלוח'],['חשמלית','התאים בלוח ממירים את האור ישירות לזרם']],1,0],
+  ['תחנה תרמו־סולארית',[['קרינה','מראות מחזירות את אור השמש אל מגדל'],['חום','האור המרוכז מרתיח מים לקיטור'],['תנועה','הקיטור מסובב טורבינה'],['חשמלית','הגנרטור מייצר זרם']],1,1],
+  ['תחנה גאותרמית',[['חום','מים חמים וקיטור עולים מבטן האדמה'],['תנועה','הקיטור מסובב טורבינה'],['חשמלית','הגנרטור מייצר זרם']],1,1]];
+ const [nm,ch,ren,tur]=pick(ST),all=Object.keys(DEF);
+ const L={'כימית':'אנרגיה כימית','חום':'אנרגיית חום','תנועה':'אנרגיית תנועה','חשמלית':'אנרגיה חשמלית','גובה':'אנרגיית גובה','גרעינית':'אנרגיה גרעינית','קרינה':'אנרגיית קרינה (אור)'};
+ const opt=(c)=>{const others=sh(all.filter(x=>x!==c)).slice(0,2);return [c,...others];};
+ const s=[];
+ ch.forEach(([ty,d],j)=>{const o=opt(ty);s.push({q:j===0?`שלב 1: ${d}. איזו אנרגיה יש במקור?`:`שלב ${j+1}: ${d}. מה סוג האנרגיה עכשיו?`,o:o.map(x=>L[x]),w:o.map((x,k)=>k?DEF[x]+' זה לא מה שקורה כאן: '+d+'.':''),y:`${L[ty]}: ${d}.`});});
+ s.push({q:'כתבו את השרשרת כולה. כמה המרות (חצים) יש בה?',a:ch.length-1,u:'חצים',h:'סופרים את המעברים בין סוגי האנרגיה: מספר השלבים פחות 1.',y:ch.map(x=>L[x[0]]).join(' ← ')+'.'});
+ s.push({q:'האם המקור של התחנה מתחדש?',o:ren?['כן, מתחדש','לא, מתכלה']:['לא, מתכלה','כן, מתחדש'],w:['',ren?'הטבע ממלא את המקור הזה מחדש כל הזמן.':'המקור הזה מוגבל בכמות. מה שהשתמשנו בו לא חוזר.'],y:ren?'מתחדש: הטבע ממלא אותו מחדש.':'מתכלה: הכמות מוגבלת.'});
+ s.push({q:'האם יש בתחנה טורבינה?',o:tur?['כן','לא']:['לא','כן'],w:['',tur?'יש כאן שלב של אנרגיית תנועה: משהו מסתובב.':'אין כאן שום שלב של תנועה. האור הופך לחשמל ישירות.'],y:tur?'כן, הטורבינה היא השלב של אנרגיית התנועה.':'לא. זו התחנה היחידה בלי טורבינה.'});
+ return{t:`${nm}: עוקבים אחרי האנרגיה מהמקור ועד הרשת, שלב אחרי שלב.`,s};}},
+{n:'נצילות של תחנת כוח',f(){
+ const [nm,lo,hi]=pick([['פחמית',35,40],['בגז טבעי (מחזור משולב)',55,60],['ישנה בגז',40,45]]),eta=R(lo,hi),Ein=R(2,9)*1000,Eout=Ein*eta/100,Q=Ein-Eout;
+ return{t:`בתחנת כוח ${nm} שורפים דלק שיש בו ${E(Ein.toLocaleString('en-US')+' MJ')} של אנרגיה כימית. יוצאים ממנה ${E(F(Eout)+' MJ')} של אנרגיה חשמלית. (ערכים להמחשה)`,s:[
+ {q:'מה אומר חוק שימור האנרגיה על התחנה?',o:['אנרגיה בדלק = חשמל + חום לסביבה','אנרגיה בדלק = חשמל בלבד','חלק מהאנרגיה נעלם בדרך'],w:['','אז הנצילות הייתה 100%, ואין תחנה כזו.','אנרגיה לא נעלמת. היא הופכת לחום.'],y:'מה שלא הפך לחשמל הפך לחום.'},
+ {q:'באיזו נוסחה מחשבים נצילות?',o:['מועילה : כוללת · 100%','כוללת : מועילה · 100%','כוללת − מועילה'],w:['','כך יוצא מספר גדול מ-100%.','זה החום שעבר לסביבה, לא הנצילות.'],y:'האנרגיה המועילה כאן היא החשמל, והכוללת היא האנרגיה בדלק.'},
+ {q:'חשבו את הנצילות.',a:eta,u:'%',h:`${F(Eout)} חלקי ${F(Ein)}, כפול 100.`,y:E(`${F(Eout)} : ${F(Ein)} · 100% = ${eta}%`)},
+ {q:'כמה אנרגיה עברה לסביבה כחום?',a:Q,u:'MJ',h:'מה שנשאר: אנרגיה בדלק פחות החשמל.',y:E(`${F(Ein)} - ${F(Eout)} = ${F(Q)} MJ`)},
+ {q:'איזה אחוז מהאנרגיה של הדלק הפך לחום?',a:100-eta,u:'%',h:'100 פחות הנצילות.',y:E(`100% - ${eta}% = ${100-eta}%`)},
+ {q:'רוצים לקבל יותר חשמל מאותה כמות דלק. מה צריך?',o:['להגדיל את הנצילות','לשרוף את הדלק מהר יותר','לכבות את מערכת הקירור'],w:['','אותו דלק נותן אותה אנרגיה, גם אם שורפים מהר.','הקירור חיוני. בלעדיו התחנה מתחממת ונעצרת.'],y:'נצילות גבוהה יותר: פחות חום, יותר חשמל מכל קילוגרם דלק.'}]};}},
+{n:'לכמה בתים מספיק?',f(){
+ const src=pick([['טורבינת רוח','כשיש רוח','פועלת'],['שדה סולארי','ביום שמשי','פועל'],['תחנה קטנה בגז','בשעות העומס','פועלת']]),Pk=R(1,6)*500,h=pick([6,8,10,12]),c=pick([10,15,20,25]),day=Pk*h,N=day/c;
+ return{t:`${src[0]} בהספק ${E(F(Pk)+' kW')} ${src[2]} ${h} שעות ביום (${src[1]}). בית ממוצע צורך ${E(c+' kWh')} ביום. לכמה בתים מספיק החשמל?`,s:[
+ {q:'באיזו יחידה מודדים את האנרגיה שבית צורך?',o:['קילוואט־שעה (kWh)','קילוואט (kW)','וולט (V)'],w:['','קילוואט היא יחידת הספק: כמה מהר צורכים.','וולט היא יחידת מתח, לא אנרגיה.'],y:'אנרגיה מודדים בקילוואט־שעה.'},
+ {q:'באיזו נוסחה מחשבים את הייצור היומי?',o:[E('E = P · t'),E('E = P : t'),E('E = P + t')],w:['','חלוקה נותנת יחידה לא נכונה. ככל שעובדים יותר זמן, מייצרים יותר.','לא מחברים הספק וזמן.'],y:'הספק בקילוואט כפול זמן בשעות.'},
+ {q:'חשבו את הייצור היומי.',a:day,u:'kWh',h:`${F(Pk)} כפול ${h}.`,y:E(`E = ${F(Pk)} · ${h} = ${F(day)} kWh`)},
+ {q:'לכמה בתים זה מספיק?',a:N,u:'בתים',h:'ייצור יומי חלקי הצריכה של בית אחד.',y:E(`${F(day)} : ${c} = ${F(N)}`)+' בתים.'},
+ {q:'אם ההספק היה גדול פי 2 (באותן שעות), מספר הבתים היה…',o:['גדל פי 2','גדל פי 4','לא משתנה'],w:['','אין כאן ריבוע. הייצור ביחס ישר להספק.','יותר הספק נותן יותר אנרגיה.'],y:`פי 2: ${F(2*N)} בתים.`},
+ {q:`מה עושים בשעות ש${src[0]==='תחנה קטנה בגז'?'התחנה בתחזוקה':'אין ייצור'}?`,o:['מקבלים חשמל ממקורות אחרים או מאגירה','מכבים את כל הבתים','הבתים מייצרים חשמל בעצמם מכלום'],w:['','רשת החשמל מחברת הרבה תחנות, בדיוק בשביל זה.','אנרגיה לא נוצרת יש מאין.'],y:'רשת החשמל מחברת תחנות רבות, ויש גם אגירה: סוללות ותחנת שאיבה.'}]};}},
+{n:'חיסכון בנורות',f(){
+ const Po=pick([40,60,75,100]),Pl=pick([5,6,8,10,12]),h=R(3,8),d=30,pr=0.6,ko=Po/1000,kl=Pl/1000,Do=ko*h,Dl=kl*h,Sv=(Do-Dl)*d;
+ return{t:`נורת להט ישנה בהספק ${E(Po+' W')} דולקת ${h} שעות ביום. מחליפים אותה בנורת LED של ${E(Pl+' W')} שנותנת אותו אור. כמה חוסכים ב-${d} ימים? (מחיר לדוגמה: ${E('0.6')} שקל לקילוואט־שעה)`,s:[
+ {q:`המירו את ההספק של הנורה הישנה לקילוואט.`,a:ko,u:'kW',h:'מחלקים ב-1,000.',y:E(`${Po} W = ${F(ko)} kW`)},
+ {q:'כמה קילוואט־שעה צורכת הנורה הישנה ביום?',a:Do,u:'kWh',h:`${F(ko)} כפול ${h} שעות.`,y:E(`${F(ko)} · ${h} = ${F(Do)} kWh`)},
+ {q:'כמה קילוואט־שעה צורכת נורת ה-LED ביום?',a:Dl,u:'kWh',h:`${F(kl)} כפול ${h}.`,y:E(`${F(kl)} · ${h} = ${F(Dl)} kWh`)},
+ {q:`כמה קילוואט־שעה חוסכים ב-${d} ימים?`,a:Sv,u:'kWh',h:'ההפרש ביום, כפול מספר הימים.',y:E(`(${F(Do)} - ${F(Dl)}) · ${d} = ${F(Sv)} kWh`)},
+ {q:'כמה שקלים חוסכים?',a:Sv*pr,u:'₪',h:'קילוואט־שעה כפול המחיר.',y:E(`${F(Sv)} · 0.6 ≈ ${F(+(Sv*pr).toFixed(2))}`)+' שקלים.'},
+ {q:'לאן הלכה רוב האנרגיה בנורה הישנה?',o:['לחום','לאור','היא נעלמה'],w:['','אז היא לא הייתה צורכת הרבה יותר מ-LED עם אותו אור.','אנרגיה לא נעלמת.'],y:'נורת להט ממירה רק כ-5%–10% לאור, והשאר לחום.'}]};}},
+{n:'פליטת פחמן דו־חמצני',f(){
+ const E0=R(6,14)*50,sp=pick([20,25,30,40,50]),gas=0.5,coal=1,Ec=E0*coal,Eg=E0*gas,Es=E0*(100-sp)/100*gas;
+ return{t:`משפחה צורכת ${E(E0+' kWh')} בחודש. להמחשה: תחנת פחם פולטת ${E('1 kg')} של ${CO2} לכל קילוואט־שעה, תחנת גז ${E('0.5 kg')}, ולוחות סולאריים כמעט ${E('0 kg')} בזמן הייצור.`,s:[
+ {q:'מאיזו תחנה הפליטה קטנה יותר לכל קילוואט־שעה?',o:['גז','פחם','אותה פליטה'],w:['','לפי הנתונים פחם פולט פי 2.','הנתונים שונים: 1 מול 0.5.'],y:'גז: חצי מהפחם.'},
+ {q:'כמה '+CO2+' נפלט בחודש אם כל החשמל מתחנת פחם?',a:Ec,u:'kg',h:'קילוואט־שעה כפול 1.',y:E(`${E0} · 1 = ${Ec} kg`)},
+ {q:'וכמה, אם כל החשמל מתחנת גז?',a:Eg,u:'kg',h:'קילוואט־שעה כפול 0.5.',y:E(`${E0} · 0.5 = ${F(Eg)} kg`)},
+ {q:`המשפחה שמה לוחות על הגג, והם נותנים ${sp}% מהחשמל. השאר מגז. כמה ${CO2} נפלט עכשיו?`,a:Es,u:'kg',h:`רק ${100-sp}% מהחשמל מגיעים מגז.`,y:E(`${E0} · ${(100-sp)/100} · 0.5 = ${F(Es)} kg`)},
+ {q:'כמה '+CO2+' חסכו הלוחות בחודש (לעומת גז בלבד)?',a:Eg-Es,u:'kg',h:'מגז בלבד פחות עם לוחות.',y:E(`${F(Eg)} - ${F(Es)} = ${F(Eg-Es)} kg`)},
+ {q:'למה '+CO2+' באוויר מזיק?',o:['הוא כולא חום ומגביר את ההתחממות הגלובלית','הוא הורס את הגנרטורים','הוא מקרר את כדור הארץ'],w:['','הגנרטורים לא מושפעים ממנו.','להפך: הוא מחמם.'],y:'פחמן דו־חמצני מגביר את אפקט החממה.'}]};}}
+
+];
+let k=0,T,i;
+const h=location.hash.match(/^#(\d)$/);if(h&&KINDS[h[1]])k=+h[1];
+$('tabs').innerHTML=KINDS.map((x,j)=>`<button data-k="${j}">${x.n}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fresh();});
+$('nw').onclick=fresh;
+function parse(s){s=String(s).trim().replace(/\s/g,'');s=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');s=s.replace('−','-');if(!s)return null;const n=Number(s);return isNaN(n)?null:n;}
+function fresh(){T=KINDS[k].f();i=0;$('st').innerHTML='';$('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('ti').textContent=KINDS[k].n;$('tx').innerHTML=T.t;step();}
+function step(){
+  if(i>=T.s.length){$('st').insertAdjacentHTML('beforeend','<div class="fin"><b>פתרתם את כל התרגיל! 🎉</b> <button class="b main" id="again">עוד תרגיל כזה</button></div>');$('again').onclick=()=>{fresh();$('tabs').scrollIntoView();};return;}
+  const s=T.s[i],d=document.createElement('div');d.className='step';
+  d.innerHTML=`<p><span class="no">צעד ${i+1} מתוך ${T.s.length}</span> ${s.q}</p>`+(s.o?'<div class="os"></div>':`<div class="nr"><input inputmode="decimal" aria-label="תשובה"><span class="eq">${s.u}</span><button class="b main">בדיקה</button><button class="b hb">רמז</button></div>`)+'<div class="fb" hidden></div>';
+  $('st').appendChild(d);const fb=d.querySelector('.fb'),say=(ok,t)=>{fb.hidden=false;fb.className='fb '+(ok?'ok':'no');fb.innerHTML=t;};
+  const done=()=>{d.classList.add('dn');say(1,'<b>נכון.</b> '+s.y);d.querySelectorAll('button,input').forEach(x=>x.disabled=true);i++;step();d.nextElementSibling&&d.nextElementSibling.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  if(s.o){const ord=s.o.map((_,j)=>j).sort(()=>Math.random()-.5),os=d.querySelector('.os');ord.forEach(j=>{const b=document.createElement('button');b.innerHTML=s.o[j];b.dataset.j=j;b.onclick=()=>{if(j===0){b.classList.add('ok');done();}else{b.classList.add('no');say(0,s.w[j]||'נסו שוב.');}};os.appendChild(b);});}
+  else{const inp=d.querySelector('input'),ck=()=>{const v=parse(inp.value);if(v===null)return say(0,'כתבו מספר.');if(Math.abs(v-s.a)<=Math.abs(s.a)*.04)done();else{const r=v/s.a,l=Math.log10(Math.abs(r));say(0,v&&Math.abs(l-Math.round(l))<.01?'הספרות נכונות, אבל האפסים או הנקודה לא במקום. '+s.h:'עדיין לא. '+s.h);}};
+    d.querySelector('.main').onclick=ck;d.querySelector('.hb').onclick=()=>say(0,s.h);inp.onkeydown=e=>{if(e.key==='Enter')ck();};if(i)inp.focus({preventScroll:true});}
+}
+fresh();
+</script>
+
+
+
+</body>
+</html>

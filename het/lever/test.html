@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן בזמן: המנוף והמישור המשופע</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#5b6478;--line:#e3e6ee;--acc:#CA8A04;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;font-weight:800}
+#clock{font:800 22px Heebo;direction:ltr;background:#2f3950;border-radius:10px;padding:4px 14px;min-width:96px;text-align:center}
+#clock.low{background:#b91c1c;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.big{font-size:18px;line-height:1.6}
+ul.rules{line-height:1.8;padding-inline-start:20px}
+button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}
+button.b.warn{background:var(--acc);border-color:var(--acc);color:#fff}
+button.b:disabled{opacity:.4;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.strip button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font:700 14px Heebo;cursor:pointer}
+.strip button.done{background:#e0e7ff;border-color:#a5b4fc}
+.strip button.cur{outline:3px solid var(--acc)}
+.qn{color:var(--mute);font-size:14px;margin-bottom:6px}
+.qt{font-size:18px;line-height:1.6;margin:0 0 12px;font-weight:500}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;line-height:1.5}
+.opt:hover{background:#f8fafc}
+.opt input{margin-top:5px}
+.opt.sel{border-color:#6366f1;background:#eef2ff}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+.hide{display:none!important}
+.score{font-size:42px;font-weight:800;text-align:center;margin:6px 0}
+.sub{text-align:center;color:var(--mute)}
+.res{border-right:5px solid var(--line)}
+.res.ok{border-right-color:var(--ok)}
+.res.no{border-right-color:var(--bad)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-inline-start:6px}
+.tag.trap{background:#fef3c7;color:#92400e}
+.tag.ok{background:#dcfce7;color:var(--ok)}
+.tag.no{background:#fee2e2;color:var(--bad)}
+.ans{margin:6px 0;line-height:1.55}
+.exp{background:#f6f7fb;border-radius:10px;padding:10px 12px;line-height:1.6;margin-top:8px}
+.confirm{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;margin-top:12px}
+svg{display:block;margin:6px auto 12px;max-width:100%}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.parts button{font:inherit;text-align:right;padding:12px 14px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
+.parts button:hover{border-color:#2563eb;background:#eff6ff}
+.parts button b{display:block;font-size:1.05em}.parts button span{font-size:.9em;color:#475569}
+.parts button.full{border-color:#2563eb;background:#eff6ff}
+.ptab{width:100%;border-collapse:collapse;margin-top:10px}.ptab td{padding:4px 8px;border-bottom:1px solid #e2e8f0}
+svg.gr{margin:8px auto 12px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px}
+svg.gr text{direction:ltr;unicode-bidi:isolate;font:500 12px Heebo,sans-serif;fill:#5b6478}
+svg.gr .gl{font-weight:700;fill:#1d2433}svg.gr .gn{font-weight:800;font-size:14px}
+svg.gr .ga{stroke:#1d2433;stroke-width:1.4}svg.gr .gah{fill:#1d2433}svg.gr .gg{stroke:#e5e7eb;stroke-width:1}
+.gx{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.gx figure{margin:0;text-align:center}.gx figcaption{font-weight:700;font-size:14px}.gx svg.gr{margin:2px auto}
+table.dt{border-collapse:collapse;margin:10px auto 14px;direction:ltr;font-size:15px}
+table.dt th,table.dt td{border:1px solid #cbd5e1;padding:5px 12px;text-align:center}
+table.dt th{background:#f1f5f9;white-space:nowrap}
+</style>
+<style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}</style>
+</head>
+<body>
+<header>
+  <h1>בודקים: מבחן בזמן במנוף ומישור משופע</h1>
+  <div id="clock">--:--</div>
+  <a href="index.html">← חזרה להמנוף והמישור המשופע</a>
+</header>
+<div class="wrap">
+
+<!-- start -->
+<div id="start" class="card">
+  <h2 style="margin-top:0">לפני שמתחילים</h2>
+  <ul class="rules">
+    <li>כל השאלות אמריקאיות, ולכל אחת תשובה נכונה אחת.</li>
+    <li>הזמן מוגבל (בערך דקה וחצי לשאלה). כשהזמן נגמר, המבחן נשלח אוטומטית.</li>
+    <li>הרבה שאלות הן <b>שאלות מלכודת</b>: יש בהן תשובה שנראית נכונה ממבט ראשון, אבל היא לא. קראו כל מילה.</li>
+    <li>אפשר לדלג ולחזור לשאלה דרך המספרים שבראש העמוד.</li>
+    <li><span class="eq">g = 10 N/kg</span>. אם לא כתוב אחרת, אין חיכוך ומשקל המוט זניח. מותר מחשבון.</li>
+    <li>בסוף תקבלו ציון לכל חלק והסבר לכל שאלה.</li>
+  </ul>
+  <h3 style="margin:14px 0 8px">בחרו מה לבדוק:</h3>
+  <div class="parts" id="parts"></div>
+</div>
+
+<!-- test -->
+<div id="test" class="hide">
+  <div class="strip" id="strip"></div>
+  <div class="card" id="qbox"></div>
+  <div class="btns">
+    <div style="display:flex;gap:8px"><button class="b" id="prev">→ הקודמת</button><button class="b main" id="next">הבאה ←</button></div>
+    <button class="b warn" id="finish">סיום והגשה</button>
+  </div>
+  <div id="conf" class="confirm hide">
+    <div id="confTxt" style="margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px"><button class="b warn" id="yes">כן, להגיש</button><button class="b" id="no">חזרה למבחן</button></div>
+  </div>
+</div>
+
+<!-- results -->
+<div id="result" class="hide">
+  <div class="card">
+    <div class="score" id="score"></div>
+    <div class="sub" id="scoreSub"></div>
+    <div class="btns" style="justify-content:center;margin-top:12px"><button class="b main" onclick="location.reload()">בחירת מבחן חדש</button></div>
+  </div>
+  <div id="review"></div>
+</div>
+</div>
+
+
+<script>
+'use strict';
+const MINQ=new URLSearchParams(location.search).get('min');
+/* ===== עזרים: גרפים וטבלאות ===== */
+function G(o){return PhysGraph.g(o,{"t": "s", "x": "m", "y": "m", "h": "m", "Δx": "m", "v": "m/s", "vᵧ": "m/s", "v_y": "m/s", "a": "m/s²", "F": "N", "ΣF": "N", "f_s": "N", "f": "N", "N": "N", "p": "kg·m/s", "P": "W", "T²": "s²", "ω": "rad/s", "ω²": "rad²/s²", "v²": "m²/s²", "r³": "m³", "g": "m/s²", "g*": "m/s²", "L": "m", "r": "m", "R": "m", "E": "J", "Eₖ": "J", "E_k": "J", "E_p": "J", "U": "J", "W": "J", "m": "kg", "ΔL": "m", "f²": "Hz²", "1/f²": "s²", "θ": "°", "α": "°"});}
+function M(gs){return '<div class="gx">'+gs.map((g,i)=>`<figure><figcaption>גרף ${i+1}</figcaption>${G(Object.assign({w:150,h:104,mini:1},g))}</figure>`).join('')+'</div>';}
+function TB(rows){return '<table class="dt">'+rows.map(r=>'<tr>'+r.map((c,j)=>j?`<td>${String(c).replace(/^-/,'−')}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table>';}
+const QS=[
+/* ===== A: חלקי המנוף וכלל שיווי המשקל ===== */
+{p:'A',t:'סביב איזו נקודה מסתובב מנוף?',o:['סביב המשא','סביב נקודת המשען','סביב הקצה הארוך','סביב אמצע המוט תמיד'],c:1,e:'המנוף מסתובב סביב נקודת המשען. היא לא חייבת להיות באמצע המוט.'},
+{p:'A',t:'מהי הזרוע של כוח במנוף?',o:['אורך המוט כולו','המרחק מקצה המוט עד הכוח','המרחק מנקודת המשען עד המקום שבו פועל הכוח','גודל הכוח בניוטון'],c:2,trap:1,e:'את הזרוע מודדים תמיד מנקודת המשען, לא מקצה המוט.'},
+{p:'A',t:'מהו כלל שיווי המשקל של המנוף?',o:['<span class="eq">F<sub>1</sub> + d<sub>1</sub> = F<sub>2</sub> + d<sub>2</sub></span>','<span class="eq">F<sub>1</sub> = F<sub>2</sub></span>','<span class="eq">F<sub>1</sub> · d<sub>2</sub> = F<sub>2</sub> · d<sub>1</sub></span>','<span class="eq">F<sub>1</sub> · d<sub>1</sub> = F<sub>2</sub> · d<sub>2</sub></span>'],c:3,trap:1,e:'כל כוח מוכפל בזרוע <b>שלו</b>. בתשובה השלישית הזרועות הוחלפו.'},
+{p:'A',t:'בצד אחד של מנוף 30 ניוטון במרחק 2 מטר. איזה כוח צריך במרחק 3 מטר בצד השני כדי לאזן?',o:['<span class="eq">45 N</span>','<span class="eq">20 N</span>','<span class="eq">30 N</span>','<span class="eq">60 N</span>'],c:1,e:'<span class="eq">30 · 2 = 60 N·m</span>, ולכן <span class="eq">F = 60 : 3 = 20 N</span>. זרוע ארוכה יותר, כוח קטן יותר.'},
+{p:'A',t:'מה המשקל של אבן שמסתה 40 קילוגרם?',o:['<span class="eq">40 N</span>','<span class="eq">4 N</span>','<span class="eq">400 N</span>','<span class="eq">4,000 N</span>'],c:2,e:'<span class="eq">W = m · g = 40 · 10 = 400 N</span>.'},
+{p:'A',t:'בצד שמאל <span class="eq">60 N</span> במרחק <span class="eq">1 m</span>. בצד ימין <span class="eq">25 N</span> במרחק <span class="eq">2 m</span>. מה יקרה?',o:['המנוף מאוזן','הצד השמאלי יירד','הצד הימני יירד','אי אפשר לדעת'],c:1,trap:1,e:'שמאל: <span class="eq">60 N·m</span>. ימין: <span class="eq">50 N·m</span>. המכפלה בשמאל גדולה יותר, ולכן השמאל יורד, למרות שהזרוע שלו קצרה.'},
+{p:'A',t:'אבא (<span class="eq">900 N</span>) יושב <span class="eq">0.8 m</span> ממרכז הנדנדה. באיזה מרחק צריכה לשבת בתו (<span class="eq">300 N</span>)?',o:['<span class="eq">2.4 m</span>','<span class="eq">0.27 m</span>','<span class="eq">1.2 m</span>','<span class="eq">3 m</span>'],c:0,e:'<span class="eq">900 · 0.8 = 720 N·m</span>. <span class="eq">d = 720 : 300 = 2.4 m</span>.'},
+{p:'A',t:'ילד כבד וילד קל על נדנדה. איך הם יתאזנו?',o:['הכבד יושב רחוק יותר מהמרכז','שניהם באותו מרחק','אי אפשר לאזן','הכבד יושב קרוב יותר למרכז'],c:3,trap:1,e:'לכוח הגדול זרוע קצרה, לכוח הקטן זרוע ארוכה. כך המכפלות שוות.'},
+{p:'A',t:'מנוף מאוזן. מזיזים את אחת המשקולות רחוק יותר מנקודת המשען. מה קורה?',o:['הצד שלה יורד','הצד שלה עולה','כלום, המשקל לא השתנה','המשקולת נעשית קלה יותר'],c:0,e:'המשקל זהה, אבל הזרוע גדלה. המכפלה בצד הזה גדלה, והוא יורד.'},
+/* ===== B: מנופים ביום־יום, כוח ודרך ===== */
+{p:'B',t:'איפה נקודת המשען במספריים?',o:['בקצות הלהבים','בידיות','בבורג שמחבר את החלקים','בנייר'],c:2,e:'שני החלקים מסתובבים סביב הבורג.'},
+{p:'B',t:'איפה נקודת המשען במריצה?',o:['בגלגל','בידיות','במשא','באמצע הארגז'],c:0,e:'המריצה מסתובבת סביב ציר הגלגל. המשא באמצע והידיים בקצה.'},
+{p:'B',t:'למה חותכים קרטון עבה עמוק בתוך המספריים, קרוב לבורג?',o:['שם הלהבים חדים יותר','כך זרוע המשא קצרה ומספיק כוח קטן ביד','כדי שהקרטון לא ייפול','אין לזה השפעה'],c:1,e:'<span class="eq">F<sub>1</sub> · d<sub>1</sub> = F<sub>2</sub> · d<sub>2</sub></span>: כשזרוע המשא קטנה, הכוח ביד קטן.'},
+{p:'B',t:'באיזה מקום בדלת הכי קל לדחוף כדי לפתוח אותה?',o:['ליד הצירים','באמצע הדלת','ליד הידית, רחוק מהצירים','אין הבדל'],c:2,trap:1,e:'הצירים הם נקודת המשען. ליד הידית הזרוע הכי ארוכה, ולכן הכוח הדרוש הכי קטן.'},
+{p:'B',t:'במאזני כפות מאוזנים, מה נכון?',o:['המשקלים בשתי הכפות שווים','הכפה הימנית כבדה יותר','המשקלים שונים והזרועות שונות','אין קשר למשקלים'],c:0,e:'במאזני כפות הזרועות שוות, ולכן איזון אומר משקלים שווים.'},
+{p:'B',t:'במנוף, זרוע הכוח ארוכה פי 5 מזרוע המשא. מה נכון?',o:['הכוח קטן פי 5, והיד זזה מרחק גדול פי 5','הכוח קטן פי 5, והיד זזה אותו מרחק','הכוח גדול פי 5','העבודה קטנה פי 5'],c:0,trap:1,e:'מרוויחים בכוח ומשלמים בדרך. העבודה לא קטנה.'},
+{p:'B',t:'בלום, אבן של <span class="eq">600 N</span> נמצאת <span class="eq">0.2 m</span> מנקודת המשען, והיד <span class="eq">1.2 m</span> ממנה. מה הכוח ביד?',o:['<span class="eq">3,600 N</span>','<span class="eq">100 N</span>','<span class="eq">120 N</span>','<span class="eq">500 N</span>'],c:1,e:'<span class="eq">600 · 0.2 = 120 N·m</span>. <span class="eq">F = 120 : 1.2 = 100 N</span>.'},
+{p:'B',t:'במריצה המשא <span class="eq">400 N</span> נמצא <span class="eq">0.4 m</span> מהגלגל, והידיים <span class="eq">1.6 m</span> מהגלגל. באיזה כוח מרימים?',o:['<span class="eq">1,600 N</span>','<span class="eq">400 N</span>','<span class="eq">160 N</span>','<span class="eq">100 N</span>'],c:3,trap:1,e:'המשא והידיים באותו צד של הגלגל, אבל הכלל אותו כלל: <span class="eq">400 · 0.4 = 160 N·m</span>, <span class="eq">F = 160 : 1.6 = 100 N</span>. 160 היא המכפלה, לא הכוח.'},
+{p:'B',t:'באיזה כלי "משלמים" בכוח כדי להרוויח דרך?',o:['לום','מריצה','פינצטה','פותחן בקבוקים'],c:2,e:'בפינצטה הכוח באמצע, קרוב לנקודת המשען, והקצוות זזים יותר מהאצבעות.'},
+{p:'B',t:'משא עלה <span class="eq">3 cm</span> כשהיד ירדה <span class="eq">15 cm</span>. פי כמה קטן הכוח ביד מהמשא (בלי חיכוך)?',o:['פי 3','פי 5','פי 15','פי 45'],c:1,e:'היד זזה פי <span class="eq">15 : 3 = 5</span> יותר, ולכן הכוח קטן פי 5.'},
+/* ===== C: המישור המשופע ===== */
+{p:'C',t:'מה היתרון של מישור משופע?',o:['המשא נעשה קל יותר','הדרך קצרה יותר','צריך כוח קטן מהמשקל','לא צריך כוח בכלל'],c:2,e:'הכוח קטן מהמשקל, אבל הדרך ארוכה יותר.'},
+{p:'C',t:'ארגז של <span class="eq">300 N</span>, גובה <span class="eq">1 m</span>, רמפה <span class="eq">3 m</span>, בלי חיכוך. מה הכוח?',o:['<span class="eq">100 N</span>','<span class="eq">900 N</span>','<span class="eq">300 N</span>','<span class="eq">3 N</span>'],c:0,e:'<span class="eq">F = W · h : L = 300 · 1 : 3 = 100 N</span>.'},
+{p:'C',t:'שתי רמפות לאותו גובה: אחת באורך <span class="eq">2 m</span> ואחת באורך <span class="eq">6 m</span>. באיזו צריך כוח קטן יותר?',o:['בקצרה','באותו כוח','תלוי במסה','בארוכה'],c:3,e:'<span class="eq">F = W · h : L</span>: ככל ש-L גדול יותר, הכוח קטן יותר.'},
+{p:'C',t:'ארגז שמסתו <span class="eq">50 kg</span> מעלים לגובה <span class="eq">1.2 m</span> ברמפה של <span class="eq">4 m</span>. מה הכוח?',o:['<span class="eq">15 N</span>','<span class="eq">150 N</span>','<span class="eq">1,500 N</span>','<span class="eq">167 N</span>'],c:1,trap:1,e:'קודם משקל: <span class="eq">50 · 10 = 500 N</span>. <span class="eq">F = 500 · 1.2 : 4 = 150 N</span>. מי ששכח להכפיל ב-10 קיבל 15.'},
+{p:'C',t:'מכפילים את אורך הרמפה ומשאירים את הגובה. מה קורה?',o:['הכוח קטן פי 2, והדרך גדלה פי 2','הכוח קטן פי 4','הכוח גדל פי 2','שום דבר לא משתנה'],c:0,e:'הכוח ביחס הפוך לאורך. העבודה <span class="eq">F · L</span> נשארת זהה.'},
+{p:'C',t:'ברמפה בלי חיכוך דוחפים <span class="eq">200 N</span> לאורך <span class="eq">3 m</span>. כמה עבודה היה צריך כדי להרים את אותו ארגז ישר למעלה?',o:['פחות מ-600 ג\'אול','יותר מ-600 ג\'אול','<span class="eq">600 J</span>','<span class="eq">200 J</span>'],c:2,trap:1,e:'בלי חיכוך העבודה שווה: <span class="eq">F · L = 200 · 3 = 600 J = W · h</span>. הרמפה חוסכת כוח, לא עבודה.'},
+{p:'C',t:'מה אורך הרמפה הקצרה ביותר להעלאת כיסא גלגלים של <span class="eq">900 N</span> לגובה <span class="eq">0.5 m</span>, אם אפשר לדחוף לכל היותר <span class="eq">75 N</span>?',o:['<span class="eq">6 m</span>','<span class="eq">1.5 m</span>','<span class="eq">60 m</span>','<span class="eq">0.6 m</span>'],c:0,e:'<span class="eq">L = W · h : F = 900 · 0.5 : 75 = 6 m</span>.'},
+{p:'C',t:'למה כבישים בהרים בנויים מתפתלים?',o:['כדי לקצר את הדרך','כך הכביש מתון, וצריך כוח קטן יותר לעלות','כדי שהנוף יהיה יפה','כי אסור לבנות כביש ישר'],c:1,e:'כביש ארוך לאותו גובה הוא מישור משופע מתון. המחיר: דרך ארוכה יותר.'},
+{p:'C',t:'איזה מהכלים הבאים הוא מישור משופע שמלופף סביב מוט?',o:['מספריים','בורג','מריצה','נדנדה'],c:1,e:'החריץ של הבורג הוא מישור משופע ארוך שמלופף סביב המוט.'},
+];
+const PARTS={A:'חלק א: חלקי המנוף וכלל שיווי המשקל',B:'חלק ב: מנופים ביום־יום, כוח ודרך',C:'חלק ג: המישור המשופע'};
+const rnd=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=id=>document.getElementById(id);
+let N=0,MIN=0,items=[],cur=0,timer=null,left=0,done=false;
+function minsFor(n){return MINQ?+MINQ:Math.max(5,Math.round(n*1.5));}
+$('parts').innerHTML=Object.keys(PARTS).map(p=>{const n=QS.filter(q=>q.p===p).length;return `<button data-p="${p}"><b>${PARTS[p]}</b><span>${n} שאלות · ${minsFor(n)} דקות</span></button>`;}).join('')+
+  `<button class="full" data-p="ALL"><b>מבחן מלא (כל החומר)</b><span>${QS.length} שאלות · ${minsFor(QS.length)} דקות</span></button>`;
+$('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>begin(b.dataset.p));
+function clock(){const m=Math.floor(left/60),s=left%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('clock').classList.toggle('low',left<=120&&!done);}
+function begin(p){
+  const pool=QS.filter(q=>p==='ALL'||q.p===p);
+  items=rnd(pool.slice()).map(q=>({q,perm:rnd([...q.o.keys()]),ans:-1}));
+  N=items.length;MIN=minsFor(N);left=MIN*60;
+  $('start').classList.add('hide');$('test').classList.remove('hide');clock();render();
+  timer=setInterval(()=>{left--;clock();if(left<=0){clearInterval(timer);submit(true);}},1000);
+}
+function render(){
+  $('strip').innerHTML=items.map((it,i)=>`<button class="${it.ans>=0?'done':''} ${i===cur?'cur':''}" data-i="${i}">${i+1}</button>`).join('');
+  $('strip').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();});
+  const it=items[cur];
+  $('qbox').innerHTML=`<div class="qn">שאלה ${cur+1} מתוך ${N}</div><p class="qt">${it.q.t}</p>`+
+    it.perm.map((oi,j)=>`<label class="opt ${it.ans===oi?'sel':''}"><input type="radio" name="o" value="${oi}" ${it.ans===oi?'checked':''}><span>${'אבגד'[j]}. ${it.q.o[oi]}</span></label>`).join('');
+  $('qbox').querySelectorAll('input').forEach(r=>r.onchange=()=>{it.ans=+r.value;render();});
+  $('prev').disabled=cur===0;$('next').disabled=cur===N-1;$('conf').classList.add('hide');
+}
+$('prev').onclick=()=>{if(cur>0){cur--;render();}};
+$('next').onclick=()=>{if(cur<N-1){cur++;render();}};
+$('finish').onclick=()=>{const un=items.filter(i=>i.ans<0).length;
+  $('confTxt').textContent=un?`נשארו ${un} שאלות בלי תשובה. להגיש בכל זאת?`:'עניתם על כל השאלות. להגיש?';$('conf').classList.remove('hide');};
+$('no').onclick=()=>$('conf').classList.add('hide');
+$('yes').onclick=()=>submit(false);
+function submit(auto){
+  if(done)return;done=true;clearInterval(timer);clock();
+  $('test').classList.add('hide');$('result').classList.remove('hide');
+  const good=items.filter(i=>i.ans===i.q.c).length;const used=MIN*60-left;
+  $('score').textContent=Math.round(100*good/N);
+  try{const R=JSON.parse(localStorage.getItem('phys-tests')||'{}'),pt={};items.forEach(i=>{const n=(typeof PARTS!=='undefined'&&PARTS[i.q.p])||String(i.q.p||'');pt[n]=pt[n]||[0,0];pt[n][1]++;if(i.ans===i.q.c)pt[n][0]++;});R[location.pathname.split('/').slice(-2).join('/').replace(/\.html$/,'')]={s:Math.round(100*good/N),g:good,n:N,t:Date.now(),p:pt};localStorage.setItem('phys-tests',JSON.stringify(R));}catch(e){} /* saved for progress.html */
+  const ps=[...new Set(items.map(i=>i.q.p))];
+  const tab=ps.length>1?'<table class="ptab">'+ps.map(p=>{const g=items.filter(i=>i.q.p===p);const k=g.filter(i=>i.ans===i.q.c).length;return `<tr><td>${PARTS[p]}</td><td><b>${k}/${g.length}</b></td></tr>`;}).join('')+'</table>':'';
+  $('scoreSub').innerHTML=`${good} תשובות נכונות מתוך ${N} · זמן: ${Math.floor(used/60)}:${String(used%60).padStart(2,'0')} דקות`+(auto?'<br><b>הזמן נגמר, המבחן נשלח אוטומטית.</b>':'')+tab;
+  $('review').innerHTML=items.map((it,i)=>{const ok=it.ans===it.q.c;
+    return `<div class="card res ${ok?'ok':'no'}"><div class="qn">שאלה ${i+1}<span class="tag ${ok?'ok':'no'}">${ok?'נכון':(it.ans<0?'לא נענתה':'לא נכון')}</span>${it.q.trap?'<span class="tag trap">🪤 מלכודת</span>':''}</div>
+    <p class="qt">${it.q.t}</p>
+    ${it.ans>=0&&!ok?`<div class="ans">✘ התשובה שלך: ${it.q.o[it.ans]}</div>`:''}
+    <div class="ans">✔ התשובה הנכונה: <b>${it.q.o[it.q.c]}</b></div>
+    <div class="exp">${it.q.e}</div></div>`;}).join('');
+  window.scrollTo(0,0);
+}
+</script>
+
+
+</body>
+</html>

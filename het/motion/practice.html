@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לבד: תרגול עצמי בתנועה ומהירות</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#5b6478;--line:#e3e6ee;--acc:#65A30D;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;line-height:1.65;margin-bottom:12px}
+.bar{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:5px 12px;font:700 .85rem Heebo;cursor:pointer}
+.chips button.on{background:#1d2433;color:#fff;border-color:#1d2433}
+h2.topic{font-size:19px;margin:22px 4px 8px;border-right:5px solid var(--acc);padding-right:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.card.solved{border-color:#86efac;box-shadow:inset 4px 0 0 var(--ok)}
+.head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.num{background:var(--acc);color:#fff;border-radius:8px;padding:0 9px;font-weight:800}
+.lv{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.lv1{background:#dcfce7;color:#166534}.lv2{background:#dbeafe;color:#1e40af}.lv3{background:#fce7f3;color:#9d174d}
+.txt{line-height:1.7;margin:4px 0 10px}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ansrow input{direction:ltr;width:150px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:600 16px Heebo}
+.unit{font-weight:700;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font:inherit;font-weight:700;cursor:pointer}
+button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;line-height:1.55}
+.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}
+.hint{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;margin-top:8px;line-height:1.6}
+.sol{background:#f6f7fb;border-radius:10px;padding:10px 14px;margin-top:8px;line-height:1.75}
+.hide{display:none!important}
+.help{font-size:13px;color:var(--mute)}
+svg.gr{display:block;max-width:100%;margin:8px auto 12px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px}
+svg.gr text{direction:ltr;unicode-bidi:isolate;font:500 12px Heebo,sans-serif;fill:#5b6478}
+svg.gr .gl{font-weight:700;fill:#1d2433}svg.gr .gn{font-weight:800;font-size:14px}
+svg.gr .ga{stroke:#1d2433;stroke-width:1.4}svg.gr .gah{fill:#1d2433}svg.gr .gg{stroke:#e5e7eb;stroke-width:1}
+.gx{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.gx figure{margin:0;text-align:center}.gx figcaption{font-weight:700;font-size:14px}.gx svg.gr{margin:2px auto}
+table.dt{border-collapse:collapse;margin:10px auto 14px;direction:ltr;font-size:15px}
+table.dt th,table.dt td{border:1px solid #cbd5e1;padding:5px 12px;text-align:center}
+table.dt th{background:#f1f5f9;white-space:nowrap}
+</style>
+<style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}</style>
+</head>
+<body>
+<header>
+  <h1>לבד: תרגול עצמי בתנועה ומהירות</h1>
+  <a href="index.html">← חזרה לתנועה ומהירות</a>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <b>איך עובדים:</b> פותרים במחברת, מקלידים את התוצאה הסופית ולוחצים "בדיקה". נתקעתם? קודם רמז, ורק אחר כך הפתרון המלא.
+    רמות: <span class="lv lv1">בסיסי</span> <span class="lv lv2">רגיל</span> <span class="lv lv3">אתגר</span>.
+    <div class="help">שימו לב ליחידות: מטר ושנייה עם <span class="eq">m/s</span>, קילומטר ושעה עם <span class="eq">km/h</span>, ו-<span class="eq">1 m/s = 3.6 km/h</span>. אם לא כתוב אחרת, המהירות קבועה. מותר עיגול: סטייה של עד 4% מתקבלת.</div>
+    <div style="margin-top:8px"><b id="prog"></b><div class="bar"><i id="barI"></i></div></div>
+    <div class="chips" id="lvChips">
+      <button class="on" data-lv="0">כל הרמות</button><button data-lv="1">בסיסי</button><button data-lv="2">רגיל</button><button data-lv="3">אתגר</button>
+      <button id="reset" style="margin-inline-start:auto">אפס התקדמות</button>
+    </div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+'use strict';
+/* ===== עזרים: גרפים וטבלאות ===== */
+function G(o){return PhysGraph.g(o,{"t": "s", "x": "m", "y": "m", "h": "m", "Δx": "m", "v": "m/s", "vᵧ": "m/s", "v_y": "m/s", "a": "m/s²", "F": "N", "ΣF": "N", "f_s": "N", "f": "N", "N": "N", "p": "kg·m/s", "P": "W", "T²": "s²", "ω": "rad/s", "ω²": "rad²/s²", "v²": "m²/s²", "r³": "m³", "g": "m/s²", "g*": "m/s²", "L": "m", "r": "m", "R": "m", "E": "J", "Eₖ": "J", "E_k": "J", "E_p": "J", "U": "J", "W": "J", "m": "kg", "ΔL": "m", "f²": "Hz²", "1/f²": "s²", "θ": "°", "α": "°"});}
+function M(gs){return '<div class="gx">'+gs.map((g,i)=>`<figure><figcaption>גרף ${i+1}</figcaption>${G(Object.assign({w:150,h:104,mini:1},g))}</figure>`).join('')+'</div>';}
+function TB(rows){return '<table class="dt">'+rows.map(r=>'<tr>'+r.map((c,j)=>j?`<td>${String(c).replace(/^-/,'−')}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table>';}
+const T={A:'מהירות, דרך וזמן',B:'המרת יחידות',C:'גרף דרך–זמן ומהירות ממוצעת'};
+const X=[
+{id:"a1",tp:"A",lv:1,txt:"רץ רץ 100 מטר ב-20 שניות במהירות קבועה. מה מהירותו?",ans:5,chk:"100/20",u:"m/s",h:["<span class=\"eq\">v = d : t</span>"],s:"<span class=\"eq\">v = 100 : 20 = 5 m/s</span>"},
+{id:"a2",tp:"A",lv:1,txt:"מכונית נוסעת בכביש 6 במהירות קבועה של 100 קמ\"ש במשך שעה וחצי. איזו דרך עברה?",ans:150,chk:"100*1.5",u:"km",h:["<span class=\"eq\">d = v · t</span>","שעה וחצי הן 1.5 שעות."],s:"<span class=\"eq\">d = 100 · 1.5 = 150 km</span>"},
+{id:"a3",tp:"A",lv:1,txt:"רכבת נוסעת מתל אביב לבאר שבע, 105 קילומטר, במהירות קבועה של 70 קמ\"ש. כמה שעות נמשכת הנסיעה?",ans:1.5,chk:"105/70",u:"h",h:["<span class=\"eq\">t = d : v</span>"],s:"<span class=\"eq\">t = 105 : 70 = 1.5 h</span>, שעה וחצי."},
+{id:"a4",tp:"A",lv:1,txt:"רוכב אופניים נוסע 6 מטר לשנייה במשך 50 שניות. איזו דרך עבר?",ans:300,chk:"6*50",u:"m",h:["<span class=\"eq\">d = v · t</span>"],s:"<span class=\"eq\">d = 6 · 50 = 300 m</span>"},
+{id:"a5",tp:"A",lv:2,txt:"ילדה הולכת לבית הספר במהירות קבועה של 1.5 מטר לשנייה במשך 10 דקות. כמה מטרים היא הולכת?",ans:900,chk:"1.5*600",u:"m",h:["קודם הופכים דקות לשניות."],s:"<span class=\"eq\">t = 10 · 60 = 600 s</span>. <span class=\"eq\">d = 1.5 · 600 = 900 m</span>."},
+{id:"a6",tp:"A",lv:2,txt:"שתי מכוניות יוצאות יחד למסלול של 300 מטר. מכונית א נוסעת 20 מטר לשנייה, ומכונית ב 15 מטר לשנייה. כמה שניות אחרי מכונית א מגיעה מכונית ב?",ans:5,chk:"300/15-300/20",u:"s",h:["חשבו לכל מכונית <span class=\"eq\">t = d : v</span>, ואז את ההפרש."],s:"א: <span class=\"eq\">300 : 20 = 15 s</span>. ב: <span class=\"eq\">300 : 15 = 20 s</span>. הפרש: <span class=\"eq\">5 s</span>."},
+{id:"a7",tp:"A",lv:2,txt:"הולך רגל צריך לעבור 2.4 קילומטר במהירות 1.2 מטר לשנייה. כמה דקות ייקח לו?",ans:33.333,chk:"2400/1.2/60",u:"min",h:["המירו קילומטרים למטרים.","קיבלתם שניות? חלקו ב-60."],s:"<span class=\"eq\">2,400 : 1.2 = 2,000 s</span>. <span class=\"eq\">2,000 : 60 ≈ 33.3 min</span>."},
+{id:"a8",tp:"A",lv:3,txt:"הברק והרעם נוצרים יחד. הקול נע כ-340 מטר לשנייה, והאור מגיע כמעט מיד. שמעו את הרעם 6 שניות אחרי שראו את הברק. כמה רחוק הייתה הסערה?",ans:2040,chk:"340*6",u:"m",h:["את זמן ההגעה של האור אפשר להזניח.","הקול עבר את כל הדרך ב-6 שניות."],s:"<span class=\"eq\">d = 340 · 6 = 2,040 m</span>, בערך 2 קילומטר."},
+{id:"b1",tp:"B",lv:1,txt:"רוכב אופניים נוסע 5 מטר לשנייה. מה המהירות בקמ\"ש?",ans:18,chk:"5*3.6",u:"km/h",h:["מ-m/s ל-km/h מכפילים ב-3.6."],s:"<span class=\"eq\">5 · 3.6 = 18 km/h</span>"},
+{id:"b2",tp:"B",lv:1,txt:"מכונית נוסעת בעיר 54 קמ\"ש. מה המהירות במטר לשנייה?",ans:15,chk:"54/3.6",u:"m/s",h:["מ-km/h ל-m/s מחלקים ב-3.6."],s:"<span class=\"eq\">54 : 3.6 = 15 m/s</span>"},
+{id:"b3",tp:"B",lv:1,txt:"מטוס נוסעים טס 900 קמ\"ש. מה המהירות במטר לשנייה?",ans:250,chk:"900/3.6",u:"m/s",h:["מחלקים ב-3.6."],s:"<span class=\"eq\">900 : 3.6 = 250 m/s</span>"},
+{id:"b4",tp:"B",lv:2,txt:"ברדלס רץ 30 מטר לשנייה, ומכונית נוסעת 100 קמ\"ש. מה מהירות הברדלס בקמ\"ש? (ומי מהיר יותר?)",ans:108,chk:"30*3.6",u:"km/h",h:["צריך להשוות באותן יחידות."],s:"<span class=\"eq\">30 · 3.6 = 108 km/h</span>, יותר מ-100: הברדלס מהיר יותר (אבל רק לכמה שניות)."},
+{id:"b5",tp:"B",lv:2,txt:"מכונית נוסעת 90 קמ\"ש. הנהג מסתכל בטלפון 2 שניות (אסור ומסוכן!). כמה מטרים עוברת המכונית בלי שהנהג רואה את הכביש?",ans:50,chk:"90/3.6*2",u:"m",h:["המירו את המהירות למטר לשנייה, כי הזמן בשניות."],s:"<span class=\"eq\">90 : 3.6 = 25 m/s</span>. <span class=\"eq\">d = 25 · 2 = 50 m</span>: חצי מגרש כדורגל בלי להסתכל!"},
+{id:"b6",tp:"B",lv:2,txt:"רץ מרתון רץ 42 קילומטר ב-3.5 שעות. מה מהירותו הממוצעת במטר לשנייה?",ans:3.3333,chk:"42/3.5/3.6",u:"m/s",h:["חשבו קודם בקמ\"ש.","אחר כך חלקו ב-3.6."],s:"<span class=\"eq\">42 : 3.5 = 12 km/h</span>. <span class=\"eq\">12 : 3.6 ≈ 3.3 m/s</span>."},
+{id:"b7",tp:"B",lv:3,txt:"חילזון זוחל 1 מילימטר לשנייה. כמה מטרים יעבור בשעה אחת?",ans:3.6,chk:"0.001*3600",u:"m",h:["<span class=\"eq\">1 mm = 0.001 m</span>","בשעה 3,600 שניות."],s:"<span class=\"eq\">0.001 · 3,600 = 3.6 m</span>. ומה המהירות בקמ\"ש? <span class=\"eq\">0.0036 km/h</span>."},
+{id:"b8",tp:"B",lv:3,txt:"אור נע 300,000 קילומטר לשנייה. אור השמש מגיע אלינו ב-8 דקות ו-20 שניות. מה המרחק לשמש, במיליוני קילומטרים?",ans:150,chk:"300000*500/1e6",u:"מיליון km",h:["כמה שניות הן 8 דקות ו-20 שניות?","<span class=\"eq\">d = v · t</span>, ואז מחלקים במיליון."],s:"<span class=\"eq\">t = 8 · 60 + 20 = 500 s</span>. <span class=\"eq\">d = 300,000 · 500 = 150,000,000 km</span>, כלומר 150 מיליון קילומטר."},
+{id:"c1",tp:"C",lv:1,txt:"בגרף דרך–זמן של אופנוע: בין 0 ל-10 שניות הקו עולה מ-0 ל-150 מטר, ובין 10 ל-20 שניות הקו אופקי ב-150 מטר. מה מהירות האופנוע בקטע הראשון? (ומה קרה בקטע השני?)",ans:15,chk:"150/10",u:"m/s",h:["קו אופקי בגרף דרך–זמן פירושו שהדרך לא משתנה."],s:"קטע א: <span class=\"eq\">150 : 10 = 15 m/s</span>. קטע ב: הדרך נשארה 150 מטר, האופנוע עמד (למשל ברמזור)."},
+{id:"c2",tp:"C",lv:1,txt:"נסעו 60 קילומטר בשעה, ואחר כך עוד 60 קילומטר בשעתיים. מה המהירות הממוצעת?",ans:40,chk:"120/3",u:"km/h",h:["דרך כוללת חלקי זמן כולל."],s:"<span class=\"eq\">120 : 3 = 40 km/h</span>. לא 45!"},
+{id:"c3",tp:"C",lv:2,txt:"בגרף דרך–זמן של שני רצים, הקו של רץ א עובר בנקודה (20 s, 100 m), והקו של רץ ב עובר בנקודה (20 s, 160 m). שני הקווים ישרים ויוצאים מהראשית. בכמה מטר לשנייה מהיר רץ ב מרץ א?",ans:3,chk:"160/20-100/20",u:"m/s",h:["חשבו לכל רץ מהירות מהנקודה שלו."],s:"א: <span class=\"eq\">100 : 20 = 5 m/s</span>. ב: <span class=\"eq\">160 : 20 = 8 m/s</span>. הפרש: <span class=\"eq\">3 m/s</span>. הקו של ב תלול יותר."},
+{id:"c4",tp:"C",lv:2,txt:"משפחה נסעה 100 קילומטר בשעה, עצרה חצי שעה להפסקה, ונסעה עוד 50 קילומטר בחצי שעה. מה המהירות הממוצעת של כל הטיול?",ans:75,chk:"150/2",u:"km/h",h:["גם זמן ההפסקה נכנס לזמן הכולל."],s:"דרך <span class=\"eq\">150 km</span>. זמן <span class=\"eq\">1 + 0.5 + 0.5 = 2 h</span>. <span class=\"eq\">150 : 2 = 75 km/h</span>."},
+{id:"c5",tp:"C",lv:2,txt:"רץ רץ 400 מטר ב-100 שניות, נח 20 שניות, ורץ עוד 200 מטר ב-80 שניות. מה מהירותו הממוצעת?",ans:3,chk:"600/200",u:"m/s",h:["חברו את כל הדרכים ואת כל הזמנים, כולל המנוחה."],s:"<span class=\"eq\">600 : (100 + 20 + 80) = 600 : 200 = 3 m/s</span>"},
+{id:"c6",tp:"C",lv:3,txt:"רוכבת אופניים עלתה גבעה של 3 קילומטר במהירות 10 קמ\"ש, וירדה את אותם 3 קילומטר במהירות 30 קמ\"ש. מה המהירות הממוצעת שלה?",ans:15,chk:"6/(3/10+3/30)",u:"km/h",h:["חשבו את זמן העלייה ואת זמן הירידה.","התשובה אינה 20!"],s:"עלייה: <span class=\"eq\">3 : 10 = 0.3 h</span>. ירידה: <span class=\"eq\">3 : 30 = 0.1 h</span>. <span class=\"eq\">6 : 0.4 = 15 km/h</span>. בעלייה האיטית היא בילתה יותר זמן."},
+{id:"c7",tp:"C",lv:3,txt:"נהג רוצה לעבור 120 קילומטר במהירות ממוצעת של 60 קמ\"ש. את 60 הקילומטרים הראשונים נסע ב-40 קמ\"ש. באיזו מהירות עליו לנסוע בשאר הדרך?",ans:120,chk:"60/(2-1.5)",u:"km/h",h:["כמה זמן מותר לכל הנסיעה?","כמה זמן כבר עבר בקטע הראשון?"],s:"כל הנסיעה: <span class=\"eq\">120 : 60 = 2 h</span>. הקטע הראשון: <span class=\"eq\">60 : 40 = 1.5 h</span>. נשארה חצי שעה ל-60 קילומטר: <span class=\"eq\">60 : 0.5 = 120 km/h</span>, מעל המהירות המותרת!"},
+{id:"c8",tp:"C",lv:3,txt:"בגרף דרך–זמן של הולך רגל: מ-0 עד 60 שניות הדרך עולה מ-0 ל-90 מטר, מ-60 עד 90 שניות הקו אופקי, ומ-90 עד 150 שניות הדרך עולה מ-90 ל-210 מטר. מה המהירות הממוצעת בכל 150 השניות?",ans:1.4,chk:"210/150",u:"m/s",h:["הדרך כולה היא הערך האחרון בגרף.","הזמן כולו 150 שניות."],s:"<span class=\"eq\">210 : 150 = 1.4 m/s</span>. (בקטעים: <span class=\"eq\">1.5 m/s</span>, עמידה, ו-<span class=\"eq\">2 m/s</span>.)"},
+];
+const KEY='dorit-motion-practice-v1';
+let solved=JSON.parse(localStorage.getItem(KEY)||'{}'),lvF=0;
+const $=id=>document.getElementById(id);
+function parse(s){s=String(s).trim().replace(/\s/g,'').replace('−','-');
+  s=/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');
+  const m=s.match(/^([-+]?\d*\.?\d+)(?:[*·x×]10\^?\(?([-+]?\d+)\)?)?$/);if(m)return parseFloat(m[1])*(m[2]!==undefined?Math.pow(10,+m[2]):1);
+  const n=Number(s);return isNaN(n)?null:n;}
+function render(){
+  let h='',n=0;
+  for(const tp of Object.keys(T)){
+    const xs=X.filter(x=>x.tp===tp&&(!lvF||x.lv===lvF));if(!xs.length)continue;
+    h+=`<h2 class="topic">${T[tp]}</h2>`;
+    for(const x of xs){const i=X.indexOf(x);
+      h+=`<div class="card ${solved[x.id]?'solved':''}" id="c_${x.id}"><div class="head"><span class="num">${i+1}</span><span class="lv lv${x.lv}">${['','בסיסי','רגיל','אתגר'][x.lv]}</span>${solved[x.id]?'<span style="color:var(--ok);font-weight:700">✔ נפתר</span>':''}</div>
+      <div class="txt">${x.txt}</div>
+      <div class="ansrow"><input id="in_${x.id}" placeholder="תשובה" inputmode="decimal"><span class="unit">${x.u}</span>
+      <button class="b main" data-c="${x.id}">בדיקה</button><button class="b" data-h="${x.id}">💡 רמז</button><button class="b" data-s="${x.id}">פתרון מלא</button></div>
+      <div id="fb_${x.id}"></div><div id="h_${x.id}"></div><div class="sol hide" id="s_${x.id}">${x.s}</div></div>`;}
+  }
+  $('list').innerHTML=h;
+  const done=X.filter(x=>solved[x.id]).length;$('prog').textContent=`נפתרו ${done} מתוך ${X.length} תרגילים`;$('barI').style.width=(100*done/X.length)+'%';
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>check(b.dataset.c));
+  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hint(b.dataset.h));
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>$('s_'+b.dataset.s).classList.toggle('hide'));
+  document.querySelectorAll('.ansrow input').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter')check(inp.id.slice(3));});
+}
+function check(id){const x=X.find(q=>q.id===id),v=parse($('in_'+id).value),fb=$('fb_'+id);
+  if(v===null){fb.className='fb no';fb.textContent='לא הצלחתי לקרוא את המספר. נסו למשל 1.5 או 12000.';return;}
+  const ok=x.ans===0?Math.abs(v)<1e-9:Math.abs(v-x.ans)/Math.abs(x.ans)<=0.04;
+  if(ok){solved[id]=1;localStorage.setItem(KEY,JSON.stringify(solved));fb.className='fb ok';fb.innerHTML='✔ נכון! כל הכבוד.';
+    const c=$('c_'+id);c.classList.add('solved');const done=X.filter(q=>solved[q.id]).length;$('prog').textContent=`נפתרו ${done} מתוך ${X.length} תרגילים`;$('barI').style.width=(100*done/X.length)+'%';}
+  else{let t='✘ עדיין לא. ';if(x.ans!==0){const r=v/x.ans;
+      if(Math.abs(Math.log10(Math.abs(r))-Math.round(Math.log10(Math.abs(r))))<0.02&&Math.round(Math.log10(Math.abs(r)))!==0)t+='המספר נכון אבל הסדר גודל לא. בדקו המרת יחידות. ';
+      else if(Math.abs(r+1)<0.03)t+='הגודל נכון, אבל הסימן לא. ';}
+    fb.className='fb no';fb.textContent=t+'נסו שוב או קחו רמז.';}
+}
+const hc={};
+function hint(id){const x=X.find(q=>q.id===id);hc[id]=(hc[id]||0);if(hc[id]>=x.h.length)return;
+  $('h_'+id).insertAdjacentHTML('beforeend',`<div class="hint">רמז ${hc[id]+1}: ${x.h[hc[id]]}</div>`);hc[id]++;}
+$('lvChips').querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lvF=+b.dataset.lv;$('lvChips').querySelectorAll('[data-lv]').forEach(z=>z.classList.toggle('on',z===b));render();});
+$('reset').onclick=()=>{solved={};localStorage.removeItem(KEY);render();};
+render();
+</script>
+
+
+</body>
+</html>

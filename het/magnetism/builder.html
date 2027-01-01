@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותרים יחד: כוח מגנטי ואלקטרומגנט</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#4F46E5}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.intro{margin:0 0 12px;color:#334155}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px;font-size:1.1rem}.task p{margin:6px 0 0}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tt b{color:var(--k)}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}.step.dn{border-color:#86efac}.step p{margin:0 0 10px;font-weight:500}.no{unicode-bidi:isolate}.step p .no{background:#e2e8f0;border-radius:8px;padding:2px 9px;font-size:.82rem;font-weight:700;margin-inline-end:6px}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:150px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 17px Heebo}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.fin{background:#dcfce7;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>פותרים יחד: צעד אחר צעד</h1><a href="index.html">← חזרה לכוח מגנטי</a></header>
+<div class="wrap">
+ <p class="intro">בוחרים סוג תרגיל ופותרים אותו צעד אחר צעד. אחרי כל צעד נכון נפתח הצעד הבא. טעיתם? מקבלים הסבר ומנסים שוב. "תרגיל חדש" מחליף את המספרים.</p>
+ <div class="tabs" id="tabs"></div>
+ <div class="task"><div class="tt"><b id="ti"></b><button class="b" id="nw">תרגיל חדש ↻</button></div><p id="tx"></p></div>
+ <div id="st"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=x=>(+x.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}),E=s=>`<span class="eq">${s}</span>`,FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const OPP=p=>p==='N'?'S':'N',PL=p=>E(p),CL=n=>n===1?'אטב אחד':n+' אטבים';
+/* צעד: c = בחירה (o תשובות, הראשונה נכונה, w הסבר לכל שגויה) ; n = מספר */
+const KINDS=[
+
+{n:'קטבים בשורת מגנטים',f(){
+ const p=pick(['N','S']),r1=pick([1,0]),r2=pick([1,0]),bL=r1?OPP(p):p,bR=OPP(bL),cL=r2?OPP(bR):bR,cR=OPP(cL);
+ const rel=r=>r?'נמשך':'נדחה',po=(c)=>[PL(c),PL(OPP(c))];
+ return{t:`שלושה מגנטים מוט בשורה: א, ב, ג. הקצה של א שפונה אל ב הוא ${PL(p)}, והוא <b>${r1?'נמשך אל':'נדחה מ'}</b>${r1?' ':''}הקצה הקרוב של ב. הקצה השני של ב <b>${r2?'מושך':'דוחה'}</b> את הקצה הקרוב של ג. מצאו את כל הקטבים.`,s:[
+ {q:'מה הכלל?',o:['שונים נמשכים, זהים נדחים','זהים נמשכים, שונים נדחים','כל הקטבים נמשכים זה לזה'],w:['','להפך. נסו שני מגנטי מקרר: N מול N בורחים זה מזה.','אז לא הייתה דחייה בכלל, אבל יש.'],y:'קטבים שונים נמשכים, קטבים זהים נדחים.'},
+ {q:'מה הקוטב של הקצה של ב שפונה אל א?',o:po(bL),w:['',r1?'זהים היו נדחים, אבל כאן יש משיכה.':'שונים היו נמשכים, אבל כאן יש דחייה.'],y:`${r1?'משיכה, ולכן קטבים שונים':'דחייה, ולכן קטבים זהים'}: ${PL(p)} מול ${PL(bL)}.`},
+ {q:'מה הקוטב של הקצה השני של ב?',o:po(bR),w:['','לכל מגנט שני קטבים שונים, אחד בכל קצה.'],y:`ב הוא מגנט שלם: בצד אחד ${PL(bL)}, בצד השני ${PL(bR)}.`},
+ {q:'מה הקוטב של הקצה של ג שפונה אל ב?',o:po(cL),w:['',r2?'זהים היו נדחים, אבל כאן ב מושך את ג.':'שונים היו נמשכים, אבל כאן ב דוחה את ג.'],y:`${r2?'משיכה, ולכן קטבים שונים':'דחייה, ולכן קטבים זהים'}: ${PL(bR)} מול ${PL(cL)}.`},
+ {q:'מה הקוטב של הקצה הרחוק של ג?',o:po(cR),w:['','לכל מגנט שני קטבים שונים.'],y:`${PL(cR)}.`},
+ {q:`מניחים מצפן ליד הקצה הרחוק של ג (${PL(cR)}). איזה קצה של המחט יפנה אליו?`,o:po(OPP(cR)),w:['','זהים נדחים: הקצה הזה של המחט יפנה הרחק.'],y:`הקצה ${PL(OPP(cR))} של המחט נמשך ל-${PL(cR)}.`}]};}},
+{n:'חוזק לפי מספר הכריכות',f(){
+ let N1,k,c1;do{N1=pick([10,20,25,30,40,50]);k=pick([1.5,2,2.5,3,4]);c1=R(2,8);}while(!Number.isInteger(N1*k)||!Number.isInteger(c1*k)||N1*k>200);
+ const N2=N1*k,c2=c1*k;
+ return{t:`אלקטרומגנט עם ${N1} כריכות מרים ${CL(c1)}. מלפפים את הסליל מחדש עם ${N2} כריכות, <b>באותו זרם</b> ועם אותה ליבה. כמה אטבים הוא ירים? (מודל: אטבים ביחס ישר לזרם כפול מספר הכריכות)`,s:[
+ {q:'מה נשאר קבוע בניסוי?',o:['הזרם והליבה','מספר הכריכות','מספר האטבים'],w:['','את מספר הכריכות דווקא משנים.','את מספר האטבים רוצים למצוא.'],y:'משנים רק דבר אחד, הכריכות, ובודקים מה קורה.'},
+ {q:'פי כמה גדל מספר הכריכות?',a:k,u:'פי',h:`${N2} חלקי ${N1}.`,y:E(`${N2} : ${N1} = ${F(k)}`)},
+ {q:'אז פי כמה גדל החוזק?',o:['באותו יחס: פי '+F(k),'פי '+F(k*k),'לא משתנה'],w:['','אין כאן ריבוע. לפי המודל החוזק ביחס ישר לכריכות.','כריכות נוספות מחזקות את האלקטרומגנט.'],y:'ביחס ישר: כמה שהכריכות גדלו, כך גדל החוזק.'},
+ {q:'כמה אטבים הוא ירים עכשיו?',a:c2,u:'אטבים',h:`${c1} כפול ${F(k)}.`,y:E(`${c1} · ${F(k)} = ${c2}`)},
+ {q:'ואם נחזור ל-'+N1+' כריכות ונוציא את ליבת הברזל?',o:['הוא ייחלש מאוד','הוא יתחזק','לא יהיה שינוי'],w:['','ליבת הברזל מחזקת, ובלעדיה הוא חלש יותר.','לליבה יש השפעה גדולה: בערך פי 10.'],y:`בערך פי 10 חלש יותר: פחות מאטב אחד.`}]};}},
+{n:'חוזק לפי הזרם',f(){
+ let I1,k,c1;do{I1=pick([0.5,1,1.5,2]);k=pick([1.5,2,2.5,3]);c1=R(2,10);}while(!Number.isInteger(c1*k)||I1*k>5||!Number.isInteger(c1/I1*2));
+ const I2=I1*k,c2=c1*k;
+ return{t:`אלקטרומגנט מרים ${CL(c1)} בזרם של ${E(F(I1)+' A')}. מגדילים את הזרם ל-${E(F(I2)+' A')}, <b>באותו סליל</b>. כמה אטבים הוא ירים? (מודל: אטבים ביחס ישר לזרם כפול מספר הכריכות)`,s:[
+ {q:'איך מגדילים את הזרם בפועל?',o:['מוסיפים סוללה (מגדילים את המתח)','מוסיפים כריכות','מוציאים את הליבה'],w:['','זה משנה את הכריכות, לא את הזרם.','זה מחליש את המגנט ולא משנה את הזרם.'],y:'עוד סוללה בטור מגדילה את הזרם.'},
+ {q:'פי כמה גדל הזרם?',a:k,u:'פי',h:`${F(I2)} חלקי ${F(I1)}.`,y:E(`${F(I2)} : ${F(I1)} = ${F(k)}`)},
+ {q:'כמה אטבים הוא ירים?',a:c2,u:'אטבים',h:`${c1} כפול ${F(k)}.`,y:E(`${c1} · ${F(k)} = ${c2}`)},
+ {q:'כמה אטבים הוא הרים לכל אמפר?',a:c1/I1,u:'אטבים',h:`${c1} חלקי ${F(I1)}.`,y:E(`${c1} : ${F(I1)} = ${F(c1/I1)}`)+' אטבים לכל אמפר (במודל).'},
+ {q:'מה יקרה אם נפסיק את הזרם לגמרי?',o:['האטבים ייפלו','הוא ימשיך להרים אותם','הוא ירים פי 2'],w:['','בלי זרם האלקטרומגנט כמעט לא מגנטי.','בלי זרם אין שדה.'],y:'אין זרם, אין מגנט.'}]};}},
+{n:'זרם וכריכות יחד',f(){
+ let I1,N1,I2,N2,c1,c2;do{I1=pick([0.5,1,1.5,2]);N1=pick([20,30,40,50]);I2=pick([0.5,1,1.5,2,2.5,3]);N2=pick([20,40,60,80,100]);c1=R(2,6);c2=c1*I2*N2/(I1*N1);}while(!Number.isInteger(c2)||c2===c1||c2>40);
+ const p1=I1*N1,p2=I2*N2;
+ return{t:`אלקטרומגנט א: זרם ${E(F(I1)+' A')}, ${N1} כריכות, מרים ${CL(c1)}. אלקטרומגנט ב: אותה ליבה, זרם ${E(F(I2)+' A')}, ${N2} כריכות. כמה אטבים ירים ב? (מודל: אטבים ביחס ישר לזרם כפול מספר הכריכות)`,s:[
+ {q:'מה צריך להשוות בין השניים?',o:[E('זרם · כריכות'),E('זרם + כריכות'),'רק את מספר הכריכות'],w:['','לפי המודל כופלים, לא מחברים.','גם הזרם משפיע.'],y:'המכפלה '+E('I · N')+' קובעת את החוזק.'},
+ {q:'חשבו את המכפלה של א.',a:p1,u:'A·כריכות',h:`${F(I1)} כפול ${N1}.`,y:E(`${F(I1)} · ${N1} = ${F(p1)}`)},
+ {q:'חשבו את המכפלה של ב.',a:p2,u:'A·כריכות',h:`${F(I2)} כפול ${N2}.`,y:E(`${F(I2)} · ${N2} = ${F(p2)}`)},
+ {q:'פי כמה ב חזק מ-א?',a:p2/p1,u:'פי',h:'המכפלה של ב חלקי המכפלה של א.',y:E(`${F(p2)} : ${F(p1)} = ${F(p2/p1)}`)},
+ {q:'כמה אטבים ירים ב?',a:c2,u:'אטבים',h:`${c1} כפול התוצאה הקודמת.`,y:E(`${c1} · ${F(p2/p1)} = ${c2}`)},
+ {q:'איזה אלקטרומגנט כדאי לשים במנוף קטן?',o:[c2>c1?'ב, כי הוא חזק יותר':'א, כי הוא חזק יותר',c2>c1?'א, כי יש לו פחות כריכות':'ב, כי יש לו יותר כריכות','אין הבדל'],w:['','מה שקובע הוא המכפלה, לא מספר אחד לבד.','המכפלות שונות, ולכן יש הבדל.'],y:'החזק יותר הוא זה עם המכפלה הגדולה.'}]};}},
+{n:'ליבת ברזל והיפוך זרם',f(){
+ const c0=R(1,4),c1=c0*10,side=pick(['הימני','השמאלי']),p=pick(['N','S']);
+ return{t:`אלקטרומגנט <b>בלי ליבה</b> מרים ${CL(c0)}. הקצה ${side} שלו הוא ${PL(p)}, ולידו מצפן. מכניסים ליבת ברזל (מחזקת פי 10), ואחר כך הופכים את הסוללה.`,s:[
+ {q:'מה עושה ליבת הברזל?',o:['מחזקת מאוד את השדה','מחלישה את השדה','לא משנה כלום'],w:['','ברזל הוא חומר מגנטי, והוא מחזק את השדה של הסליל.','יש לה השפעה גדולה: פי 10 במודל שלנו.'],y:'הברזל הופך למגנט חזק בתוך הסליל.'},
+ {q:'כמה אטבים ירים עם הליבה?',a:c1,u:'אטבים',h:`${c0} כפול 10.`,y:E(`${c0} · 10 = ${c1}`)},
+ {q:`לפני ההיפוך, איזה קצה של מחט המצפן פונה אל הקצה ${side}?`,o:[PL(OPP(p)),PL(p)],w:['','זהים נדחים. הקצה הזה של המחט פונה הרחק.'],y:`${PL(OPP(p))} של המחט נמשך ל-${PL(p)}.`},
+ {q:'הופכים את הסוללה. מה קורה לקטבים?',o:['מתחלפים: N הופך ל-S ולהפך','נשארים אותו דבר','נעלמים'],w:['','כיוון הזרם קובע איפה N ואיפה S.','יש עדיין זרם, ולכן יש קטבים.'],y:`עכשיו הקצה ${side} הוא ${PL(OPP(p))}.`},
+ {q:'כמה אטבים ירים אחרי ההיפוך?',a:c1,u:'אטבים',h:'הזרם באותו גודל, רק בכיוון ההפוך.',y:`${c1}, כמו קודם. ההיפוך מחליף קטבים ולא משנה את החוזק.`},
+ {q:'מה עושה מחט המצפן אחרי ההיפוך?',o:['מסתובבת ומצביעה לכיוון ההפוך','לא זזה','מצביעה צפונה'],w:['','הקוטב שלידה השתנה, ולכן היא מסתובבת.','המגנט קרוב וחזק, והמחט מושפעת ממנו יותר מכדור הארץ.'],y:`עכשיו הקצה ${PL(p)} של המחט פונה אל האלקטרומגנט.`}]};}}
+
+];
+let k=0,T,i;
+const h=location.hash.match(/^#(\d)$/);if(h&&KINDS[h[1]])k=+h[1];
+$('tabs').innerHTML=KINDS.map((x,j)=>`<button data-k="${j}">${x.n}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fresh();});
+$('nw').onclick=fresh;
+function parse(s){s=String(s).trim().replace(/\s/g,'');s=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');s=s.replace('−','-');if(!s)return null;const n=Number(s);return isNaN(n)?null:n;}
+function fresh(){T=KINDS[k].f();i=0;$('st').innerHTML='';$('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('ti').textContent=KINDS[k].n;$('tx').innerHTML=T.t;step();}
+function step(){
+  if(i>=T.s.length){$('st').insertAdjacentHTML('beforeend','<div class="fin"><b>פתרתם את כל התרגיל! 🎉</b> <button class="b main" id="again">עוד תרגיל כזה</button></div>');$('again').onclick=()=>{fresh();$('tabs').scrollIntoView();};return;}
+  const s=T.s[i],d=document.createElement('div');d.className='step';
+  d.innerHTML=`<p><span class="no">צעד ${i+1} מתוך ${T.s.length}</span> ${s.q}</p>`+(s.o?'<div class="os"></div>':`<div class="nr"><input inputmode="decimal" aria-label="תשובה"><span class="eq">${s.u}</span><button class="b main">בדיקה</button><button class="b hb">רמז</button></div>`)+'<div class="fb" hidden></div>';
+  $('st').appendChild(d);const fb=d.querySelector('.fb'),say=(ok,t)=>{fb.hidden=false;fb.className='fb '+(ok?'ok':'no');fb.innerHTML=t;};
+  const done=()=>{d.classList.add('dn');say(1,'<b>נכון.</b> '+s.y);d.querySelectorAll('button,input').forEach(x=>x.disabled=true);i++;step();d.nextElementSibling&&d.nextElementSibling.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  if(s.o){const ord=s.o.map((_,j)=>j).sort(()=>Math.random()-.5),os=d.querySelector('.os');ord.forEach(j=>{const b=document.createElement('button');b.innerHTML=s.o[j];b.dataset.j=j;b.onclick=()=>{if(j===0){b.classList.add('ok');done();}else{b.classList.add('no');say(0,s.w[j]||'נסו שוב.');}};os.appendChild(b);});}
+  else{const inp=d.querySelector('input'),ck=()=>{const v=parse(inp.value);if(v===null)return say(0,'כתבו מספר.');if(Math.abs(v-s.a)<=Math.abs(s.a)*.04)done();else{const r=v/s.a,l=Math.log10(Math.abs(r));say(0,v&&Math.abs(l-Math.round(l))<.01?'הספרות נכונות, אבל האפסים או הנקודה לא במקום. '+s.h:'עדיין לא. '+s.h);}};
+    d.querySelector('.main').onclick=ck;d.querySelector('.hb').onclick=()=>say(0,s.h);inp.onkeydown=e=>{if(e.key==='Enter')ck();};if(i)inp.focus({preventScroll:true});}
+}
+fresh();
+</script>
+
+
+
+</body>
+</html>

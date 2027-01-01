@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לבד: תרגול עצמי במעגלים חשמליים</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#5b6478;--line:#e3e6ee;--acc:#2563EB;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;line-height:1.65;margin-bottom:12px}
+.bar{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:5px 12px;font:700 .85rem Heebo;cursor:pointer}
+.chips button.on{background:#1d2433;color:#fff;border-color:#1d2433}
+h2.topic{font-size:19px;margin:22px 4px 8px;border-right:5px solid var(--acc);padding-right:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.card.solved{border-color:#86efac;box-shadow:inset 4px 0 0 var(--ok)}
+.head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.num{background:var(--acc);color:#fff;border-radius:8px;padding:0 9px;font-weight:800}
+.lv{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.lv1{background:#dcfce7;color:#166534}.lv2{background:#dbeafe;color:#1e40af}.lv3{background:#fce7f3;color:#9d174d}
+.txt{line-height:1.7;margin:4px 0 10px}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ansrow input{direction:ltr;width:150px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:600 16px Heebo}
+.unit{font-weight:700;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font:inherit;font-weight:700;cursor:pointer}
+button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;line-height:1.55}
+.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}
+.hint{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;margin-top:8px;line-height:1.6}
+.sol{background:#f6f7fb;border-radius:10px;padding:10px 14px;margin-top:8px;line-height:1.75}
+.hide{display:none!important}
+.help{font-size:13px;color:var(--mute)}
+svg.gr{display:block;max-width:100%;margin:8px auto 12px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px}
+svg.gr text{direction:ltr;unicode-bidi:isolate;font:500 12px Heebo,sans-serif;fill:#5b6478}
+svg.gr .gl{font-weight:700;fill:#1d2433}svg.gr .gn{font-weight:800;font-size:14px}
+svg.gr .ga{stroke:#1d2433;stroke-width:1.4}svg.gr .gah{fill:#1d2433}svg.gr .gg{stroke:#e5e7eb;stroke-width:1}
+.gx{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.gx figure{margin:0;text-align:center}.gx figcaption{font-weight:700;font-size:14px}.gx svg.gr{margin:2px auto}
+table.dt{border-collapse:collapse;margin:10px auto 14px;direction:ltr;font-size:15px}
+table.dt th,table.dt td{border:1px solid #cbd5e1;padding:5px 12px;text-align:center}
+table.dt th{background:#f1f5f9;white-space:nowrap}
+</style>
+<style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}</style>
+</head>
+<body>
+<header>
+  <h1>לבד: תרגול עצמי במעגלים חשמליים</h1>
+  <a href="index.html">← חזרה למעגלים חשמליים</a>
+</header>
+<div class="wrap">
+  <div class="intro">
+    <b>איך עובדים:</b> פותרים במחברת, מקלידים את התוצאה הסופית ולוחצים "בדיקה". נתקעתם? קודם רמז, ורק אחר כך הפתרון המלא.
+    רמות: <span class="lv lv1">בסיסי</span> <span class="lv lv2">רגיל</span> <span class="lv lv3">אתגר</span>.
+    <div class="help">במודל שלנו כל תא נותן <span class="eq">1.5 V</span>, הסוללה אידאלית, ולנורות זהות אותה התנגדות. זרם באמפר (<span class="eq">A</span>), מתח בוולט (<span class="eq">V</span>), התנגדות באוהם (<span class="eq">Ω</span>). מותר עיגול: סטייה של עד 4% מתקבלת.</div>
+    <div style="margin-top:8px"><b id="prog"></b><div class="bar"><i id="barI"></i></div></div>
+    <div class="chips" id="lvChips">
+      <button class="on" data-lv="0">כל הרמות</button><button data-lv="1">בסיסי</button><button data-lv="2">רגיל</button><button data-lv="3">אתגר</button>
+      <button id="reset" style="margin-inline-start:auto">אפס התקדמות</button>
+    </div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+'use strict';
+/* ===== עזרים: גרפים וטבלאות ===== */
+function G(o){return PhysGraph.g(o,{"t": "s", "x": "m", "y": "m", "h": "m", "Δx": "m", "v": "m/s", "vᵧ": "m/s", "v_y": "m/s", "a": "m/s²", "F": "N", "ΣF": "N", "f_s": "N", "f": "N", "N": "N", "p": "kg·m/s", "P": "W", "T²": "s²", "ω": "rad/s", "ω²": "rad²/s²", "v²": "m²/s²", "r³": "m³", "g": "m/s²", "g*": "m/s²", "L": "m", "r": "m", "R": "m", "E": "J", "Eₖ": "J", "E_k": "J", "E_p": "J", "U": "J", "W": "J", "m": "kg", "ΔL": "m", "f²": "Hz²", "1/f²": "s²", "θ": "°", "α": "°"});}
+function M(gs){return '<div class="gx">'+gs.map((g,i)=>`<figure><figcaption>גרף ${i+1}</figcaption>${G(Object.assign({w:150,h:104,mini:1},g))}</figure>`).join('')+'</div>';}
+function TB(rows){return '<table class="dt">'+rows.map(r=>'<tr>'+r.map((c,j)=>j?`<td>${String(c).replace(/^-/,'−')}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table>';}
+const T={A:'זרם ומדידה',B:'מקור, התנגדות וזרם',C:'טור ומקביל'};
+const X=[
+{id:"a1",tp:"A",lv:1,txt:"במעגל עם נורה אחת, אמפרמטר שמחובר בטור מראה <span class=\"eq\">0.25 A</span>. מעבירים את האמפרמטר למקום אחר במעגל, עדיין בטור. מה תהיה הקריאה?",ans:0.25,chk:"0.25",u:"A",h:["במעגל עם מסלול אחד, כמה זרם עובר בכל נקודה?"],s:"במסלול אחד הזרם שווה בכל נקודה: <span class=\"eq\">0.25 A</span>."},
+{id:"a2",tp:"A",lv:1,txt:"כמה מיליאמפר הם <span class=\"eq\">0.35 A</span>?",ans:350,chk:"0.35*1000",u:"mA",h:["<span class=\"eq\">1 A = 1,000 mA</span>"],s:"<span class=\"eq\">0.35 · 1,000 = 350 mA</span>"},
+{id:"a3",tp:"A",lv:1,txt:"אמפרמטר מראה <span class=\"eq\">120 mA</span>. כמה אמפר זה?",ans:0.12,chk:"120/1000",u:"A",h:["מחלקים ב-1,000."],s:"<span class=\"eq\">120 : 1,000 = 0.12 A</span>"},
+{id:"a4",tp:"A",lv:2,txt:"במעגל: סוללה, מפסק, נורה ומנוע קטן, כולם במסלול אחד. לפני הנורה האמפרמטר מראה <span class=\"eq\">0.4 A</span>. מה יראה אמפרמטר בין הנורה למנוע?",ans:0.4,chk:"0.4",u:"A",h:["כמה מסלולים יש כאן?"],s:"מסלול אחד, ולכן <span class=\"eq\">0.4 A</span> בכל נקודה."},
+{id:"a5",tp:"A",lv:2,txt:"באותו מעגל (מסלול אחד, <span class=\"eq\">0.4 A</span>) פותחים את המפסק. מה יראה האמפרמטר?",ans:0,chk:"0",u:"A",h:["מה עושה מפסק פתוח למסלול?"],s:"המעגל נפתח, והזרם נפסק בכל המעגל: <span class=\"eq\">0 A</span>."},
+{id:"a6",tp:"A",lv:3,txt:"בנורת פנס עובר זרם של <span class=\"eq\">0.3 A</span>, ובקומקום <span class=\"eq\">9 A</span>. פי כמה הזרם בקומקום גדול?",ans:30,chk:"9/0.3",u:"פי",h:["חלקו את הזרם הגדול בקטן."],s:"<span class=\"eq\">9 : 0.3 = 30</span>. פי 30."},
+{id:"b1",tp:"B",lv:1,txt:"במעגל עם נורה אחת ותא אחד הזרם <span class=\"eq\">0.3 A</span>. מוסיפים עוד תא זהה בטור. לפי המודל, הזרם גדל פי 2. מה הזרם?",ans:0.6,chk:"0.3*2",u:"A",h:["מקור חזק פי 2 דוחף פי 2 זרם דרך אותה נורה."],s:"שני תאים: <span class=\"eq\">1.5 + 1.5 = 3 V</span>, פי 2. הזרם: <span class=\"eq\">2 · 0.3 = 0.6 A</span>. הנורה מאירה יותר."},
+{id:"b2",tp:"B",lv:1,txt:"מה המתח של 4 תאים בטור, כל אחד <span class=\"eq\">1.5 V</span>?",ans:6,chk:"4*1.5",u:"V",h:["בטור מחברים את המתחים."],s:"<span class=\"eq\">4 · 1.5 = 6 V</span>"},
+{id:"b3",tp:"B",lv:1,txt:"לתיל באורך <span class=\"eq\">1 m</span> התנגדות <span class=\"eq\">2 Ω</span>. מה ההתנגדות של תיל זהה באורך <span class=\"eq\">5 m</span>?",ans:10,chk:"2*5",u:"Ω",h:["אורך פי 5, התנגדות פי…"],s:"<span class=\"eq\">2 · 5 = 10 Ω</span>"},
+{id:"b4",tp:"B",lv:2,txt:"תא אחד (<span class=\"eq\">1.5 V</span>) ונורה של <span class=\"eq\">5 Ω</span>. מה הזרם? (הרחבה: <span class=\"eq\">I = V : R</span>)",ans:0.3,chk:"1.5/5",u:"A",h:["<span class=\"eq\">I = V : R</span>"],s:"<span class=\"eq\">I = 1.5 : 5 = 0.3 A</span>"},
+{id:"b5",tp:"B",lv:2,txt:"3 תאים בטור ונורה של <span class=\"eq\">9 Ω</span>. מה הזרם?",ans:0.5,chk:"4.5/9",u:"A",h:["קודם מצאו את המתח."],s:"<span class=\"eq\">V = 3 · 1.5 = 4.5 V</span>. <span class=\"eq\">I = 4.5 : 9 = 0.5 A</span>."},
+{id:"b6",tp:"B",lv:2,txt:"לנורה עם מקור של <span class=\"eq\">6 V</span> עובר זרם של <span class=\"eq\">0.4 A</span>. מה ההתנגדות שלה?",ans:15,chk:"6/0.4",u:"Ω",h:["<span class=\"eq\">R = V : I</span>"],s:"<span class=\"eq\">R = 6 : 0.4 = 15 Ω</span>"},
+{id:"b7",tp:"B",lv:3,txt:"לתיל באורך <span class=\"eq\">2 m</span> התנגדות <span class=\"eq\">6 Ω</span>. לוקחים <span class=\"eq\">3 m</span> מאותו תיל ומחברים ל-<span class=\"eq\">4.5 V</span>. מה הזרם?",ans:0.5,chk:"4.5/9",u:"A",h:["מה ההתנגדות של מטר אחד?","אחר כך <span class=\"eq\">I = V : R</span>."],s:"מטר אחד: <span class=\"eq\">3 Ω</span>. שלושה מטרים: <span class=\"eq\">9 Ω</span>. <span class=\"eq\">I = 4.5 : 9 = 0.5 A</span>."},
+{id:"b8",tp:"B",lv:3,txt:"לנורה זרם של <span class=\"eq\">0.2 A</span> עם 2 תאים. כמה תאים בטור צריך כדי שהזרם באותה נורה יהיה <span class=\"eq\">0.5 A</span>?",ans:5,chk:"0.5/0.1",u:"תאים",h:["כמה זרם נותן כל תא?"],s:"כל תא מוסיף <span class=\"eq\">0.1 A</span>. ל-<span class=\"eq\">0.5 A</span> צריך <span class=\"eq\">5</span> תאים (<span class=\"eq\">7.5 V</span>)."},
+{id:"b9",tp:"B",lv:3,txt:"עם תא אחד ונורה עובר <span class=\"eq\">0.3 A</span>. מוסיפים עוד תא בטור, ובאותו זמן מחליפים את הנורה בנורה שההתנגדות שלה גדולה פי 1.5. מה הזרם?",ans:0.4,chk:"0.3*2/1.5",u:"A",h:["המתח גדל פי 2, וההתנגדות פי 1.5."],s:"הזרם גדל פי 2 בגלל המתח וקטן פי 1.5 בגלל ההתנגדות: <span class=\"eq\">0.3 · 2 : 1.5 = 0.4 A</span>."},
+{id:"c1",tp:"C",lv:1,txt:"לנורה עם סוללה מסוימת הזרם <span class=\"eq\">0.4 A</span>. מחברים נורה שנייה זהה בטור לראשונה (אותה סוללה). ההתנגדות גדלה פי 2. מה הזרם?",ans:0.2,chk:"0.4/2",u:"A",h:["התנגדות כפולה עם אותו מקור: מה קורה לזרם?"],s:"התנגדות פי 2, זרם קטן פי 2: <span class=\"eq\">0.4 : 2 = 0.2 A</span>. כל נורה מאירה חלש יותר."},
+{id:"c2",tp:"C",lv:1,txt:"לנורה עם סוללה מסוימת הזרם <span class=\"eq\">0.4 A</span>. מחברים נורה שנייה זהה במקביל (אותה סוללה). מה יראה אמפרמטר בענף הראשי?",ans:0.8,chk:"0.4+0.4",u:"A",h:["במקביל כל נורה מקבלת זרם כמו לבד."],s:"<span class=\"eq\">0.4 + 0.4 = 0.8 A</span>. הנורות מאירות כמו לבד, אבל הסוללה מתרוקנת מהר יותר."},
+{id:"c3",tp:"C",lv:1,txt:"שלוש נורות במקביל, בכל אחת <span class=\"eq\">0.5 A</span>. נורה אחת נשרפת. מה יראה האמפרמטר בענף הראשי?",ans:1,chk:"0.5+0.5",u:"A",h:["נורה שרופה פותחת רק את הענף שלה."],s:"לפני: <span class=\"eq\">1.5 A</span>. אחרי: <span class=\"eq\">0.5 + 0.5 = 1 A</span>."},
+{id:"c4",tp:"C",lv:2,txt:"שתי נורות של <span class=\"eq\">5 Ω</span> בטור, עם תא אחד. מה הזרם?",ans:0.15,chk:"1.5/10",u:"A",h:["בטור מחברים התנגדויות."],s:"<span class=\"eq\">5 + 5 = 10 Ω</span>. <span class=\"eq\">I = 1.5 : 10 = 0.15 A</span>."},
+{id:"c5",tp:"C",lv:2,txt:"שלוש נורות של <span class=\"eq\">6 Ω</span> במקביל, עם 2 תאים. מה הזרם בענף הראשי?",ans:1.5,chk:"3*3/6",u:"A",h:["חשבו את הזרם בענף אחד.","הזרם הראשי הוא הסכום."],s:"ענף: <span class=\"eq\">3 : 6 = 0.5 A</span>. ראשי: <span class=\"eq\">3 · 0.5 = 1.5 A</span>."},
+{id:"c6",tp:"C",lv:2,txt:"3 נורות זהות בטור לסוללה, והזרם <span class=\"eq\">0.2 A</span>. מוציאים נורה אחת ומחברים את המעגל מחדש עם 2 הנורות. מה הזרם עכשיו?",ans:0.3,chk:"0.2*3/2",u:"A",h:["ההתנגדות הכוללת קטנה מ-3 נורות ל-2."],s:"ההתנגדות קטנה פי <span class=\"eq\">3 : 2 = 1.5</span>, והזרם גדל פי 1.5: <span class=\"eq\">0.2 · 1.5 = 0.3 A</span>."},
+{id:"c7",tp:"C",lv:3,txt:"בבית מחוברים במקביל: מנורה <span class=\"eq\">0.5 A</span>, מקרר <span class=\"eq\">1.5 A</span> וקומקום <span class=\"eq\">9 A</span>. מה הזרם בחוט הראשי של הבית?",ans:11,chk:"0.5+1.5+9",u:"A",h:["במקביל הזרם הראשי הוא סכום הענפים."],s:"<span class=\"eq\">0.5 + 1.5 + 9 = 11 A</span>"},
+{id:"c8",tp:"C",lv:3,txt:"מתח <span class=\"eq\">3 V</span>. נורה A של <span class=\"eq\">5 Ω</span> ונורה B של <span class=\"eq\">10 Ω</span> מחוברות במקביל. מה הזרם בענף הראשי?",ans:0.9,chk:"3/5+3/10",u:"A",h:["כל ענף מקבל <span class=\"eq\">3 V</span>.","חשבו כל ענף לבד וחברו."],s:"A: <span class=\"eq\">3 : 5 = 0.6 A</span>. B: <span class=\"eq\">3 : 10 = 0.3 A</span>. ראשי: <span class=\"eq\">0.9 A</span>."},
+{id:"c9",tp:"C",lv:3,txt:"ארבע נורות של <span class=\"eq\">6 Ω</span>: שתיים בטור בענף אחד, ושתיים בטור בענף שני. שני הענפים מחוברים במקביל ל-2 תאים. מה הזרם בענף הראשי?",ans:0.5,chk:"2*3/12",u:"A",h:["מה ההתנגדות של כל ענף?","כל ענף מקבל את כל המתח."],s:"כל ענף: <span class=\"eq\">6 + 6 = 12 Ω</span>, והזרם בו <span class=\"eq\">3 : 12 = 0.25 A</span>. ראשי: <span class=\"eq\">0.25 + 0.25 = 0.5 A</span>."}
+];
+const KEY='dorit-circuits-practice-v1';
+let solved=JSON.parse(localStorage.getItem(KEY)||'{}'),lvF=0;
+const $=id=>document.getElementById(id);
+function parse(s){s=String(s).trim().replace(/\s/g,'').replace('−','-');
+  s=/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');
+  const m=s.match(/^([-+]?\d*\.?\d+)(?:[*·x×]10\^?\(?([-+]?\d+)\)?)?$/);if(m)return parseFloat(m[1])*(m[2]!==undefined?Math.pow(10,+m[2]):1);
+  const n=Number(s);return isNaN(n)?null:n;}
+function render(){
+  let h='',n=0;
+  for(const tp of Object.keys(T)){
+    const xs=X.filter(x=>x.tp===tp&&(!lvF||x.lv===lvF));if(!xs.length)continue;
+    h+=`<h2 class="topic">${T[tp]}</h2>`;
+    for(const x of xs){const i=X.indexOf(x);
+      h+=`<div class="card ${solved[x.id]?'solved':''}" id="c_${x.id}"><div class="head"><span class="num">${i+1}</span><span class="lv lv${x.lv}">${['','בסיסי','רגיל','אתגר'][x.lv]}</span>${solved[x.id]?'<span style="color:var(--ok);font-weight:700">✔ נפתר</span>':''}</div>
+      <div class="txt">${x.txt}</div>
+      <div class="ansrow"><input id="in_${x.id}" placeholder="תשובה" inputmode="decimal"><span class="unit">${x.u}</span>
+      <button class="b main" data-c="${x.id}">בדיקה</button><button class="b" data-h="${x.id}">💡 רמז</button><button class="b" data-s="${x.id}">פתרון מלא</button></div>
+      <div id="fb_${x.id}"></div><div id="h_${x.id}"></div><div class="sol hide" id="s_${x.id}">${x.s}</div></div>`;}
+  }
+  $('list').innerHTML=h;
+  const done=X.filter(x=>solved[x.id]).length;$('prog').textContent=`נפתרו ${done} מתוך ${X.length} תרגילים`;$('barI').style.width=(100*done/X.length)+'%';
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>check(b.dataset.c));
+  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hint(b.dataset.h));
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>$('s_'+b.dataset.s).classList.toggle('hide'));
+  document.querySelectorAll('.ansrow input').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter')check(inp.id.slice(3));});
+}
+function check(id){const x=X.find(q=>q.id===id),v=parse($('in_'+id).value),fb=$('fb_'+id);
+  if(v===null){fb.className='fb no';fb.textContent='לא הצלחתי לקרוא את המספר. נסו למשל 1.5 או 12000.';return;}
+  const ok=x.ans===0?Math.abs(v)<1e-9:Math.abs(v-x.ans)/Math.abs(x.ans)<=0.04;
+  if(ok){solved[id]=1;localStorage.setItem(KEY,JSON.stringify(solved));fb.className='fb ok';fb.innerHTML='✔ נכון! כל הכבוד.';
+    const c=$('c_'+id);c.classList.add('solved');const done=X.filter(q=>solved[q.id]).length;$('prog').textContent=`נפתרו ${done} מתוך ${X.length} תרגילים`;$('barI').style.width=(100*done/X.length)+'%';}
+  else{let t='✘ עדיין לא. ';if(x.ans!==0){const r=v/x.ans;
+      if(Math.abs(Math.log10(Math.abs(r))-Math.round(Math.log10(Math.abs(r))))<0.02&&Math.round(Math.log10(Math.abs(r)))!==0)t+='המספר נכון אבל הסדר גודל לא. בדקו המרת יחידות. ';
+      else if(Math.abs(r+1)<0.03)t+='הגודל נכון, אבל הסימן לא. ';}
+    fb.className='fb no';fb.textContent=t+'נסו שוב או קחו רמז.';}
+}
+const hc={};
+function hint(id){const x=X.find(q=>q.id===id);hc[id]=(hc[id]||0);if(hc[id]>=x.h.length)return;
+  $('h_'+id).insertAdjacentHTML('beforeend',`<div class="hint">רמז ${hc[id]+1}: ${x.h[hc[id]]}</div>`);hc[id]++;}
+$('lvChips').querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lvF=+b.dataset.lv;$('lvChips').querySelectorAll('[data-lv]').forEach(z=>z.classList.toggle('on',z===b));render();});
+$('reset').onclick=()=>{solved={};localStorage.removeItem(KEY);render();};
+render();
+</script>
+
+
+</body>
+</html>

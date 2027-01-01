@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותרים יחד: המנוף והמישור המשופע</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe2ea;--k:#CA8A04}*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:940px;margin:0 auto;padding:14px}.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+button{font:inherit;color:inherit}button.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer}button.b.main{background:#1d2433;color:#fff;border-color:#1d2433}button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}.tabs button.on{background:var(--k);border-color:var(--k);color:#fff}
+.os{display:flex;flex-wrap:wrap;gap:8px}.os button{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:500;min-height:44px}.os button:hover:enabled{border-color:var(--k)}.os button.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.os button.no{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.intro{margin:0 0 12px;color:#334155}.task{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:12px;font-size:1.1rem}.task p{margin:6px 0 0}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.tt b{color:var(--k)}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:10px}.step.dn{border-color:#86efac}.step p{margin:0 0 10px;font-weight:500}.no{unicode-bidi:isolate}.step p .no{background:#e2e8f0;border-radius:8px;padding:2px 9px;font-size:.82rem;font-weight:700;margin-inline-end:6px}.nr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nr input{direction:ltr;width:150px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font:600 17px Heebo}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px}.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.fin{background:#dcfce7;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>פותרים יחד: צעד אחר צעד</h1><a href="index.html">← חזרה להמנוף והמישור המשופע</a></header>
+<div class="wrap">
+ <p class="intro">בוחרים סוג תרגיל ופותרים אותו צעד אחר צעד. אחרי כל צעד נכון נפתח הצעד הבא. טעיתם? מקבלים הסבר ומנסים שוב. "תרגיל חדש" מחליף את המספרים.</p>
+ <div class="tabs" id="tabs"></div>
+ <div class="task"><div class="tt"><b id="ti"></b><button class="b" id="nw">תרגיל חדש ↻</button></div><p id="tx"></p></div>
+ <div id="st"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=x=>(+x.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}),E=s=>`<span class="eq">${s}</span>`,FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const EH=E('E<sub>h</sub>'),EK=E('E<sub>k</sub>'),HALF=FR('1','2');
+/* צעד: c = בחירה (o תשובות, הראשונה נכונה, w הסבר לכל שגויה) ; n = מספר */
+const KINDS=[
+{n:'איזון מנוף',f(){let F1,d1,d2,F2;do{F1=pick([20,30,40,50,60,80,120]);d1=pick([0.5,1,1.5,2,3]);d2=pick([0.5,1,1.5,2,2.5,3,4]);F2=F1*d1/d2;}while(d1===d2||Math.abs(F2*10-Math.round(F2*10))>1e-9);
+ const M=F1*d1,s=[
+ {q:'מה צריך להיות שווה בשני הצדדים כדי שהמנוף יהיה מאוזן?',o:['כוח כפול זרוע','הכוחות','הזרועות'],w:['','כוחות שווים מאזנים רק כשהזרועות שוות.','זרועות שוות מאזנות רק כשהכוחות שווים.'],y:E('F<sub>1</sub> · d<sub>1</sub> = F<sub>2</sub> · d<sub>2</sub>')},
+ {q:'חשבו את המכפלה "כוח כפול זרוע" בצד הידוע.',a:M,u:'N·m',h:`${F1} כפול ${F(d1)}.`,y:E(`F<sub>1</sub> · d<sub>1</sub> = ${F1} · ${F(d1)} = ${F(M)} N·m`)},
+ {q:'מה צריכה להיות המכפלה בצד השני?',a:M,u:'N·m',h:'במנוף מאוזן המכפלות שוות.',y:E(`F<sub>2</sub> · ${F(d2)} = ${F(M)} N·m`)},
+ {q:'חשבו את הכוח '+E('F<sub>2</sub>')+'.',a:F2,u:'N',h:`מחלקים את המכפלה בזרוע: ${F(M)} חלקי ${F(d2)}.`,y:E(`F<sub>2</sub> = ${F(M)} : ${F(d2)} = ${F(F2)} N`)},
+ {q:'בדיקת היגיון: הכוח הגדול יותר נמצא…',o:['על הזרוע הקצרה יותר','על הזרוע הארוכה יותר','אין קשר'],w:['','הפוך: כוח גדול על זרוע ארוכה היה מטה את המנוף.','יש קשר: המכפלות שוות, ולכן כוח גדול דורש זרוע קצרה.'],y:`כאן ${E(F(Math.max(F1,F2))+' N')} על הזרוע ${E(F(F1>F2?d1:d2)+' m')}, הקצרה.`}];
+ return{t:`על מנוף פועל כוח ${E(F1+' N')} במרחק ${E(F(d1)+' m')} מנקודת המשען. בצד השני פועל כוח ${E('F<sub>2</sub>')} במרחק ${E(F(d2)+' m')}. מה צריך להיות ${E('F<sub>2</sub>')} כדי שהמנוף יהיה מאוזן?`,s};}},
+{n:'נדנדה: איפה לשבת?',f(){let m1,d1,m2,d2;do{m1=pick([60,70,75,80,90]);d1=pick([0.6,0.8,1,1.2]);m2=pick([20,25,30,35,40]);d2=m1*d1/m2;}while(d2>3.5||Math.abs(d2*100-Math.round(d2*100))>1e-6);
+ const W1=m1*10,W2=m2*10,M=W1*d1,s=[
+ {q:'מה צריך להציב בכלל המנוף: מסה או משקל?',o:['משקל, בניוטון','מסה, בקילוגרמים','לא משנה'],w:['','הכלל עוסק בכוחות. מסה היא לא כוח.','אמנם כאן היחס יוצא זהה, אבל הכלל הוא על כוחות, ובתרגילים אחרים זה משנה.'],y:E('W = m · g')},
+ {q:'חשבו את המשקל של המבוגר.',a:W1,u:'N',h:`${m1} כפול 10.`,y:E(`W<sub>1</sub> = ${m1} · 10 = ${W1} N`)},
+ {q:'חשבו את המשקל של הילד.',a:W2,u:'N',h:`${m2} כפול 10.`,y:E(`W<sub>2</sub> = ${m2} · 10 = ${W2} N`)},
+ {q:'חשבו את המכפלה בצד של המבוגר.',a:M,u:'N·m',h:`${W1} כפול ${F(d1)}.`,y:E(`${W1} · ${F(d1)} = ${F(M)} N·m`)},
+ {q:'באיזה מרחק מהמרכז צריך הילד לשבת?',a:d2,u:'m',h:`${F(M)} חלקי ${W2}.`,y:E(`d<sub>2</sub> = ${F(M)} : ${W2} = ${F(d2)} m`)},
+ {q:'אם הילד יזוז עוד קצת רחוק מהמרכז, מה יקרה?',o:['הצד של הילד יירד','הצד של המבוגר יירד','כלום'],w:['','המכפלה בצד של הילד גדלה, לא קטנה.','הזרוע השתנתה, ולכן המכפלה השתנתה.'],y:'המכפלה בצד הילד גדלה, והצד שלו יורד.'}];
+ return{t:`מבוגר שמסתו ${m1} קילוגרם יושב על נדנדה במרחק ${F(d1)} מטר מהמרכז. ילד שמסתו ${m2} קילוגרם יושב בצד השני. באיזה מרחק מהמרכז צריך הילד לשבת כדי שהנדנדה תהיה מאוזנת? (${E('g = 10 N/kg')})`,s};}},
+{n:'לום ומריצה',f(){const lom=Math.random()<.5;let t,W,d2,d1,mass;
+ if(lom){mass=pick([40,50,60,80,90,120]);W=mass*10;d2=pick([0.1,0.15,0.2,0.25]);d1=pick([0.8,1,1.2,1.5]);
+  t=`בעזרת לום מרימים אבן שמסתה ${mass} קילוגרם. האבן נמצאת ${F(d2*100)} סנטימטר מנקודת המשען, והיד לוחצת ${F(d1)} מטר מנקודת המשען, בצד השני. באיזה כוח צריך ללחוץ? (${E('g = 10 N/kg')})`;}
+ else{mass=pick([30,40,50,60,80]);W=mass*10;d2=pick([0.3,0.4,0.5]);d1=pick([1.2,1.5,1.6]);
+  t=`במריצה יש חול שמסתו ${mass} קילוגרם. מרכז החול נמצא ${F(d2*100)} סנטימטר מציר הגלגל, והידיים מחזיקות ${F(d1)} מטר מהציר. באיזה כוח מרימים את הידיות? (${E('g = 10 N/kg')})`;}
+ const M=W*d2,F1=M/d1,k=d1/d2,s=[
+ {q:'איפה נקודת המשען?',o:[lom?'בנקודה שעליה הלום נשען':'בציר הגלגל',lom?'באבן':'בידיות',lom?'ביד':'בחול'],w:['',lom?'האבן היא המשא.':'הידיות הן המקום שבו מפעילים כוח.',lom?'היד מפעילה את הכוח.':'החול הוא המשא.'],y:lom?'הלום מסתובב סביב נקודת ההישען.':'המריצה מסתובבת סביב הגלגל.'},
+ {q:'חשבו את המשקל של המשא.',a:W,u:'N',h:`${mass} כפול 10.`,y:E(`W = ${mass} · 10 = ${W} N`)},
+ {q:'המירו את זרוע המשא למטרים.',a:d2,u:'m',h:'במטר 100 סנטימטרים.',y:E(`${F(d2*100)} cm = ${F(d2)} m`)},
+ {q:'חשבו את המכפלה בצד של המשא.',a:M,u:'N·m',h:`${W} כפול ${F(d2)}.`,y:E(`${W} · ${F(d2)} = ${F(M)} N·m`)},
+ {q:'חשבו את הכוח ביד.',a:F1,u:'N',h:`${F(M)} חלקי ${F(d1)}.`,y:E(`F<sub>1</sub> = ${F(M)} : ${F(d1)} = ${F(F1)} N`)},
+ {q:'פי כמה קטן הכוח ביד מהמשקל של המשא?',a:k,u:'',h:'היחס בין הזרועות, או משקל חלקי כוח.',y:E(`${W} : ${F(F1)} = ${F(d1)} : ${F(d2)} = ${F(k)}`)+'. את המחיר משלמים בדרך: היד זזה פי '+F(k)+' יותר.'}];
+ return{t,s};}},
+{n:'מישור משופע',f(){let W,h,L;do{W=pick([200,300,400,450,500,600,800,900,1200]);h=pick([0.5,0.6,0.8,1,1.2,1.5]);L=pick([2,2.4,3,4,5,6]);}while(L<=2*h||Math.abs(W*h/L*10-Math.round(W*h/L*10))>1e-9);
+ const Fp=W*h/L,s=[
+ {q:'מה נכון לגבי הכוח שצריך לאורך הרמפה (בלי חיכוך)?',o:['קטן מהמשקל','שווה למשקל','גדול מהמשקל'],w:['','זה הכוח בהרמה ישרה למעלה. ברמפה הוא קטן יותר.','הרמפה עוזרת, לא מפריעה.'],y:'הרמפה ארוכה מהגובה, ולכן הכוח קטן מהמשקל.'},
+ {q:'באיזו נוסחה מחשבים אותו?',o:[E('F = '+FR('W · h','L')),E('F = '+FR('W · L','h')),E('F = W · h · L')],w:['','כך הכוח יוצא גדול מהמשקל. הגובה והאורך הפוכים.','חסרה חלוקה. התוצאה לא יוצאת בניוטון.'],y:'משקל כפול גובה, חלקי אורך הרמפה.'},
+ {q:'חשבו את המכפלה '+E('W · h')+'.',a:W*h,u:'J',h:`${W} כפול ${F(h)}.`,y:E(`${W} · ${F(h)} = ${F(W*h)} J`)+' (זו גם העבודה של הרמה ישרה).'},
+ {q:'חשבו את הכוח לאורך הרמפה.',a:Fp,u:'N',h:`${F(W*h)} חלקי ${F(L)}.`,y:E(`F = ${F(W*h)} : ${F(L)} = ${F(Fp)} N`)},
+ {q:'פי כמה קטן הכוח מהמשקל?',a:W/Fp,u:'',h:'משקל חלקי הכוח, או אורך חלקי גובה.',y:E(`${W} : ${F(Fp)} = ${F(L)} : ${F(h)} = ${F(W/Fp)}`)},
+ {q:'ומה "משלמים"?',o:['דוחפים דרך ארוכה יותר','הארגז נעשה כבד יותר','לא משלמים כלום'],w:['','המשקל לא משתנה.','אין ארוחות חינם: העבודה לא קטנה.'],y:`דוחפים ${E(F(L)+' m')} במקום להרים ${E(F(h)+' m')}. ${E(`F · L = ${F(Fp)} · ${F(L)} = ${F(W*h)} J`)}, בדיוק כמו בהרמה ישרה.`}];
+ return{t:`מעלים ארגז שמשקלו ${E(W+' N')} לגובה ${E(F(h)+' m')} בעזרת רמפה שאורכה ${E(F(L)+' m')}, בלי חיכוך. איזה כוח צריך להפעיל לאורך הרמפה?`,s};}},
+{n:'אורך הרמפה',f(){let mass,h,Fm,L;do{mass=pick([60,75,80,90,100,120]);h=pick([0.3,0.4,0.5,0.6,0.75]);Fm=pick([50,60,75,80,100,120,150]);L=mass*10*h/Fm;}while(L<1.5||L>15||Math.abs(L*10-Math.round(L*10))>1e-9);
+ const W=mass*10,s=[
+ {q:'חשבו את המשקל של האדם עם הכיסא.',a:W,u:'N',h:`${mass} כפול 10.`,y:E(`W = ${mass} · 10 = ${W} N`)},
+ {q:'המירו את הגובה למטרים.',a:h,u:'m',h:'מחלקים ב-100.',y:E(`${F(h*100)} cm = ${F(h)} m`)},
+ {q:'איך מוצאים את אורך הרמפה מתוך '+E('F = '+FR('W · h','L'))+'?',o:[E('L = '+FR('W · h','F')),E('L = '+FR('F · h','W')),E('L = W · h · F')],w:['','כך יוצא מספר קטן מאוד. W ו-F הוחלפו.','צריך לחלק בכוח, לא להכפיל.'],y:'מחליפים בין L ל-F.'},
+ {q:'חשבו את אורך הרמפה הקצרה ביותר.',a:L,u:'m',h:`${W} כפול ${F(h)}, חלקי ${Fm}.`,y:E(`L = ${W} · ${F(h)} : ${Fm} = ${F(L)} m`)},
+ {q:'אם הרמפה תהיה ארוכה יותר, הכוח הדרוש יהיה…',o:['קטן יותר, וזה עוד יותר נוח','גדול יותר','אותו כוח'],w:['','רמפה ארוכה מתונה יותר, ולכן הכוח קטן.','הכוח תלוי באורך: '+E('F = W · h : L')+'.'],y:'לכן זה האורך ה<b>מינימלי</b>: כל רמפה ארוכה יותר גם מתאימה.'}];
+ return{t:`בונים רמפה לכיסא גלגלים לכניסה שגובהה ${F(h*100)} סנטימטר. המסה של האדם עם הכיסא ${mass} קילוגרם, והוא יכול לדחוף לכל היותר בכוח ${E(Fm+' N')}. מה האורך הקצר ביותר של הרמפה? (בלי חיכוך, ${E('g = 10 N/kg')})`,s};}}
+];
+let k=0,T,i;
+const h=location.hash.match(/^#(\d)$/);if(h&&KINDS[h[1]])k=+h[1];
+$('tabs').innerHTML=KINDS.map((x,j)=>`<button data-k="${j}">${x.n}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fresh();});
+$('nw').onclick=fresh;
+function parse(s){s=String(s).trim().replace(/\s/g,'');s=/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,''):s.replace(',','.');s=s.replace('−','-');if(!s)return null;const n=Number(s);return isNaN(n)?null:n;}
+function fresh(){T=KINDS[k].f();i=0;$('st').innerHTML='';$('tabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('ti').textContent=KINDS[k].n;$('tx').innerHTML=T.t;step();}
+function step(){
+  if(i>=T.s.length){$('st').insertAdjacentHTML('beforeend','<div class="fin"><b>פתרתם את כל התרגיל! 🎉</b> <button class="b main" id="again">עוד תרגיל כזה</button></div>');$('again').onclick=()=>{fresh();$('tabs').scrollIntoView();};return;}
+  const s=T.s[i],d=document.createElement('div');d.className='step';
+  d.innerHTML=`<p><span class="no">צעד ${i+1} מתוך ${T.s.length}</span> ${s.q}</p>`+(s.o?'<div class="os"></div>':`<div class="nr"><input inputmode="decimal" aria-label="תשובה"><span class="eq">${s.u}</span><button class="b main">בדיקה</button><button class="b hb">רמז</button></div>`)+'<div class="fb" hidden></div>';
+  $('st').appendChild(d);const fb=d.querySelector('.fb'),say=(ok,t)=>{fb.hidden=false;fb.className='fb '+(ok?'ok':'no');fb.innerHTML=t;};
+  const done=()=>{d.classList.add('dn');say(1,'<b>נכון.</b> '+s.y);d.querySelectorAll('button,input').forEach(x=>x.disabled=true);i++;step();d.nextElementSibling&&d.nextElementSibling.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  if(s.o){const ord=s.o.map((_,j)=>j).sort(()=>Math.random()-.5),os=d.querySelector('.os');ord.forEach(j=>{const b=document.createElement('button');b.innerHTML=s.o[j];b.dataset.j=j;b.onclick=()=>{if(j===0){b.classList.add('ok');done();}else{b.classList.add('no');say(0,s.w[j]||'נסו שוב.');}};os.appendChild(b);});}
+  else{const inp=d.querySelector('input'),ck=()=>{const v=parse(inp.value);if(v===null)return say(0,'כתבו מספר.');if(Math.abs(v-s.a)<=Math.abs(s.a)*.04)done();else{const r=v/s.a,l=Math.log10(Math.abs(r));say(0,v&&Math.abs(l-Math.round(l))<.01?'הספרות נכונות, אבל האפסים או הנקודה לא במקום. '+s.h:'עדיין לא. '+s.h);}};
+    d.querySelector('.main').onclick=ck;d.querySelector('.hb').onclick=()=>say(0,s.h);inp.onkeydown=e=>{if(e.key==='Enter')ck();};if(i)inp.focus({preventScroll:true});}
+}
+fresh();
+</script>
+
+
+
+</body>
+</html>

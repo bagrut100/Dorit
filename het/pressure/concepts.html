@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבינים: מושגי יסוד – לחץ</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#5b6478;--line:#e3e6ee;--a:#2563eb;--b:#7c3aed;--c:#0f766e;--d:#b45309;--e:#be123c;--f:#334155}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.toc a{text-decoration:none;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;color:#fff}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;margin-bottom:16px}
+section h2{font-size:21px;margin:12px 0 6px;padding-right:10px;border-right:6px solid var(--k)}
+h3{font-size:17px;margin:16px 0 4px;color:var(--k)}
+ol.pts{margin:4px 0;padding-right:24px}
+ol.pts li{margin:3px 0}
+ol.pts li::marker{font-weight:800;color:var(--k)}
+.def{background:#f6f7fb;border-right:4px solid var(--k);border-radius:8px;padding:8px 12px;margin:8px 0}
+.def b:first-child{color:var(--k)}
+.f{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:2px 10px;margin:2px 0}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+.trap{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px;margin:8px 0}
+.trap::before{content:"🪤 מלכודת: ";font-weight:800;color:#c2410c}
+.chk{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.chk h4{margin:4px 0;font-size:15px}
+details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 12px;margin:6px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:4px}
+details .a{color:#166534}
+table.u{border-collapse:collapse;margin:6px 0}
+table.u td{border:1px solid #e2e8f0;padding:4px 10px}
+.sA{--k:var(--a)}.sB{--k:var(--b)}.sC{--k:var(--c)}.sD{--k:var(--d)}.sE{--k:var(--e)}.sF{--k:var(--f)}
+@media print{header,.toc,.chk{display:none}section{break-inside:avoid-page}}
+ol.pts ul{margin:2px 0;padding-right:20px}
+.def{direction:rtl}
+.fig{margin:10px 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{color:#475569;font-size:.92rem}.def.big{font-size:1.5rem;text-align:center;font-weight:700}table.u th{border:1px solid #e2e8f0;padding:4px 10px;background:#f1f5f9;text-align:start}table.u .hl td{background:#ecfdf5;font-weight:700}section{overflow-x:auto}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}</style>
+</head>
+<body>
+<header><h1>מבינים: מושגי יסוד – לחץ</h1><a href="index.html">← חזרה ללחץ</a></header>
+<div class="wrap">
+<div class="intro">
+  כאן כל ההגדרות והכללים של הנושא "לחץ". קראו כל חלק, ובסופו ענו על השאלות של "בדקו את עצמכם" (לוחצים כדי לראות תשובה).
+  אותם כללים נבדקים במבחן בשלב "בודקים" ובתרגילים בשלב "לבד". נשתמש ב-<b>g = 10 ניוטון לכל קילוגרם</b>, ובצפיפות המים <b>ρ = 1,000 קילוגרם למטר מעוקב</b>.
+  <div class="toc">
+    <a href="#A" style="background:var(--a)">א. מהו לחץ</a>
+    <a href="#B" style="background:var(--b)">ב. יחידות שטח ולחץ</a>
+    <a href="#C" style="background:var(--c)">ג. מגדילים ומקטינים לחץ</a>
+    <a href="#D" style="background:var(--d)">ד. לחץ בנוזלים</a>
+    <a href="#E" style="background:var(--e)">ה. לחץ האוויר</a>
+    <a href="#F" style="background:var(--f)">ו. מכבש הידראולי</a>
+  </div>
+</div>
+
+<section id="A" class="sA">
+<h2>א. מהו לחץ</h2>
+<ol class="pts">
+  <li>אותו כוח יכול "לדקור" או "להתפזר". מה שקובע הוא <b>על איזה שטח</b> הכוח מתחלק.</li>
+  <li><b>לחץ</b> הוא הכוח שפועל על כל יחידת שטח:
+    <div class="def big"><span class="eq">P = <span class="fr"><i>F</i><i>A</i></span></span></div>
+    <span class="eq">P</span> הלחץ, <span class="eq">F</span> הכוח שמאונך למשטח (בניוטון), ו-<span class="eq">A</span> השטח (במטרים רבועים).</li>
+  <li><b>יחידה:</b> פסקל, <span class="eq">1 Pa = 1 N/m²</span>: כוח של ניוטון אחד על מטר רבוע אחד. זה לחץ קטן מאוד, ולכן משתמשים גם ב-<span class="eq">1 kPa = 1,000 Pa</span>.</li>
+  <li>גוף שמונח על רצפה לוחץ עליה בכוח ששווה ל<b>משקל</b> שלו: <span class="eq">F = m · g</span>.</li>
+  <li><b>דוגמה.</b> ארגז של <span class="eq">60 kg</span> מונח על שטח של <span class="eq">0.3 m²</span>: <span class="eq">F = 600 N</span>, ו-<span class="eq">P = 600 : 0.3 = 2,000 Pa</span>.</li>
+  <li>אותו כוח על שטח קטן פי 2 נותן לחץ גדול פי 2. כוח גדול פי 2 על אותו שטח נותן גם כן לחץ גדול פי 2.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 460 170" width="460" role="img" aria-label="לבנה על פאה גדולה ועל פאה קטנה"><g font-family="Heebo,sans-serif" font-size="13" font-weight="700" text-anchor="middle"><rect x="10" y="120" width="200" height="40" fill="#fde68a"/><rect x="30" y="95" width="160" height="30" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/><text x="110" y="150">שטח גדול: שוקעת מעט</text><rect x="250" y="120" width="200" height="40" fill="#fde68a"/><rect x="330" y="40" width="40" height="95" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/><text x="350" y="152" fill="#0f172a">שטח קטן: שוקעת עמוק</text></g></svg><figcaption>אותה לבנה, אותו משקל. על הפאה הקטנה הלחץ גדול יותר, והיא שוקעת עמוק יותר בחול.</figcaption></figure>
+<div class="trap">"לבנה שעומדת על הפאה הקטנה לוחצת בכוח גדול יותר." לא נכון. הכוח (המשקל) זהה בשני המצבים. רק השטח קטן, ולכן <b>הלחץ</b> גדול.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>כוח של 300 ניוטון פועל על שטח של 0.5 מטר רבוע. מה הלחץ?</summary><div class="a"><span class="eq">P = 300 : 0.5 = 600 Pa</span>.</div></details>
+<details><summary>השטח קטן פי 4 והכוח לא השתנה. מה קורה ללחץ?</summary><div class="a">הלחץ גדל פי 4.</div></details>
+</div>
+</section>
+
+<section id="B" class="sB">
+<h2>ב. יחידות שטח ולחץ</h2>
+<ol class="pts">
+  <li>בבעיות לחץ השטח ניתן הרבה פעמים ב<b>סנטימטרים רבועים</b>, אבל בנוסחה צריך <b>מטרים רבועים</b>.</li>
+  <li>במטר יש 100 סנטימטר, ולכן במטר רבוע יש <span class="eq">100 · 100 = 10,000</span> סנטימטרים רבועים:
+    <div class="def big"><span class="eq">1 m² = 10,000 cm²</span></div></li>
+  <li>כדי לעבור מ-<span class="eq">cm²</span> ל-<span class="eq">m²</span> <b>מחלקים ב-10,000</b>:
+    <table class="u"><tr><th>סנטימטרים רבועים</th><th>מטרים רבועים</th></tr>
+    <tr><td><span class="eq">200 cm²</span></td><td><span class="eq">0.02 m²</span></td></tr>
+    <tr><td><span class="eq">50 cm²</span></td><td><span class="eq">0.005 m²</span></td></tr>
+    <tr><td><span class="eq">1 cm²</span></td><td><span class="eq">0.0001 m²</span></td></tr></table></li>
+  <li><b>שטח מלבן:</b> אורך כפול רוחב. פאה של <span class="eq">20 cm × 10 cm</span>: <span class="eq">200 cm² = 0.02 m²</span>. אפשר גם להמיר קודם כל צלע: <span class="eq">0.2 m × 0.1 m = 0.02 m²</span>.</li>
+  <li><b>דוגמה.</b> ילד של <span class="eq">40 kg</span> עומד על שתי רגליים, כל כף רגל <span class="eq">200 cm²</span>. השטח: <span class="eq">400 cm² = 0.04 m²</span>. <span class="eq">P = 400 : 0.04 = 10,000 Pa = 10 kPa</span>.</li>
+</ol>
+<div class="trap">"במטר יש 100 סנטימטר, אז במטר רבוע יש 100 סנטימטר רבוע." לא נכון! ריבוע של מטר על מטר מכיל 100 שורות של 100 ריבועים: <span class="eq">10,000 cm²</span>. טעות כאן נותנת לחץ שגוי פי 100.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>כמה מטרים רבועים הם 500 סנטימטרים רבועים?</summary><div class="a"><span class="eq">500 : 10,000 = 0.05 m²</span>.</div></details>
+<details><summary>כמה פסקל הם 25 קילופסקל?</summary><div class="a"><span class="eq">25 · 1,000 = 25,000 Pa</span>.</div></details>
+<details><summary>משקל של 20 ניוטון על שטח של 40 סנטימטר רבוע. מה הלחץ?</summary><div class="a"><span class="eq">40 cm² = 0.004 m²</span>. <span class="eq">P = 20 : 0.004 = 5,000 Pa</span>.</div></details>
+</div>
+</section>
+
+<section id="C" class="sC">
+<h2>ג. מגדילים ומקטינים לחץ</h2>
+<table class="u"><tr><th>רוצים לחץ <b>גדול</b>: שטח קטן</th><th>רוצים לחץ <b>קטן</b>: שטח גדול</th></tr>
+<tr><td>להב חד של סכין</td><td>נעלי שלג ומגלשיים</td></tr>
+<tr><td>מחט, מסמר, נעץ</td><td>זחלים של טרקטור וטנק</td></tr>
+<tr><td>שיניים חדות של כרישים</td><td>רצועות רחבות לתיק</td></tr>
+<tr><td>עקב דק (שוקע בדשא)</td><td>יסודות רחבים לבניין</td></tr></table>
+<ol class="pts">
+  <li><b>סכין חדה</b>: השטח של הלהב זעיר, ולכן גם כוח קטן של היד נותן לחץ עצום שחותך.</li>
+  <li><b>נעלי שלג</b>: המשקל לא השתנה, אבל הוא מתחלק על שטח גדול. הלחץ קטן, והשלג מחזיק.</li>
+  <li><b>מיטת מסמרים</b>: על מסמר אחד כל המשקל על חוד קטן מאוד, וזה כואב. על מאות מסמרים השטח הכולל גדל פי מאות, והלחץ על כל נקודה קטן.</li>
+  <li><b>דוגמה.</b> אישה של <span class="eq">60 kg</span> עומדת רגע על עקב אחד של <span class="eq">1 cm²</span>: <span class="eq">P = 600 : 0.0001 = 6,000,000 Pa</span>. פיל של <span class="eq">5,000 kg</span> על ארבע רגליים של <span class="eq">0.1 m²</span> כל אחת: <span class="eq">P = 50,000 : 0.4 = 125,000 Pa</span>. העקב לוחץ יותר מהפיל!</li>
+  <li>כשאדם עומד על <b>רגל אחת</b> השטח קטן פי 2, והלחץ גדל פי 2.</li>
+</ol>
+<div class="trap">"נעלי שלג מקטינות את המשקל." לא נכון. המשקל זהה. הנעליים מגדילות את השטח, ולכן רק הלחץ קטן.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>למה לטרקטור שעובד בבוץ שמים זחלים ולא גלגלים?</summary><div class="a">לזחלים שטח מגע גדול בהרבה. אותו משקל על שטח גדול נותן לחץ קטן, והטרקטור לא שוקע.</div></details>
+<details><summary>למה קל יותר לנעוץ נעץ מאשר בורג בלי חוד?</summary><div class="a">לחוד של הנעץ שטח זעיר. אותו כוח של האצבע נותן לחץ גדול מאוד שחודר לעץ.</div></details>
+</div>
+</section>
+
+<section id="D" class="sD">
+<h2>ד. לחץ בנוזלים</h2>
+<ol class="pts">
+  <li>גם נוזל לוחץ, בגלל <b>המשקל של הנוזל שמעל</b>. ככל שיורדים <b>עמוק</b> יותר, יש יותר נוזל מעל, והלחץ <b>גדל</b>.</li>
+  <li>הלחץ של נוזל בעומק <span class="eq">h</span>:
+    <div class="def big"><span class="eq">P = ρ · g · h</span></div>
+    <span class="eq">ρ</span> (רו) היא הצפיפות של הנוזל (מים: <span class="eq">1,000 kg/m³</span>), <span class="eq">g = 10 N/kg</span>, ו-<span class="eq">h</span> העומק במטרים מתחת לפני הנוזל.</li>
+  <li>במים: <span class="eq">1,000 · 10 = 10,000</span>. כלומר <b>כל מטר עומק מוסיף 10,000 פסקל</b>, וכל 10 מטר מוסיפים <span class="eq">100,000 Pa</span>, בערך לחץ האוויר.</li>
+  <li><b>דוגמה.</b> צוללן בעומק <span class="eq">15 m</span>: <span class="eq">P = 1,000 · 10 · 15 = 150,000 Pa</span> (בלי לחץ האוויר).</li>
+  <li>בנקודה מסוימת הנוזל לוחץ <b>שווה לכל הכיוונים</b>: למטה, למעלה ולצדדים.</li>
+  <li>הלחץ תלוי <b>רק בעומק ובסוג הנוזל</b>, לא בצורת הכלי ולא בכמות המים שבצדדים. בעומק 2 מטר בבריכה ובעומק 2 מטר בים, הלחץ של המים זהה.</li>
+  <li>בחיים: <b>סכר</b> עבה בתחתית, כי שם הלחץ הכי גדול. <b>אינפוזיה</b> תולים גבוה מעל היד. <b>מגדל מים</b> גבוה מהבתים כדי שהמים יגיעו לברזים.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 360 220" width="360" role="img" aria-label="בקבוק עם שלושה חורים והסילונים"><g font-family="Heebo,sans-serif" font-size="13" font-weight="700"><rect x="60" y="20" width="90" height="180" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/><line x1="60" y1="35" x2="150" y2="35" stroke="#0369a1" stroke-dasharray="4 3"/><g fill="none" stroke="#0284c7" stroke-width="4"><path d="M150 70q30 0 55 60"/><path d="M150 120q60 0 95 80"/><path d="M150 170q90 0 140 30"/></g><text x="215" y="80" fill="#0f172a">עומק קטן: סילון חלש</text><text x="235" y="150" fill="#0f172a">עמוק יותר</text><text x="255" y="190" fill="#0f172a">הכי עמוק: הכי חזק</text><line x1="40" y1="200" x2="330" y2="200" stroke="#334155" stroke-width="2"/></g></svg><figcaption>ככל שהחור עמוק יותר, הלחץ גדול יותר והסילון חזק יותר.</figcaption></figure>
+<div class="trap">"במיכל רחב הלחץ בתחתית גדול יותר, כי יש בו יותר מים." לא נכון. בנוזל הלחץ תלוי רק בעומק. מיכל רחב ומיכל צר עם אותו גובה מים: אותו לחץ בתחתית.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>מה לחץ המים בעומק 4 מטר בבריכה?</summary><div class="a"><span class="eq">P = 1,000 · 10 · 4 = 40,000 Pa</span>.</div></details>
+<details><summary>צוללן ירד מעומק 5 מטר לעומק 10 מטר. מה קרה ללחץ המים עליו?</summary><div class="a">העומק גדל פי 2, ולכן לחץ המים גדל פי 2: מ-<span class="eq">50,000 Pa</span> ל-<span class="eq">100,000 Pa</span>.</div></details>
+<details><summary>למה סכר בנוי עבה בתחתית?</summary><div class="a">בתחתית העומק הכי גדול, ולכן לחץ המים הכי גדול. שם הקיר צריך להיות הכי חזק.</div></details>
+</div>
+</section>
+
+<section id="E" class="sE">
+<h2>ה. לחץ האוויר</h2>
+<ol class="pts">
+  <li>גם לאוויר יש משקל. אנחנו חיים ב"תחתית של ים של אוויר", והאוויר שמעלינו לוחץ עלינו.</li>
+  <li><b>הלחץ האטמוספרי</b> ליד פני הים הוא בערך <span class="eq">100,000 Pa = 100 kPa</span>. זה כמו משקל של <span class="eq">10 t</span> על כל מטר רבוע!</li>
+  <li>לא נמעכים, כי הלחץ פועל <b>שווה לכל הכיוונים</b>, וגם בתוך הגוף יש לחץ שמאזן אותו.</li>
+  <li>ככל ש<b>עולים גבוה</b>, יש פחות אוויר מעלינו, והלחץ <b>קטן</b>. בפסגת האוורסט הוא בערך שליש מהלחץ ליד הים.</li>
+  <li>תופעות:
+    <ul><li><b>קשית:</b> מוצצים ומקטינים את הלחץ בתוך הקשית. לחץ האוויר על פני המשקה דוחף אותו למעלה.</li>
+    <li><b>וו עם פטמת גומי:</b> מוציאים את האוויר מתחת לגומי. לחץ האוויר מבחוץ מצמיד אותו לקיר.</li>
+    <li><b>פחית נמעכת:</b> מחממים מעט מים בפחית והופכים אותה לתוך מים קרים. האדים מתעבים, הלחץ בפנים יורד, ולחץ האוויר בחוץ מועך אותה.</li>
+    <li><b>אוזניים במטוס ובמעלית מהירה:</b> הלחץ בחוץ משתנה מהר, ולוקח לגוף זמן להשוות את הלחץ בתוך האוזן.</li>
+    <li><b>רתיחה בהרים:</b> בלחץ נמוך מים רותחים בפחות מ-<span class="eq">100°C</span>, ולכן קשה לבשל שם פסטה.</li></ul></li>
+  <li><b>צלילה:</b> בעומק <span class="eq">h</span> במים פועלים גם לחץ האוויר וגם לחץ המים: <span class="eq">P = 100,000 + 10,000 · h</span> (בפסקל). בעומק 10 מטר הלחץ הכולל כבר כפול מאשר על החוף.</li>
+</ol>
+<div class="trap">"הקשית מושכת את המשקה למעלה." לא בדיוק. היניקה רק מקטינה את הלחץ בתוך הקשית. מה שדוחף את המשקה למעלה הוא לחץ האוויר על פני המשקה בכוס.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>מה קורה ללחץ האוויר כשמטפסים על הר?</summary><div class="a">הוא קטן, כי יש פחות אוויר מעלינו.</div></details>
+<details><summary>מה הלחץ הכולל על צוללן בעומק 20 מטר (כולל לחץ האוויר)?</summary><div class="a"><span class="eq">100,000 + 10,000 · 20 = 300,000 Pa</span>, פי 3 מאשר על החוף.</div></details>
+</div>
+</section>
+
+<section id="F" class="sF">
+<h2>ו. מכבש הידראולי</h2>
+<ol class="pts">
+  <li>כשלוחצים על נוזל סגור, <b>הלחץ עובר בשווה לכל מקום בנוזל</b> (חוק פסקל).</li>
+  <li>במכבש הידראולי יש שתי בוכנות מחוברות בשמן: קטנה (<span class="eq">A₁</span>) וגדולה (<span class="eq">A₂</span>). הלחץ על שתיהן זהה:
+    <div class="def big"><span class="eq"><span class="fr"><i>F₁</i><i>A₁</i></span> = <span class="fr"><i>F₂</i><i>A₂</i></span></span></div></li>
+  <li>לכן <b>הכוח גדל פי כמה שהשטח גדל</b>: <span class="eq">F₂ = F₁ · <span class="fr"><i>A₂</i><i>A₁</i></span></span>.</li>
+  <li><b>דוגמה.</b> לוחצים <span class="eq">200 N</span> על בוכנה של <span class="eq">0.01 m²</span>. הלחץ בשמן: <span class="eq">20,000 Pa</span>. על בוכנה של <span class="eq">0.5 m²</span>: <span class="eq">F₂ = 20,000 · 0.5 = 10,000 N</span>, מספיק להרים מכונית של <span class="eq">1,000 kg</span>.</li>
+  <li>יחס השטחים אפשר לחשב גם בסנטימטרים רבועים, כי היחידות מצטמצמות: <span class="eq">A₂ : A₁</span> זה אותו מספר.</li>
+  <li><b>אין ארוחות חינם:</b> כדי להרים את הבוכנה הגדולה בסנטימטר אחד, צריך לדחוף את הקטנה מרחק גדול פי כמה שהשטח גדול.</li>
+  <li>שימושים: מגבה במוסך, בלמים של מכונית, מחפר, כיסא של ספר.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 420 180" width="420" role="img" aria-label="מכבש הידראולי"><defs><marker id="hp" markerWidth="6" markerHeight="6" viewBox="0 0 9 9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#be123c"/></marker></defs><g font-family="Heebo,sans-serif" font-size="13" font-weight="700" text-anchor="middle"><path d="M60 60v100h300V50" fill="none" stroke="#334155" stroke-width="3"/><path d="M90 60v70h180V50" fill="none" stroke="#334155" stroke-width="3"/><rect x="62" y="80" width="26" height="78" fill="#fcd34d"/><rect x="88" y="130" width="182" height="28" fill="#fcd34d"/><rect x="270" y="70" width="88" height="88" fill="#fcd34d"/><rect x="60" y="72" width="30" height="8" fill="#475569"/><rect x="270" y="62" width="90" height="8" fill="#475569"/><path d="M75 20V66" stroke="#be123c" stroke-width="4" marker-end="url(#hp)"/><path d="M315 58V14" stroke="#be123c" stroke-width="6" marker-end="url(#hp)"/><text x="40" y="30">F₁ קטן</text><text x="370" y="22">F₂ גדול</text><text x="75" y="176">A₁</text><text x="315" y="176">A₂</text></g></svg><figcaption>אותו לחץ בכל השמן. על הבוכנה הגדולה הכוח גדול פי כמה שהשטח שלה גדול.</figcaption></figure>
+<h3>איך פותרים תרגיל בלחץ, צעד אחר צעד</h3>
+<ol class="pts">
+  <li><b>הכוח:</b> אם נתונה מסה, מחשבים משקל: <span class="eq">F = m · g</span>.</li>
+  <li><b>השטח:</b> שטח המגע (כמה רגליים? איזו פאה?) והמרה ל-<span class="eq">m²</span>: מחלקים ב-10,000.</li>
+  <li><b>נוסחה:</b> מוצק: <span class="eq">P = F : A</span>. נוזל: <span class="eq">P = ρ · g · h</span>. מכבש: <span class="eq">F₁ : A₁ = F₂ : A₂</span>.</li>
+  <li><b>בדיקה:</b> שטח קטן, לחץ גדול. יותר עמוק, יותר לחץ.</li>
+</ol>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>שטח הבוכנה הגדולה גדול פי 50 משטח הקטנה. לוחצים 100 ניוטון על הקטנה. מה הכוח על הגדולה?</summary><div class="a"><span class="eq">100 · 50 = 5,000 N</span>.</div></details>
+<details><summary>האם המכבש "מייצר" עבודה בחינם?</summary><div class="a">לא. את הבוכנה הקטנה צריך לדחוף מרחק ארוך פי 50, כדי שהגדולה תעלה מעט.</div></details>
+</div>
+</section>
+
+</div>
+</body>
+</html>

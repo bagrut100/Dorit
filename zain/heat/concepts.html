@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבינים: מושגי יסוד בחום, טמפרטורה ומעבר חום</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mute:#5b6478;--line:#e3e6ee;--a:#2563eb;--b:#7c3aed;--c:#0f766e;--d:#b45309;--e:#be123c;--f:#334155}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7}
+header{padding:12px 18px;background:#1d2433;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:#fde68a;text-decoration:none;font-weight:700;font-size:14px}
+h1{font-size:20px;margin:0;font-weight:800}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.toc a{text-decoration:none;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;color:#fff}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;margin-bottom:16px}
+section h2{font-size:21px;margin:12px 0 6px;padding-right:10px;border-right:6px solid var(--k)}
+h3{font-size:17px;margin:16px 0 4px;color:var(--k)}
+ol.pts{margin:4px 0;padding-right:24px}
+ol.pts li{margin:3px 0}
+ol.pts li::marker{font-weight:800;color:var(--k)}
+.def{background:#f6f7fb;border-right:4px solid var(--k);border-radius:8px;padding:8px 12px;margin:8px 0}
+.def b:first-child{color:var(--k)}
+.f{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:2px 10px;margin:2px 0}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+.trap{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px;margin:8px 0}
+.trap::before{content:"🪤 מלכודת: ";font-weight:800;color:#c2410c}
+.chk{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.chk h4{margin:4px 0;font-size:15px}
+details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 12px;margin:6px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:4px}
+details .a{color:#166534}
+table.u{border-collapse:collapse;margin:6px 0}
+table.u td{border:1px solid #e2e8f0;padding:4px 10px}
+.sA{--k:var(--a)}.sB{--k:var(--b)}.sC{--k:var(--c)}.sD{--k:var(--d)}.sE{--k:var(--e)}.sF{--k:var(--f)}
+@media print{header,.toc,.chk{display:none}section{break-inside:avoid-page}}
+ol.pts ul{margin:2px 0;padding-right:20px}
+.def{direction:rtl}
+.fig{margin:10px 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{color:#475569;font-size:.92rem}.def.big{font-size:1.5rem;text-align:center;font-weight:700}table.u th{border:1px solid #e2e8f0;padding:4px 10px;background:#f1f5f9;text-align:start}table.u .hl td{background:#ecfdf5;font-weight:700}section{overflow-x:auto}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:1.5px solid currentColor}</style>
+</head>
+<body>
+<header><h1>מבינים: מושגי יסוד בחום, טמפרטורה ומעבר חום</h1><a href="index.html">← חזרה לחום וטמפרטורה</a></header>
+<div class="wrap">
+<div class="intro">
+  כאן כל ההגדרות והכללים של הנושא "חום, טמפרטורה ומעבר חום". קראו כל חלק, ובסופו ענו על השאלות של "בדקו את עצמכם" (לוחצים כדי לראות תשובה).
+  טמפרטורה מודדים במעלות צלזיוס (<span class="eq">°C</span>), וחום, כמו כל אנרגיה, בג'אול (<span class="eq">J</span>).
+  <div class="toc">
+    <a href="#A" style="background:var(--a)">א. חום עובר מחם לקר</a>
+    <a href="#B" style="background:var(--b)">ב. מודל החלקיקים וטמפרטורה</a>
+    <a href="#C" style="background:var(--c)">ג. טמפרטורה ואנרגיה תרמית</a>
+    <a href="#D" style="background:var(--d)">ד. ערבוב מים</a>
+    <a href="#E" style="background:var(--e)">ה. שלוש דרכים למעבר חום</a>
+    <a href="#F" style="background:var(--f)">ו. בידוד וגרף התקררות</a>
+  </div>
+</div>
+
+<section id="A" class="sA">
+<h2>א. חום עובר מחם לקר</h2>
+<ol class="pts">
+  <li><b>חום</b> הוא אנרגיה שעוברת מגוף לגוף בגלל הבדל בטמפרטורה.
+    <div class="def"><b>הכלל:</b> חום עובר תמיד <b>מהגוף החם אל הגוף הקר</b>, אף פעם לא להפך (אם לא משקיעים אנרגיה, כמו במקרר).</div></li>
+  <li>הגוף החם מתקרר, והגוף הקר מתחמם.</li>
+  <li>החום עובר עד שהטמפרטורות <b>משתוות</b>. מצב כזה נקרא <b>שיווי משקל תרמי</b>, ואז מעבר החום נפסק.</li>
+  <li><b>דוגמה.</b> כפית מתכת בתה חם: חום עובר מהתה לכפית. אחרי זמן מה לכפית ולתה אותה טמפרטורה.</li>
+  <li>כשמחזיקים קוביית קרח, חום עובר <b>מהיד לקרח</b>. היד מתקררת כי היא מוסרת חום, והקרח נמס כי הוא מקבל חום.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 560 140" width="560" role="img" aria-label="חום עובר מגוף חם לגוף קר"><defs><marker id="ha" markerWidth="6" markerHeight="6" viewBox="0 0 9 9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#2563eb"/></marker></defs><g font-family="Heebo,sans-serif" font-weight="700" text-anchor="middle"><rect x="360" y="30" width="170" height="80" rx="14" fill="#fecaca"/><text x="445" y="65" font-size="16">גוף חם</text><text x="445" y="90" font-size="14" direction="ltr">80°C</text><rect x="30" y="30" width="170" height="80" rx="14" fill="#bfdbfe"/><text x="115" y="65" font-size="16">גוף קר</text><text x="115" y="90" font-size="14" direction="ltr">20°C</text><text x="280" y="50" font-size="15">חום</text></g><path d="M350 70H215" stroke="#2563eb" stroke-width="6" marker-end="url(#ha)"/></svg><figcaption>החום עובר מהחם לקר, עד ששניהם באותה טמפרטורה.</figcaption></figure>
+<div class="trap">"הקרח מעביר קור ליד." אין דבר כזה "קור" שעובר. עובר רק חום, מהחם לקר. מרגישים קור כי היד <b>מאבדת</b> חום.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>מכניסים בקבוק מים חמים לקערה עם מים קרים. לאן עובר החום, ומתי הוא מפסיק לעבור?</summary><div class="a">מהבקבוק החם אל המים הקרים. הוא מפסיק לעבור כשהטמפרטורות משתוות.</div></details>
+<details><summary>שוכחים קפה של <span class="eq">90°C</span> בחדר של <span class="eq">24°C</span> ליום שלם. מה תהיה טמפרטורת הקפה בערב?</summary><div class="a"><span class="eq">24°C</span>, טמפרטורת החדר. בחדר יש המון אוויר, ולכן הטמפרטורה שלו כמעט לא משתנה.</div></details>
+</div>
+</section>
+
+<section id="B" class="sB">
+<h2>ב. מודל החלקיקים וטמפרטורה</h2>
+<ol class="pts">
+  <li>כל חומר בנוי מ<b>חלקיקים</b> זעירים שנמצאים <b>כל הזמן בתנועה</b>.</li>
+  <li>ככל שהחומר <b>חם יותר</b>, החלקיקים שלו <b>זזים מהר יותר</b>.
+    <div class="def"><b>טמפרטורה</b> מראה עד כמה החומר חם או קר, כלומר כמה מהר זזים החלקיקים שלו בממוצע. מודדים אותה ב<b>מדחום</b>, במעלות צלזיוס (<span class="eq">°C</span>).</div></li>
+  <li>נקודות חשובות בסולם צלזיוס: המים <b>קופאים</b> ב-<span class="eq">0°C</span> ו<b>רותחים</b> ב-<span class="eq">100°C</span>. טמפרטורת הגוף שלנו כ-<span class="eq">37°C</span>.</li>
+  <li><b>למה חום עובר מחם לקר?</b> החלקיקים המהירים של הגוף החם מתנגשים בחלקיקים האיטיים של הגוף הקר ומזרזים אותם. כך החלקיקים החמים מאטים והקרים מאיצים, עד שהמהירויות משתוות.</li>
+  <li><b>מצבי צבירה:</b> במוצק החלקיקים צפופים ורק רוטטים במקום. בנוזל הם צפופים אבל מחליקים זה ליד זה. בגז הם רחוקים וזזים הכי מהר. חימום יכול להפוך מוצק לנוזל (התכה) ונוזל לגז (רתיחה, התאדות).</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 560 150" width="560" role="img" aria-label="חלקיקים במים קרים ובמים חמים"><defs><marker id="pa" markerWidth="5" markerHeight="5" viewBox="0 0 9 9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#334155"/></marker></defs><g font-family="Heebo,sans-serif" font-weight="700" text-anchor="middle" font-size="14"><rect x="320" y="10" width="220" height="110" rx="10" fill="#fee2e2"/><text x="430" y="140">מים חמים: חלקיקים מהירים</text><rect x="20" y="10" width="220" height="110" rx="10" fill="#dbeafe"/><text x="130" y="140">מים קרים: חלקיקים איטיים</text></g><g fill="#7c3aed"><circle cx="360" cy="40" r="7"/><circle cx="420" cy="80" r="7"/><circle cx="480" cy="40" r="7"/><circle cx="500" cy="95" r="7"/><circle cx="60" cy="40" r="7"/><circle cx="120" cy="80" r="7"/><circle cx="180" cy="40" r="7"/><circle cx="200" cy="95" r="7"/></g><g stroke="#334155" stroke-width="2.5" marker-end="url(#pa)"><path d="M368 40h40"/><path d="M412 80l-40 20"/><path d="M488 40l30-20"/><path d="M492 95h-45"/><path d="M68 40h12"/><path d="M112 80l-10 6"/><path d="M188 40l8-6"/><path d="M192 95h-12"/></g></svg><figcaption>אורך החץ מראה את מהירות החלקיק. במים החמים החלקיקים מהירים יותר.</figcaption></figure>
+<div class="trap">"כשהמים רותחים והטמפרטורה עולה עוד ועוד." לא. כל עוד המים רותחים, הטמפרטורה שלהם נשארת <span class="eq">100°C</span>. האנרגיה שנכנסת הופכת את המים לאדים.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>מה קורה לחלקיקים של גוף כשמחממים אותו?</summary><div class="a">הם זזים מהר יותר.</div></details>
+<details><summary>באיזה מצב צבירה החלקיקים רחוקים זה מזה וזזים הכי מהר?</summary><div class="a">בגז.</div></details>
+</div>
+</section>
+
+<section id="C" class="sC">
+<h2>ג. טמפרטורה ואנרגיה תרמית</h2>
+<ol class="pts">
+  <li><b>אנרגיה תרמית</b> היא כל האנרגיה של תנועת החלקיקים בגוף. היא תלויה גם בטמפרטורה וגם ב<b>כמות החומר</b>.</li>
+  <li><b>דוגמה.</b> בכוס יש מים ב-<span class="eq">80°C</span>, ובאמבטיה מים ב-<span class="eq">38°C</span>. הטמפרטורה בכוס גבוהה יותר, אבל <b>באמבטיה יש הרבה יותר אנרגיה תרמית</b>, כי יש בה פי מאות יותר מים.</li>
+  <li>באותה טמפרטורה, בגוף גדול יותר יש יותר אנרגיה תרמית: בקומקום מלא מים רותחים יש יותר אנרגיה תרמית מבכוס מים רותחים, אף ששניהם ב-<span class="eq">100°C</span>.</li>
+  <li>שלוש מילים שונות:
+    <table class="u"><tr><th>מילה</th><th>מה היא אומרת</th><th>יחידה</th></tr>
+    <tr><td><b>טמפרטורה</b></td><td>כמה חם או קר (כמה מהר זזים החלקיקים)</td><td><span class="eq">°C</span></td></tr>
+    <tr><td><b>אנרגיה תרמית</b></td><td>כמה אנרגיה של תנועת חלקיקים יש בגוף</td><td><span class="eq">J</span></td></tr>
+    <tr><td><b>חום</b></td><td>אנרגיה שעוברת מגוף חם לגוף קר</td><td><span class="eq">J</span></td></tr></table></li>
+  <li>בכלי מבודד, <b>כל החום שהגוף החם מסר, הגוף הקר קיבל</b>. אם התה מסר <span class="eq">500 J</span> לכפית, הכפית קיבלה <span class="eq">500 J</span>.</li>
+</ol>
+<div class="trap">"לכוס המים החמים יש יותר חום מאשר לאמבטיה." לכוס טמפרטורה גבוהה יותר, אבל לאמבטיה הרבה יותר אנרגיה תרמית. אל תבלבלו בין "חם יותר" לבין "יותר אנרגיה".</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>באיזו יחידה מודדים טמפרטורה, ובאיזו חום?</summary><div class="a">טמפרטורה במעלות צלזיוס, <span class="eq">°C</span>. חום, כמו כל אנרגיה, בג'אול, <span class="eq">J</span>.</div></details>
+<details><summary>בכוס ובקומקום מים רותחים. במה יש יותר אנרגיה תרמית?</summary><div class="a">בקומקום, כי יש בו יותר מים באותה טמפרטורה.</div></details>
+</div>
+</section>
+
+<section id="D" class="sD">
+<h2>ד. ערבוב מים</h2>
+<ol class="pts">
+  <li>כשמערבבים מים חמים ומים קרים, חום עובר מהחמים לקרים. הטמפרטורה הסופית נמצאת <b>בין</b> שתי הטמפרטורות.</li>
+  <li><b>כמויות שוות:</b> המים החמים יורדים בדיוק כמו שהקרים עולים, והתוצאה היא <b>הממוצע</b>:
+    <div class="def big"><span class="eq">T = (T<sub>1</sub> + T<sub>2</sub>) : 2</span></div>
+    <b>דוגמה.</b> <span class="eq">1 kg</span> מים ב-<span class="eq">80°C</span> עם <span class="eq">1 kg</span> מים ב-<span class="eq">20°C</span>: <span class="eq">(80 + 20) : 2 = 50°C</span>. החמים ירדו ב-30 מעלות, והקרים עלו ב-30 מעלות.</li>
+  <li><b>כמויות שונות:</b> התוצאה קרובה יותר לטמפרטורה של <b>הכמות הגדולה</b>. מחשבים <b>ממוצע משוקלל</b>: מדמיינים כל קילוגרם בנפרד ולוקחים ממוצע של כולם.
+    <div class="def"><b>דוגמה.</b> <span class="eq">2 kg</span> מים ב-<span class="eq">20°C</span> ועוד <span class="eq">1 kg</span> ב-<span class="eq">80°C</span>: <span class="eq">(20 + 20 + 80) : 3 = 120 : 3 = 40°C</span>.</div></li>
+  <li><b>בדיקה:</b> במסות שוות, הירידה של החמים שווה לעלייה של הקרים. במסות שונות, הכמות הקטנה משתנה יותר: בדוגמה המים החמים (<span class="eq">1 kg</span>) ירדו ב-40 מעלות, והקרים (<span class="eq">2 kg</span>) עלו רק ב-20 מעלות.</li>
+  <li>באותה דרך: שני גושי ברזל <b>זהים</b> בקופסה מבודדת. אם גוש א ירד ב-15 מעלות, גוש ב עלה ב-15 מעלות.</li>
+</ol>
+<div class="trap">"מערבבים מים ב-<span class="eq">30°C</span> עם מים ב-<span class="eq">50°C</span> ומקבלים <span class="eq">80°C</span>." טמפרטורות לא מחברים! התוצאה תמיד בין השתיים. כאן, בכמויות שוות, <span class="eq">40°C</span>.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>מערבבים כמויות שוות של מים ב-<span class="eq">70°C</span> וב-<span class="eq">30°C</span>. מה הטמפרטורה הסופית?</summary><div class="a"><span class="eq">(70 + 30) : 2 = 50°C</span>.</div></details>
+<details><summary>מערבבים <span class="eq">3 kg</span> מים ב-<span class="eq">20°C</span> עם <span class="eq">1 kg</span> מים ב-<span class="eq">60°C</span>. מה הטמפרטורה הסופית?</summary><div class="a"><span class="eq">(3 · 20 + 60) : 4 = 120 : 4 = 30°C</span>. קרוב יותר ל-20, כי יש יותר מים קרים.</div></details>
+</div>
+</section>
+
+<section id="E" class="sE">
+<h2>ה. שלוש דרכים למעבר חום</h2>
+<table class="u"><tr><th>דרך</th><th>איך זה קורה</th><th>איפה</th><th>דוגמה</th></tr>
+<tr><td><b>הולכה</b></td><td>החלקיקים מתנגשים ומעבירים את התנועה לשכנים, בלי שהחומר זז ממקומו</td><td>בעיקר במוצקים</td><td>כפית מתחממת בתה, ידית של סיר</td></tr>
+<tr><td><b>הסעה</b></td><td>נוזל או גז חם עולה למעלה, והקר יורד ותופס את מקומו. נוצר זרם</td><td>נוזלים וגזים</td><td>מים בסיר על האש, מזגן ותנור בחדר</td></tr>
+<tr><td><b>קרינה</b></td><td>החום עובר כקרינה, בלי חומר בכלל. עוברת גם בריק</td><td>גם בריק (חלל)</td><td>חום השמש, חום ממדורה</td></tr></table>
+<ol class="pts">
+  <li><b>מוליכי חום</b> מעבירים חום טוב בהולכה: מתכות (נחושת, אלומיניום, ברזל). <b>מבודדים</b> מעבירים חום רע: עץ, פלסטיק, צמר, קלקר, ו<b>אוויר</b> שלא זז.</li>
+  <li>בבוקר קר ספסל מתכת מרגיש קר יותר מספסל עץ, אף שלשניהם אותה טמפרטורה. המתכת מוליכה את החום מהיד מהר, ולכן היד מתקררת מהר.</li>
+  <li><b>הסעה:</b> לכן <b>מזגן</b> שמים גבוה (האוויר הקר יורד), ו<b>תנור חימום</b> נמוך (האוויר החם עולה).</li>
+  <li><b>קרינה:</b> גופים <b>כהים</b> קולטים קרינה טוב ומתחממים מהר. גופים <b>בהירים ומבריקים</b> מחזירים אותה. לכן בקיץ עדיף ללבוש בגדים בהירים, ולוחות של דוד שמש צבועים שחור.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 560 170" width="560" role="img" aria-label="זרמי הסעה בחדר"><defs><marker id="ca" markerWidth="6" markerHeight="6" viewBox="0 0 9 9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#be123c"/></marker><marker id="cb" markerWidth="6" markerHeight="6" viewBox="0 0 9 9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#2563eb"/></marker></defs><rect x="20" y="10" width="520" height="140" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/><rect x="470" y="110" width="50" height="38" fill="#f97316"/><path d="M495 105V30" stroke="#be123c" stroke-width="4" marker-end="url(#ca)"/><path d="M480 25H90" stroke="#be123c" stroke-width="4" marker-end="url(#ca)"/><path d="M70 35V125" stroke="#2563eb" stroke-width="4" marker-end="url(#cb)"/><path d="M80 135H450" stroke="#2563eb" stroke-width="4" marker-end="url(#cb)"/><g font-family="Heebo,sans-serif" font-weight="700" font-size="13" text-anchor="middle"><text x="495" y="165">תנור</text><text x="290" y="50">אוויר חם עולה ונע למעלה</text><text x="290" y="125">אוויר קר יורד ונע למטה</text></g></svg><figcaption>זרמי הסעה בחדר: תנור החימום ליד הרצפה מחמם את כל החדר.</figcaption></figure>
+<div class="trap">"החום של השמש מגיע אלינו בהולכה דרך האוויר." לא. בין השמש לכדור הארץ יש ריק, ואין שם חומר שיוליך. החום מגיע בקרינה.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>למה דפנות של סיר עשויות ממתכת, והידיות מפלסטיק?</summary><div class="a">מתכת מוליכה חום טוב ומעבירה אותו מהאש לאוכל. פלסטיק מבודד, ולכן הידית לא מתחממת ולא שורפת את היד.</div></details>
+<details><summary>באיזו דרך מגיע אלינו החום מהשמש?</summary><div class="a">בקרינה, כי רק קרינה עוברת בריק.</div></details>
+</div>
+</section>
+
+<section id="F" class="sF">
+<h2>ו. בידוד וגרף התקררות</h2>
+<ol class="pts">
+  <li><b>בידוד</b> מקטין את מעבר החום. כדי לבודד טוב, עוצרים את שלוש הדרכים.</li>
+  <li><b>תרמוס:</b> בין שתי הדפנות יש <b>ריק</b>, שעוצר הולכה והסעה. הדפנות <b>מבריקות</b> ומחזירות קרינה. ה<b>פקק</b> עוצר הסעה של אוויר חם החוצה.</li>
+  <li><b>בגדים חמים</b> ושמיכת פוך כולאים אוויר שלא זז, ואוויר הוא מבודד טוב. מעיל לא "נותן" חום, הוא רק מאט את היציאה של החום מהגוף.</li>
+  <li><b>בבית:</b> קירות עם שכבת בידוד, חלונות עם שתי שכבות זכוכית וריווח ביניהן, וגג בהיר בקיץ.</li>
+  <li><b>גרף התקררות.</b> תה חם מתקרר בחדר. בהתחלה, כשההפרש בין התה לחדר גדול, הוא מתקרר <b>מהר</b>. ככל שהוא מתקרב לטמפרטורת החדר, הוא מתקרר <b>לאט יותר</b>. בסוף הוא מגיע לטמפרטורת החדר ונשאר בה.</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 520 230" width="520" direction="ltr" role="img" aria-label="גרף התקררות של תה"><line x1="60" y1="190" x2="500" y2="190" stroke="#1d2433" stroke-width="1.5"/><line x1="60" y1="190" x2="60" y2="15" stroke="#1d2433" stroke-width="1.5"/><line x1="60" y1="152" x2="500" y2="152" stroke="#94a3b8" stroke-dasharray="6 4"/><path d="M60 30 C 120 110, 200 140, 300 148 S 450 152, 500 152" fill="none" stroke="#be123c" stroke-width="3.5"/><g font-family="Heebo,sans-serif" font-size="13" fill="#334155"><text x="52" y="34" text-anchor="end">80</text><text x="52" y="156" text-anchor="end">20</text><text x="52" y="194" text-anchor="end">0</text><text x="280" y="215" text-anchor="middle">t (min)</text><text x="20" y="100" transform="rotate(-90 20 100)" text-anchor="middle">T (°C)</text><text x="400" y="145" text-anchor="middle">טמפרטורת החדר</text></g></svg><figcaption>תה של <span class="eq">80°C</span> בחדר של <span class="eq">20°C</span>: יורד מהר בהתחלה, ולאט בסוף.</figcaption></figure>
+<div class="trap">"מעיל צמר מחמם." המעיל לא מייצר חום. הוא מבודד: מקטין את החום שיוצא מהגוף לאוויר הקר. מעיל על קוביית קרח דווקא ישמור עליה קרה יותר זמן.</div>
+<div class="chk"><h4>בדקו את עצמכם</h4>
+<details><summary>איך כל חלק בתרמוס מקטין מעבר חום?</summary><div class="a">הריק עוצר הולכה והסעה, הדפנות המבריקות מחזירות קרינה, והפקק עוצר הסעה דרך הפתח.</div></details>
+<details><summary>מתי תה חם מתקרר הכי מהר: בדקה הראשונה או אחרי שעה?</summary><div class="a">בדקה הראשונה, כשההפרש בין התה לחדר הכי גדול.</div></details>
+</div>
+</section>
+</div>
+
+
+</body>
+</html>
