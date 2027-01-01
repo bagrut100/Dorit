@@ -57,3 +57,4 @@ body.fs .topbar,body.fs .bar{display:none}body.fs .slide{min-height:86vh}
 .task{background:#FEF9C3;color:#713F12;border-radius:12px;padding:12px 16px;margin-top:14px;line-height:1.7}
 .slide.imgslide{padding:0;min-height:0;overflow:hidden;background:#fff}.slide.imgslide img{display:block;width:100%;height:auto}
 body.fs .slide.imgslide{min-height:0}body.fs .slide.imgslide img{max-height:92vh;object-fit:contain}
+@media print{body{background:#fff;color:#000}.topbar a,.controls{display:none}.box{box-shadow:none;border:1px solid #ccc;break-inside:avoid}details{display:block}details>summary{list-style:none}}
